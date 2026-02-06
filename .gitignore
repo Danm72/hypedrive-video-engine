@@ -9,3 +9,5 @@ out/
 !public/audio/**/*.wav
 dist/
 .DS_Store
+.idea/
+__pycache__/

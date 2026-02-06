@@ -116,6 +116,100 @@ npx remotion render VideoFromManifest \
   out/video.mp4
 ```
 
+## Render Review Toolkit
+
+After rendering a video, use these scripts to analyze quality and compare against reference profiles.
+
+### Scripts
+
+| Script | Purpose | Usage |
+|--------|---------|-------|
+| `scripts/analyze-audio.py` | Audio analysis (key, chords, mood, spectrum) | `python scripts/analyze-audio.py output.mp4` |
+| `scripts/analyze-video.py` | Visual analysis (scenes, colors, layout, transitions) | `python scripts/analyze-video.py output.mp4` |
+| `scripts/compare-audio.py` | Compare audio against reference profile | `python scripts/compare-audio.py output.mp4 data/reference-profiles/v1-insights.json` |
+| `scripts/compare-video.py` | Compare visuals against reference profile | `python scripts/compare-video.py output.mp4 data/reference-profiles/v1-insights.json` |
+| `scripts/review-render.py` | Full review (audio + visual + comparison + recommendations) | `python scripts/review-render.py output.mp4 -r data/reference-profiles/v1-insights.json` |
+
+All scripts use `/opt/homebrew/bin/python3.14` and require `librosa`, `numpy`, `Pillow`.
+
+### Reference Profiles
+
+| Profile | Key | Mood | Use For |
+|---------|-----|------|---------|
+| `data/reference-profiles/v1-insights.json` | B Major, 92 BPM | Warm, confident, achievement | Stats/promo videos |
+| `data/reference-profiles/v2-chrome-vscode.json` | C Major, 96 BPM | Clean, positive, optimistic | Feature demo videos |
+
+### End-to-End Review (One Command)
+
+```bash
+python scripts/review-render.py output/my-video.mp4 \
+  --reference data/reference-profiles/v1-insights.json \
+  --output reviews/my-video-review.md
+```
+
+Produces a rich markdown report with:
+- Audio analysis (key, chords, mood, spectrum)
+- Visual analysis (scenes, colors, layout, transitions)
+- Comparison scorecard (PASS/WARN/FAIL per dimension)
+- Actionable recommendations for any issues found
+- Raw JSON data in collapsible sections
+
+### Agent Review Loop (Tool-Based)
+
+When reviewing a render as a Claude Code agent, follow this iterative loop:
+
+```
+1. RENDER: npx remotion render src/index.ts VideoFromManifest --props manifest.json
+2. ANALYZE: python scripts/review-render.py output.mp4 -r data/reference-profiles/v1-insights.json -o review.md
+3. READ: Read review.md — check the Verdict and Recommendations sections
+4. FIX: Address any FAIL/WARN items:
+   - Audio mood wrong → Update ElevenLabs prompt, regenerate audio
+   - Colors wrong → Update theme in manifest
+   - Layout wrong → Adjust scene components
+   - Timing wrong → Update scene durations in manifest
+5. RE-RENDER: Go back to step 1
+6. DONE: When verdict is PASS
+```
+
+**Individual tool calls for targeted investigation:**
+
+```bash
+# Quick audio mood check
+python scripts/analyze-audio.py output.mp4 --json-only | python -c "
+import json,sys; d=json.load(sys.stdin)
+print(f'Key: {d[\"key\"][\"name\"]} {d[\"key\"][\"mode\"]}')
+print(f'Mood: {d[\"mood\"][\"overall\"]}')
+print(f'MFCC2: {d[\"mood\"][\"mfcc2_slope\"]:+.1f} ({\"bright\" if d[\"mood\"][\"mfcc2_slope\"] > 0 else \"dark\"})')
+"
+
+# Quick visual scene count check
+python scripts/analyze-video.py output.mp4 --json-only | python -c "
+import json,sys; d=json.load(sys.stdin)
+print(f'Scenes: {d[\"summary\"][\"scene_count\"]}')
+print(f'Background: {d[\"summary\"][\"primary_background\"]}')
+print(f'Accents: {d[\"summary\"][\"accent_colors\"]}')
+"
+
+# Full comparison with exit code for CI
+python scripts/compare-audio.py output.mp4 data/reference-profiles/v1-insights.json --strict
+echo "Exit code: $?"
+```
+
+### What the Agent Should Check
+
+After reading a review report, prioritize fixes in this order:
+
+1. **Critical (FAIL):** Key mode mismatch, resolution wrong — these fundamentally break the video
+2. **Important (WARN):** Wrong mood, colors off, timing issues — noticeable quality problems
+3. **Nice-to-have:** Minor spectral differences, slight layout variations — polish items
+
+**Mood is the #1 audio issue.** If the music sounds "dark" or "moody" instead of "positive" and "uplifting", the whole video feels wrong. Check:
+- Key mode: Must be Major (not Minor)
+- MFCC2: Must be positive (bright harmonics, not dark)
+- Chord progression: Should use major chords predominantly
+
+**Background color is the #1 visual issue.** The dark `#0A0A0A` background is the signature look. If the background is lighter or colored, everything looks off.
+
 ## Related Projects
 
 | Project | Path | Relationship |
