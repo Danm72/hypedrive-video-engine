@@ -43,5 +43,185 @@
     "durationUnit": "ms",
     "file": "audio/music/1a96ddc2c8a2a4bf.mp3",
     "generatedAt": "2026-02-06T09:42:16.099Z"
+  },
+  {
+    "hash": "zsync1",
+    "kind": "music",
+    "prompt": "Utility, Technology Music, Chill Study Beats",
+    "duration": 120000,
+    "durationUnit": "ms",
+    "file": "audio/music/cloud-sync.mp3",
+    "generatedAt": "2026-02-06T10:12:27.000Z"
+  },
+  {
+    "hash": "zsync2",
+    "kind": "music",
+    "prompt": "City Lights Pop, Technology Music",
+    "duration": 90000,
+    "durationUnit": "ms",
+    "file": "audio/music/innovation-horizon.mp3",
+    "generatedAt": "2026-02-06T10:12:27.000Z"
+  },
+  {
+    "hash": "zsync3",
+    "kind": "music",
+    "prompt": "Travel, Utility, Peaceful",
+    "duration": 90000,
+    "durationUnit": "ms",
+    "file": "audio/music/sun-kissed-horizons.mp3",
+    "generatedAt": "2026-02-06T10:12:27.000Z"
+  },
+  {
+    "hash": "zsync4",
+    "kind": "music",
+    "prompt": "Utility, Technology Music, Peaceful",
+    "duration": 115000,
+    "durationUnit": "ms",
+    "file": "audio/music/clear-perspective.mp3",
+    "generatedAt": "2026-02-06T10:12:27.000Z"
+  },
+  {
+    "hash": "zsync5",
+    "kind": "music",
+    "prompt": "City Lights Pop, Romantic, Travel",
+    "duration": 45000,
+    "durationUnit": "ms",
+    "file": "audio/music/lets-go-adventure.mp3",
+    "generatedAt": "2026-02-06T10:12:27.000Z"
+  },
+  {
+    "hash": "zsync6",
+    "kind": "music",
+    "prompt": "City Lights Pop, Travel, Utility",
+    "duration": 38000,
+    "durationUnit": "ms",
+    "file": "audio/music/summer-drive.mp3",
+    "generatedAt": "2026-02-06T10:12:27.000Z"
+  },
+  {
+    "hash": "zsync7",
+    "kind": "music",
+    "prompt": "City Lights Pop, Utility, Energetic",
+    "duration": 55000,
+    "durationUnit": "ms",
+    "file": "audio/music/unleash-the-rush.mp3",
+    "generatedAt": "2026-02-06T10:12:27.000Z"
+  },
+  {
+    "hash": "zsync9",
+    "kind": "music",
+    "prompt": "City Lights Pop, Utility, Dreamy",
+    "duration": 55000,
+    "durationUnit": "ms",
+    "file": "audio/music/natural-glow.mp3",
+    "generatedAt": "2026-02-06T10:12:27.000Z"
+  },
+  {
+    "hash": "zsync10",
+    "kind": "music",
+    "prompt": "Utility, Technology Music, Chill Study Beats",
+    "duration": 90000,
+    "durationUnit": "ms",
+    "file": "audio/music/learning-curve.mp3",
+    "generatedAt": "2026-02-06T10:12:27.000Z"
+  },
+  {
+    "hash": "zsync11",
+    "kind": "music",
+    "prompt": "City Lights Pop, Utility, Technology Music",
+    "duration": 43000,
+    "durationUnit": "ms",
+    "file": "audio/music/future-unveiled.mp3",
+    "generatedAt": "2026-02-06T10:12:27.000Z"
+  },
+  {
+    "hash": "zsync13",
+    "kind": "music",
+    "prompt": "Utility, Technology Music, Peaceful",
+    "duration": 110000,
+    "durationUnit": "ms",
+    "file": "audio/music/digital-horizon.mp3",
+    "generatedAt": "2026-02-06T10:12:27.000Z"
+  },
+  {
+    "hash": "zsync14",
+    "kind": "music",
+    "prompt": "City Lights Pop, Utility, Dreamy",
+    "duration": 90000,
+    "durationUnit": "ms",
+    "file": "audio/music/crystal-runway.mp3",
+    "generatedAt": "2026-02-06T10:12:27.000Z"
+  },
+  {
+    "hash": "zsync15",
+    "kind": "music",
+    "prompt": "Utility, Energetic, Featured",
+    "duration": 55000,
+    "durationUnit": "ms",
+    "file": "audio/music/stadium-victory-lap.mp3",
+    "generatedAt": "2026-02-06T10:12:27.000Z"
+  },
+  {
+    "hash": "zsync16",
+    "kind": "music",
+    "prompt": "Utility, Technology Music, Chill Study Beats",
+    "duration": 90000,
+    "durationUnit": "ms",
+    "file": "audio/music/learning-pathways.mp3",
+    "generatedAt": "2026-02-06T10:12:27.000Z"
+  },
+  {
+    "hash": "zsync17",
+    "kind": "music",
+    "prompt": "City Lights Pop, Utility, Dreamy",
+    "duration": 90000,
+    "durationUnit": "ms",
+    "file": "audio/music/limitless-horizon.mp3",
+    "generatedAt": "2026-02-06T10:12:27.000Z"
+  },
+  {
+    "hash": "zsync19",
+    "kind": "music",
+    "prompt": "City Lights Pop, Utility, Energetic",
+    "duration": 50000,
+    "durationUnit": "ms",
+    "file": "audio/music/sparkle-motion.mp3",
+    "generatedAt": "2026-02-06T10:12:27.000Z"
+  },
+  {
+    "hash": "zsync20",
+    "kind": "music",
+    "prompt": "City Lights Pop, Utility, Energetic",
+    "duration": 50000,
+    "durationUnit": "ms",
+    "file": "audio/music/haute-couture-short-edit.mp3",
+    "generatedAt": "2026-02-06T10:12:27.000Z"
+  },
+  {
+    "hash": "sfx1",
+    "kind": "sfx",
+    "prompt": "Dark cinematic reveal: low-pitched whoosh",
+    "duration": 2100,
+    "durationUnit": "ms",
+    "file": "audio/sfx/dark-cinematic-reveal.mp3",
+    "generatedAt": "2026-02-06T10:12:27.000Z"
+  },
+  {
+    "hash": "sfx5",
+    "kind": "sfx",
+    "prompt": "Soft, subtle UI text reveal sound",
+    "duration": 2000,
+    "durationUnit": "ms",
+    "file": "audio/sfx/ui-text-reveal.mp3",
+    "generatedAt": "2026-02-06T10:12:27.000Z"
+  },
+  {
+    "hash": "sfx7",
+    "kind": "sfx",
+    "prompt": "Epic magical expansion impact sound",
+    "duration": 6700,
+    "durationUnit": "ms",
+    "file": "audio/sfx/epic-magical-expansion.mp3",
+    "generatedAt": "2026-02-06T10:12:27.000Z"
   }
 ]
