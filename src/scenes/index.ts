@@ -13,6 +13,7 @@ import {BrowserWindowScene} from './BrowserWindowScene';
 import {SpriteScene} from './SpriteScene';
 import {LottieScene} from './LottieScene';
 import {GifScene} from './GifScene';
+import {TerminalHeroScene} from './TerminalHeroScene';
 
 export type SceneProps = {
   data: Record<string, unknown>;
@@ -34,4 +35,5 @@ export const SCENE_REGISTRY: Record<string, React.FC<SceneProps>> = {
   'sprite': SpriteScene,
   'lottie': LottieScene,
   'gif': GifScene,
+  'terminal-hero': TerminalHeroScene,
 };

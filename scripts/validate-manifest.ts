@@ -22,6 +22,9 @@ const VALID_SCENE_TYPES = [
   'vscode-panel',
   'browser-window',
   'sprite',
+  'lottie',
+  'gif',
+  'terminal-hero',
 ];
 
 interface Issue {

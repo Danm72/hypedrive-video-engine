@@ -10,6 +10,7 @@ type Command = {
   delayMs: number;
   isOutput?: boolean;
   color?: string;
+  typewriter?: boolean;
 };
 
 type Props = {
@@ -33,6 +34,7 @@ type Props = {
   inputPlaceholder?: string;
   inputTypewriter?: boolean;
   inputTypewriterDelayMs?: number;
+  inputClearAfterMs?: number;
   animateIn?: boolean;
 };
 
@@ -57,6 +59,7 @@ export const Terminal: React.FC<Props> = ({
   inputPlaceholder = 'Type a command...',
   inputTypewriter = false,
   inputTypewriterDelayMs,
+  inputClearAfterMs,
   animateIn = true,
 }) => {
   const frame = useCurrentFrame();
@@ -97,8 +100,18 @@ export const Terminal: React.FC<Props> = ({
     if (frame < inputStartFrame) return '';
     const inputLocalFrame = frame - inputStartFrame;
     const charsToShow = Math.min(inputValue.length, Math.floor(inputLocalFrame / 2));
+
+    // Clear input after typing completes + delay
+    if (inputClearAfterMs !== undefined && charsToShow >= inputValue.length) {
+      const typingDoneFrame = inputStartFrame + inputValue.length * 2;
+      const clearFrame = typingDoneFrame + Math.ceil((inputClearAfterMs / 1000) * fps);
+      if (frame >= clearFrame) {
+        return '';
+      }
+    }
+
     return inputValue.slice(0, charsToShow);
-  }, [inputTypewriter, inputValue, inputTypewriterDelayMs, commandTimings, fps, frame]);
+  }, [inputTypewriter, inputValue, inputTypewriterDelayMs, inputClearAfterMs, commandTimings, fps, frame]);
 
   return (
     <div
@@ -157,6 +170,7 @@ export const Terminal: React.FC<Props> = ({
                 color: textColor,
                 fontFamily,
                 fontSize: 18 * viewportScale,
+                whiteSpace: 'pre-line',
               }}
             >
               {welcomeMessage}
@@ -179,9 +193,10 @@ export const Terminal: React.FC<Props> = ({
           if (frame < cmd.startFrame) return null;
 
           const localFrame = frame - cmd.startFrame;
-          const charsToShow = cmd.isOutput
-            ? cmd.text.length
-            : Math.min(cmd.text.length, Math.floor(localFrame / 2));
+          const shouldTypewrite = cmd.typewriter === true || !cmd.isOutput;
+          const charsToShow = shouldTypewrite
+            ? Math.min(cmd.text.length, Math.floor(localFrame / 2))
+            : cmd.text.length;
           const displayText = cmd.text.slice(0, charsToShow);
           const isComplete = charsToShow >= cmd.text.length;
 
@@ -191,7 +206,7 @@ export const Terminal: React.FC<Props> = ({
                 <span style={{color: accentColor}}>{prompt}</span>
               )}
               <span>{displayText}</span>
-              {!cmd.isOutput && !isComplete && (
+              {shouldTypewrite && !isComplete && (
                 <span style={{opacity: frame % 16 < 8 ? 1 : 0}}>{'\u258C'}</span>
               )}
             </div>
@@ -210,6 +225,7 @@ export const Terminal: React.FC<Props> = ({
             fontSize: 18 * viewportScale,
           }}
         >
+          <span style={{color: accentColor, marginRight: 4}}>{prompt}</span>
           {displayedInputValue ? (
             <>
               <span>{displayedInputValue}</span>

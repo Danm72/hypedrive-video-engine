@@ -15,117 +15,58 @@
     "monoFontFamily": "Fira Code",
     "serifFontFamily": "DM Serif Display"
   },
+  "music": {
+    "prompt": "Upbeat positive tech background music",
+    "durationMs": 35000,
+    "volume": 0.15,
+    "cached": "audio/music/1a96ddc2c8a2a4bf.mp3"
+  },
   "scenes": [
     {
-      "id": "intro-split",
-      "type": "split-intro",
-      "durationMs": 4000,
+      "id": "hero",
+      "type": "terminal-hero",
+      "durationMs": 8500,
       "data": {
-        "textSide": "right",
-        "textAlign": "left",
-        "panelWidth": 0.5,
         "title": "Claude Code",
         "highlightLine": "/insights",
         "subtitle": "",
-        "panel": {
-          "type": "terminal",
-          "data": {
-            "windowTitle": "claude",
-            "prompt": "> ",
-            "height": "100%",
-            "mascot": true,
-            "welcomeMessage": "✻ Welcome to Claude Code!",
-            "showInputArea": true,
-            "inputValue": "Try \"help me refactor auth\"",
-            "inputPlaceholder": "Try \"help me refactor auth\"",
-            "commands": [],
-            "width": "100%",
-            "maxWidth": "100%"
-          }
-        },
+        "textSide": "right",
+        "textAlign": "left",
+        "panelWidth": 0.5,
         "gap": 22,
-        "panelPadding": 20
-      }
-    },
-    {
-      "id": "camera-insights-zoom",
-      "type": "camera-sequence",
-      "durationMs": 4500,
-      "transition": {
-        "type": "scale-slide",
-        "durationMs": 600
-      },
-      "data": {
-        "canvasWidth": 1280,
-        "canvasHeight": 720,
-        "keyframes": [
-          {
-            "atMs": 0,
-            "view": {
-              "left": 0,
-              "top": 0,
-              "width": 1,
-              "height": 1
-            },
-            "easing": "spring"
-          },
-          {
-            "atMs": 2200,
-            "view": {
-              "left": 0.08,
-              "top": 0.15,
-              "width": 0.58,
-              "height": 0.75
-            },
-            "easing": "spring"
-          }
-        ],
-        "elements": [
-          {
-            "id": "terminal-base",
-            "type": "terminal",
-            "position": {
-              "left": 0.04,
-              "top": 0.06,
-              "width": 0.92,
-              "height": 0.88
-            },
-            "animateIn": false,
-            "enterAtMs": 0,
-            "exitAtMs": null,
-            "data": {
-              "windowTitle": "claude",
-              "prompt": "> ",
-              "height": "100%",
-              "width": "100%",
-              "maxWidth": "100%",
-              "mascot": true,
-              "welcomeMessage": "✻ Welcome to Claude Code!",
-              "showInputArea": true,
-              "inputValue": "/insights",
-              "inputTypewriter": true,
-              "inputTypewriterDelayMs": 800,
-              "inputPlaceholder": "Try \"help me refactor auth\"",
-              "commands": [
-                {
-                  "text": "Found 598 sessions. Generating your insights...",
-                  "delayMs": 2500,
-                  "isOutput": true,
-                  "color": "#C5C4C1"
-                }
-              ],
-              "animateIn": false
+        "panelPadding": 20,
+        "slideStartMs": 3000,
+        "typingStartMs": 3200,
+        "terminal": {
+          "windowTitle": "claude",
+          "prompt": "> ",
+          "mascot": true,
+          "welcomeMessage": "✻ Welcome to Claude Code!\ncwd: ~/code/myproject",
+          "showInputArea": true,
+          "inputPlaceholder": "Try \"help me refactor auth\"",
+          "inputValue": "/insights",
+          "inputClearAfterMs": 500,
+          "commands": [
+            {
+              "text": "● Found 598 sessions. Generating your insights...",
+              "delayMs": 5000,
+              "isOutput": true,
+              "typewriter": true,
+              "color": "#C5C4C1"
             }
-          }
-        ]
-      }
+          ]
+        }
+      },
+      "audio": [
+        {"prompt": "keyboard typing", "triggerMs": 3200, "volume": 0.4, "cached": "audio/sfx/ca67dd54e5bbe04c.mp3"}
+      ]
     },
     {
       "id": "card-cream-quick-win",
       "type": "animated-card",
       "durationMs": 4000,
       "transition": {
-        "type": "zoom-in",
+        "type": "fade",
         "durationMs": 600
       },
       "data": {
@@ -138,7 +79,7 @@
     {
       "id": "card-orange-impact",
       "type": "animated-card",
-      "durationMs": 6000,
+      "durationMs": 4500,
       "transition": {
         "type": "scale-slide",
         "durationMs": 500
@@ -159,9 +100,9 @@
     {
       "id": "card-purple-working",
       "type": "animated-card",
-      "durationMs": 5000,
+      "durationMs": 4000,
       "transition": {
-        "type": "zoom-out",
+        "type": "fade",
         "durationMs": 600
       },
       "data": {
@@ -175,7 +116,7 @@
     {
       "id": "card-blue-work",
       "type": "animated-card",
-      "durationMs": 5000,
+      "durationMs": 4000,
       "transition": {
         "type": "fade",
         "durationMs": 500
@@ -204,32 +145,11 @@
       }
     },
     {
-      "id": "terminal-small",
-      "type": "terminal",
-      "durationMs": 2000,
-      "transition": {
-        "type": "zoom-in",
-        "durationMs": 500
-      },
-      "data": {
-        "windowTitle": "claude",
-        "prompt": "> ",
-        "width": "72%",
-        "height": "60%",
-        "mascot": true,
-        "welcomeMessage": "✻ Welcome to Claude Code!",
-        "showInputArea": true,
-        "inputValue": "",
-        "inputPlaceholder": "Try \"help me refactor auth\"",
-        "commands": []
-      }
-    },
-    {
       "id": "outro-split",
       "type": "split-intro",
-      "durationMs": 6400,
+      "durationMs": 5000,
       "transition": {
-        "type": "zoom-out",
+        "type": "fade",
         "durationMs": 700
       },
       "data": {
@@ -246,7 +166,7 @@
             "prompt": "> ",
             "height": "100%",
             "mascot": true,
-            "welcomeMessage": "✻ Welcome to Claude Code!",
+            "welcomeMessage": "✻ Welcome to Claude Code!\ncwd: ~/code/myproject",
             "showInputArea": true,
             "inputValue": "",
             "inputPlaceholder": "Try \"help me refactor auth\"",
