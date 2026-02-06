@@ -1,8 +1,11 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import {fitText} from '@remotion/layout-utils';
 import {renderHighlightedText, parseHighlightedText} from '../lib/highlightText';
 import {SPRING_PRESETS} from '../lib/springs';
+import {makeTransform, scale as scaleT, translateX as translateXT} from '@remotion/animation-utils';
 import {SCENE_REGISTRY, type SceneProps} from './index';
+import {getTextContainerWidth} from '../lib/useContainerWidth';
 
 type PanelSpec = {
   type: string;
@@ -11,7 +14,7 @@ type PanelSpec = {
 
 export const SplitIntroScene: React.FC<SceneProps> = ({data, theme, durationMs}) => {
   const frame = useCurrentFrame();
-  const {fps} = useVideoConfig();
+  const {fps, width: videoWidth} = useVideoConfig();
 
   const animateIn = data.animateIn !== false;
   const textSide = (data.textSide as 'left' | 'right') || 'left';
@@ -45,6 +48,11 @@ export const SplitIntroScene: React.FC<SceneProps> = ({data, theme, durationMs})
     extrapolateRight: 'clamp',
   });
 
+  const textContainerWidth = getTextContainerWidth({videoWidth, scene: 'split-intro', panelWidth, padding: panelPadding});
+  const titleFontSize = Math.min(64, Math.max(24, fitText({text: title, withinWidth: textContainerWidth, fontFamily: theme.fontFamily, fontWeight: 600}).fontSize));
+  const highlightFontSize = highlightLine ? Math.min(56, Math.max(24, fitText({text: highlightLine, withinWidth: textContainerWidth, fontFamily: theme.fontFamily, fontWeight: 700}).fontSize)) : 56;
+  const subtitleFontSize = subtitle ? Math.min(40, Math.max(24, fitText({text: subtitle, withinWidth: textContainerWidth, fontFamily: theme.fontFamily, fontWeight: 400}).fontSize)) : 40;
+
   const textNode = (
     <div
       style={{
@@ -53,7 +61,7 @@ export const SplitIntroScene: React.FC<SceneProps> = ({data, theme, durationMs})
         flexDirection: 'column',
         justifyContent: 'center',
         textAlign,
-        transform: `translateX(${textX}px)`,
+        transform: makeTransform([translateXT(textX)]),
         opacity: introSpring,
       }}
     >
@@ -62,7 +70,7 @@ export const SplitIntroScene: React.FC<SceneProps> = ({data, theme, durationMs})
           margin: 0,
           fontFamily: theme.fontFamily,
           fontWeight: 600,
-          fontSize: 64,
+          fontSize: titleFontSize,
           lineHeight: 1.08,
           color: theme.textColor,
           whiteSpace: 'pre-line',
@@ -76,7 +84,7 @@ export const SplitIntroScene: React.FC<SceneProps> = ({data, theme, durationMs})
             marginTop: 10,
             fontFamily: theme.fontFamily,
             fontWeight: 700,
-            fontSize: 56,
+            fontSize: highlightFontSize,
             lineHeight: 1.05,
             color: theme.accentColor,
           }}
@@ -90,7 +98,7 @@ export const SplitIntroScene: React.FC<SceneProps> = ({data, theme, durationMs})
             marginTop: 14,
             fontFamily: theme.fontFamily,
             fontWeight: 400,
-            fontSize: 40,
+            fontSize: subtitleFontSize,
             color: theme.textColor,
             opacity: 0.88,
           }}
@@ -109,7 +117,7 @@ export const SplitIntroScene: React.FC<SceneProps> = ({data, theme, durationMs})
         position: 'relative',
         overflow: 'hidden',
         borderRadius: 14,
-        transform: `translateX(${panelX}px) scale(${0.97 + introSpring * 0.03})`,
+        transform: makeTransform([translateXT(panelX), scaleT(0.97 + introSpring * 0.03)]),
         opacity: introSpring,
       }}
     >

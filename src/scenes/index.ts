@@ -11,6 +11,8 @@ import {SplitIntroScene} from './SplitIntroScene';
 import {VSCodePanelScene} from './VSCodePanelScene';
 import {BrowserWindowScene} from './BrowserWindowScene';
 import {SpriteScene} from './SpriteScene';
+import {LottieScene} from './LottieScene';
+import {GifScene} from './GifScene';
 
 export type SceneProps = {
   data: Record<string, unknown>;
@@ -30,4 +32,6 @@ export const SCENE_REGISTRY: Record<string, React.FC<SceneProps>> = {
   'vscode-panel': VSCodePanelScene,
   'browser-window': BrowserWindowScene,
   'sprite': SpriteScene,
+  'lottie': LottieScene,
+  'gif': GifScene,
 };

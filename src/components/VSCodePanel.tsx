@@ -1,5 +1,6 @@
 import React from 'react';
 import {useCurrentFrame, useVideoConfig, spring} from 'remotion';
+import {makeTransform, scale as scaleT, translateY as translateYT} from '@remotion/animation-utils';
 import {SPRING_PRESETS} from '../lib/springs';
 import {PixelMascot} from './PixelMascot';
 
@@ -43,53 +44,28 @@ export const VSCodePanel: React.FC<Props> = ({
 
   return (
     <div
+      className="w-full h-full bg-[#0a0a0a] border border-[#2d2d2d] rounded-xl overflow-hidden flex flex-col"
       style={{
-        width: '100%',
-        height: '100%',
-        backgroundColor: '#0a0a0a',
-        border: '1px solid #2d2d2d',
-        borderRadius: 12,
-        overflow: 'hidden',
-        display: 'flex',
-        flexDirection: 'column',
-        transform: `scale(${0.98 + enter * 0.02})`,
+        transform: makeTransform([scaleT(0.98 + enter * 0.02)]),
         opacity: enter,
       }}
     >
       <div
-        style={{
-          height: 42,
-          backgroundColor: '#161616',
-          borderBottom: '1px solid #2a2a2a',
-          display: 'flex',
-          alignItems: 'center',
-          padding: '0 12px',
-          fontFamily,
-          fontSize: 13,
-          color: '#c9c9c9',
-          gap: 8,
-        }}
+        className="flex items-center bg-[#161616] border-b border-[#2a2a2a] text-[#c9c9c9] h-[42px] px-3 text-[13px] gap-2"
+        style={{fontFamily}}
       >
         <span style={{color: accentColor}}>●</span>
-        <strong style={{fontWeight: 600}}>{title}</strong>
+        <strong className="font-semibold">{title}</strong>
       </div>
 
       <div
-        style={{
-          padding: 16,
-          flex: 1,
-          overflow: 'hidden',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 10,
-          fontFamily,
-          color: textColor,
-        }}
+        className="flex-1 overflow-hidden flex flex-col p-4 gap-2.5"
+        style={{fontFamily, color: textColor}}
       >
         {showMascot && (
-          <div style={{display: 'flex', alignItems: 'center', gap: 12}}>
+          <div className="flex items-center gap-3">
             <PixelMascot scale={2.5} />
-            <div style={{fontSize: 14, color: '#b9b9b9'}}>Ready to help you ship faster.</div>
+            <div className="text-sm text-[#b9b9b9]">Ready to help you ship faster.</div>
           </div>
         )}
 
@@ -104,18 +80,18 @@ export const VSCodePanel: React.FC<Props> = ({
               key={`${tool.name}-${tool.action}-${i}`}
               style={{
                 opacity: reveal,
-                transform: `translateY(${(1 - reveal) * 10}px)`,
+                transform: makeTransform([translateYT((1 - reveal) * 10)]),
                 fontSize: 13,
                 lineHeight: 1.4,
               }}
             >
-              <div style={{display: 'flex', alignItems: 'center', gap: 8}}>
+              <div className="flex items-center gap-2">
                 <span style={{color: accentColor}}>●</span>
                 <strong>{tool.name}</strong>
-                <span style={{color: '#9fa0a1'}}>[{tool.action}]</span>
+                <span className="text-[#9fa0a1]">[{tool.action}]</span>
               </div>
               {tool.result && (
-                <div style={{paddingLeft: 22, color: '#8f9194'}}>{tool.result}</div>
+                <div className="pl-[22px] text-[#8f9194]">{tool.result}</div>
               )}
             </div>
           );
@@ -135,18 +111,10 @@ export const VSCodePanel: React.FC<Props> = ({
       </div>
 
       <div
+        className="flex items-center rounded-[10px] min-h-[48px] px-3.5 m-3.5 text-sm text-[#ddd] bg-[#202020]"
         style={{
-          margin: 14,
           border: `1px solid ${accentColor}`,
-          borderRadius: 10,
-          minHeight: 48,
-          display: 'flex',
-          alignItems: 'center',
-          padding: '0 14px',
           fontFamily: monoFontFamily,
-          color: '#ddd',
-          fontSize: 14,
-          backgroundColor: '#202020',
         }}
       >
         {inputText}

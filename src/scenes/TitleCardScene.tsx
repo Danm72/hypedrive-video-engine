@@ -1,7 +1,10 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate} from 'remotion';
+import {fitText} from '@remotion/layout-utils';
 import {SPRING_PRESETS} from '../lib/springs';
+import {makeTransform, scale as scaleT, translateY as translateYT} from '@remotion/animation-utils';
 import type {SceneProps} from './index';
+import {getTextContainerWidth} from '../lib/useContainerWidth';
 import {
   parseHighlightedText,
   renderHighlightedText,
@@ -9,7 +12,7 @@ import {
 
 export const TitleCardScene: React.FC<SceneProps> = ({data, theme}) => {
   const frame = useCurrentFrame();
-  const {fps} = useVideoConfig();
+  const {fps, width: videoWidth} = useVideoConfig();
 
   const title = (data.title as string) || '';
   const subtitle = (data.subtitle as string) || '';
@@ -38,6 +41,9 @@ export const TitleCardScene: React.FC<SceneProps> = ({data, theme}) => {
     extrapolateRight: 'clamp',
   });
 
+  const containerWidth = getTextContainerWidth({videoWidth, scene: 'title-card'});
+  const titleFontSize = Math.min(82, Math.max(24, fitText({text: title, withinWidth: containerWidth, fontFamily: theme.fontFamily, fontWeight: 600}).fontSize));
+
   return (
     <AbsoluteFill
       style={{
@@ -49,13 +55,13 @@ export const TitleCardScene: React.FC<SceneProps> = ({data, theme}) => {
       <div style={{textAlign: 'center'}}>
         <h1
           style={{
-            fontSize: 82,
+            fontSize: titleFontSize,
             fontWeight: 600,
             color: theme.textColor,
             fontFamily: theme.fontFamily,
             margin: 0,
             lineHeight: 1.08,
-            transform: `scale(${titleScale}) translateY(${titleY}px)`,
+            transform: makeTransform([scaleT(titleScale), translateYT(titleY)]),
             opacity: titleSpring,
           }}
         >
@@ -69,7 +75,7 @@ export const TitleCardScene: React.FC<SceneProps> = ({data, theme}) => {
               fontFamily: theme.fontFamily,
               fontWeight: 400,
               marginTop: 16,
-              transform: `translateY(${subtitleY}px)`,
+              transform: makeTransform([translateYT(subtitleY)]),
               opacity: subtitleSpring,
             }}
           >

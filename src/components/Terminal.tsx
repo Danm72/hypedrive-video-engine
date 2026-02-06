@@ -1,5 +1,6 @@
 import React from 'react';
 import {useCurrentFrame, useVideoConfig, spring, interpolate} from 'remotion';
+import {makeTransform, translateY as translateYT, scale as scaleT} from '@remotion/animation-utils';
 import {SPRING_PRESETS} from '../lib/springs';
 import {useViewportScale} from '../lib/useViewportScale';
 import {PixelMascot} from './PixelMascot';
@@ -83,37 +84,31 @@ export const Terminal: React.FC<Props> = ({
 
   return (
     <div
+      className="flex flex-col overflow-hidden rounded-xl"
       style={{
-        transform: `translateY(${translateY}px) scale(${scale})`,
+        transform: makeTransform([translateYT(translateY), scaleT(scale)]),
         opacity: enter,
         backgroundColor: bgColor,
-        borderRadius: 12,
-        overflow: 'hidden',
         width: terminalWidth,
         maxWidth: maxWidth ?? 1060 * viewportScale,
         height,
-        display: 'flex',
-        flexDirection: 'column',
         boxShadow: '0 20px 60px rgba(0,0,0,0.5)',
       }}
     >
       {/* Title bar */}
       <div
+        className="flex items-center bg-[#252623]"
         style={{
-          display: 'flex',
-          alignItems: 'center',
           gap: 8 * viewportScale,
           padding: `${12 * viewportScale}px ${16 * viewportScale}px`,
-          backgroundColor: '#252623',
         }}
       >
         <div style={{width: 12 * viewportScale, height: 12 * viewportScale, borderRadius: '50%', backgroundColor: '#FF564B'}} />
         <div style={{width: 12 * viewportScale, height: 12 * viewportScale, borderRadius: '50%', backgroundColor: '#FFBC13'}} />
         <div style={{width: 12 * viewportScale, height: 12 * viewportScale, borderRadius: '50%', backgroundColor: '#1CD23A'}} />
         <span
+          className="flex-1 text-center"
           style={{
-            flex: 1,
-            textAlign: 'center',
             fontSize: 14 * viewportScale,
             color: 'rgba(197, 196, 193, 0.5)',
             fontFamily,
@@ -125,14 +120,9 @@ export const Terminal: React.FC<Props> = ({
 
       {(mascot || welcomeMessage) && (
         <div
+          className="flex items-center bg-[#20201d] border border-[#2f2f2c] rounded-[10px] mx-4 mt-4"
           style={{
-            margin: '16px 16px 0',
-            backgroundColor: '#20201d',
-            border: '1px solid #2f2f2c',
-            borderRadius: 10,
             padding: `${12 * viewportScale}px ${14 * viewportScale}px`,
-            display: 'flex',
-            alignItems: 'center',
             gap: 12 * viewportScale,
             minHeight: 72 * viewportScale,
           }}
@@ -159,13 +149,12 @@ export const Terminal: React.FC<Props> = ({
 
       {/* Terminal content */}
       <div
+        className="flex-1 overflow-hidden"
         style={{
           padding: 28 * viewportScale,
           fontFamily: monoFontFamily,
           fontSize: 24 * viewportScale,
           lineHeight: 1.6,
-          flex: 1,
-          overflow: 'hidden',
         }}
       >
         {commandTimings.map((cmd, i) => {
@@ -194,17 +183,12 @@ export const Terminal: React.FC<Props> = ({
 
       {showInputArea && (
         <div
+          className="flex items-center bg-[#222220] rounded-[10px] mx-4 mb-4 text-[#DCDCDC]"
           style={{
-            margin: '0 16px 16px',
             border: `1px solid ${accentColor}`,
-            backgroundColor: '#222220',
-            borderRadius: 10,
             minHeight: 62 * viewportScale,
-            display: 'flex',
-            alignItems: 'center',
             padding: `0 ${14 * viewportScale}px`,
             fontFamily: monoFontFamily,
-            color: '#DCDCDC',
             fontSize: 18 * viewportScale,
           }}
         >

@@ -29,11 +29,8 @@ export const TerminalScene: React.FC<SceneProps> = ({data, theme}) => {
 
   return (
     <AbsoluteFill
-      style={{
-        backgroundColor: bgColor,
-        justifyContent: 'center',
-        alignItems: 'center',
-      }}
+      className="justify-center items-center"
+      style={{backgroundColor: bgColor}}
     >
       <Terminal
         commands={commands}

@@ -1,4 +1,5 @@
-import {Composition} from 'remotion';
+import './style.css';
+import {Composition, Folder} from 'remotion';
 import {loadFont as loadDMSerifDisplay, fontFamily as dmSerifDisplayFontFamily} from '@remotion/google-fonts/DMSerifDisplay';
 import {loadFont as loadCormorantGaramond, fontFamily as cormorantGaramondFontFamily} from '@remotion/google-fonts/CormorantGaramond';
 import {loadFont as loadFiraCode, fontFamily as firaCodeFontFamily} from '@remotion/google-fonts/FiraCode';
@@ -9,6 +10,8 @@ import {VideoFromManifest} from './compositions/VideoFromManifest';
 import {VideoManifestSchema} from './types/manifest';
 import {calculateMetadata} from './calculateMetadata';
 import {DEFAULT_THEME} from './theme/system';
+import {ScenePreview} from './studio/ScenePreview';
+import {SCENE_FIXTURES} from './studio/fixtures';
 
 const {fontFamily: loadedDmSerifFontFamily} = loadDMSerifDisplay('normal', {
   weights: ['400'],
@@ -31,6 +34,21 @@ const {fontFamily: loadedMonoFontFamily} = loadFiraCode('normal', {
   subsets: ['latin'],
 });
 
+const defaultTheme = {
+  ...DEFAULT_THEME,
+  fontFamily:
+    loadedSourceSansFontFamily ||
+    sourceSans3FontFamily ||
+    loadedManropeFontFamily ||
+    manropeFontFamily,
+  monoFontFamily: loadedMonoFontFamily || firaCodeFontFamily || DEFAULT_THEME.monoFontFamily,
+  serifFontFamily:
+    loadedDmSerifFontFamily ||
+    dmSerifDisplayFontFamily ||
+    loadedCormorantFontFamily ||
+    cormorantGaramondFontFamily,
+};
+
 const defaultManifest = {
   meta: {
     title: 'Demo Video',
@@ -39,20 +57,7 @@ const defaultManifest = {
     height: 1080,
     loop: false,
   },
-  theme: {
-    ...DEFAULT_THEME,
-    fontFamily:
-      loadedSourceSansFontFamily ||
-      sourceSans3FontFamily ||
-      loadedManropeFontFamily ||
-      manropeFontFamily,
-    monoFontFamily: loadedMonoFontFamily || firaCodeFontFamily || DEFAULT_THEME.monoFontFamily,
-    serifFontFamily:
-      loadedDmSerifFontFamily ||
-      dmSerifDisplayFontFamily ||
-      loadedCormorantFontFamily ||
-      cormorantGaramondFontFamily,
-  },
+  theme: defaultTheme,
   scenes: [
     {
       id: 'placeholder',
@@ -72,16 +77,45 @@ const VideoFromManifestCompositionSchema = z.object({
 
 export const RemotionRoot: React.FC = () => {
   return (
-    <Composition
-      id="VideoFromManifest"
-      component={VideoFromManifest}
-      durationInFrames={300}
-      fps={30}
-      width={1920}
-      height={1080}
-      schema={VideoFromManifestCompositionSchema}
-      defaultProps={{manifest: defaultManifest as any}}
-      calculateMetadata={calculateMetadata}
-    />
+    <>
+      <Composition
+        id="VideoFromManifest"
+        component={VideoFromManifest}
+        durationInFrames={300}
+        fps={30}
+        width={1920}
+        height={1080}
+        schema={VideoFromManifestCompositionSchema}
+        defaultProps={{manifest: defaultManifest as any}}
+        calculateMetadata={calculateMetadata}
+      />
+      <Folder name="Scenes">
+        {Object.entries(SCENE_FIXTURES).flatMap(([sceneType, fixtures]) =>
+          fixtures.map((fixture) => {
+            const fps = 30;
+            const durationMs = fixture.durationMs ?? 3000;
+            const durationInFrames = Math.round((durationMs / 1000) * fps);
+            const id = fixture.name.replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '');
+            return (
+              <Composition
+                key={id}
+                id={id}
+                component={ScenePreview}
+                durationInFrames={durationInFrames}
+                fps={fps}
+                width={1920}
+                height={1080}
+                defaultProps={{
+                  sceneType,
+                  data: fixture.data,
+                  theme: {...defaultTheme, ...(fixture.theme || {})} as any,
+                  durationMs,
+                }}
+              />
+            );
+          }),
+        )}
+      </Folder>
+    </>
   );
 };
