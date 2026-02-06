@@ -11,9 +11,9 @@
     "primaryColor": "#D57456",
     "accentColor": "#D57456",
     "textColor": "#ffffff",
-    "fontFamily": "Inter",
+    "fontFamily": "Source Sans 3",
     "monoFontFamily": "Fira Code",
-    "serifFontFamily": "Playfair Display, Georgia, serif"
+    "serifFontFamily": "DM Serif Display, serif"
   },
   "music": {
     "prompt": "Warm uplifting lo-fi electronic beats, major key, gentle bass-heavy groove with bright synth pads, positive productivity vibe, steady confident rhythm, coding music that feels like an achievement unlocked, 92 BPM, instrumental only",
@@ -29,7 +29,7 @@
       "data": {
         "textSide": "right",
         "textAlign": "left",
-        "panelWidth": 0.45,
+        "panelWidth": 0.5,
         "title": "Video Engine",
         "highlightLine": "**manifest-driven**",
         "subtitle": "video generation",
@@ -42,6 +42,7 @@
             "mascot": true,
             "welcomeMessage": "Welcome to Claude Code!",
             "showInputArea": true,
+            "inputValue": "@browser test the login flow",
             "inputPlaceholder": "Type a command...",
             "commands": [
               {
@@ -54,9 +55,13 @@
                 "isOutput": true,
                 "color": "#28ca41"
               }
-            ]
+            ],
+            "width": "100%",
+            "maxWidth": "100%"
           }
-        }
+        },
+        "gap": 22,
+        "panelPadding": 20
       }
     },
     {
@@ -64,18 +69,12 @@
       "type": "camera-sequence",
       "durationMs": 6000,
       "transition": {
-        "type": "camera-zoom",
-        "durationMs": 700,
-        "target": {
-          "left": 0.05,
-          "top": 0.62,
-          "width": 0.55,
-          "height": 0.28
-        }
+        "type": "none",
+        "durationMs": 0
       },
       "data": {
-        "canvasWidth": 3840,
-        "canvasHeight": 2160,
+        "canvasWidth": 1920,
+        "canvasHeight": 1080,
         "keyframes": [
           {
             "atMs": 0,
@@ -88,78 +87,78 @@
             "easing": "spring"
           },
           {
-            "atMs": 2600,
+            "atMs": 2800,
             "view": {
-              "left": 0.05,
-              "top": 0.62,
-              "width": 0.55,
-              "height": 0.28
+              "left": 0.01,
+              "top": 0.58,
+              "width": 0.57,
+              "height": 0.34
             },
             "easing": "spring"
           },
           {
             "atMs": 5200,
             "view": {
-              "left": 0.04,
-              "top": 0.6,
-              "width": 0.58,
-              "height": 0.32
+              "left": 0.03,
+              "top": 0.61,
+              "width": 0.52,
+              "height": 0.3
             },
             "easing": "ease-out"
           }
         ],
         "elements": [
           {
-            "id": "terminal-panel",
-            "type": "terminal",
+            "id": "split-base",
+            "type": "split-intro",
             "position": {
-              "left": 0.03,
-              "top": 0.06,
-              "width": 0.52,
-              "height": 0.88
+              "left": 0,
+              "top": 0,
+              "width": 1,
+              "height": 1
             },
+            "animateIn": false,
             "enterAtMs": 0,
             "data": {
-              "windowTitle": "video-engine",
-              "prompt": "~/video-engine $ ",
-              "height": "100%",
-              "mascot": true,
-              "welcomeMessage": "Welcome to Claude Code!",
-              "showInputArea": true,
-              "inputPlaceholder": "Type a command...",
-              "commands": [
-                {
-                  "text": "npx remotion studio",
-                  "delayMs": 700
-                },
-                {
-                  "text": "Server ready at http://localhost:3000",
-                  "delayMs": 1100,
-                  "isOutput": true,
-                  "color": "#28ca41"
+              "animateIn": false,
+              "textSide": "right",
+              "textAlign": "left",
+              "panelWidth": 0.5,
+              "title": "Video Engine",
+              "highlightLine": "**manifest-driven**",
+              "subtitle": "video generation",
+              "gap": 22,
+              "panelPadding": 20,
+              "panel": {
+                "type": "terminal",
+                "data": {
+                  "windowTitle": "video-engine",
+                  "prompt": "~/video-engine $ ",
+                  "height": "100%",
+                  "mascot": true,
+                  "welcomeMessage": "Welcome to Claude Code!",
+                  "showInputArea": true,
+                  "inputValue": "@browser test the login flow",
+                  "inputPlaceholder": "Type a command...",
+                  "commands": [
+                    {
+                      "text": "npx remotion studio",
+                      "delayMs": 700
+                    },
+                    {
+                      "text": "Server ready at http://localhost:3000",
+                      "delayMs": 1100,
+                      "isOutput": true,
+                      "color": "#28ca41"
+                    }
+                  ],
+                  "width": "100%",
+                  "maxWidth": "100%",
+                  "animateIn": false
                 }
-              ]
-            }
-          },
-          {
-            "id": "command-type",
-            "type": "typewriter",
-            "position": {
-              "left": 0.09,
-              "top": 0.67,
-              "width": 0.43,
-              "height": 0.12
+              }
             },
-            "enterAtMs": 1300,
-            "data": {
-              "text": "npx remotion render VideoFromManifest out/video.mp4",
-              "fontSize": 44,
-              "charFrames": 1,
-              "showCursor": true,
-              "color": "#dcdcdc",
-              "pauseAfter": "VideoFromManifest",
-              "transparent": true
-            }
+            "exitAtMs": null
           }
         ]
       }
@@ -169,14 +168,14 @@
       "type": "animated-card",
       "durationMs": 4500,
       "transition": {
-        "type": "scale-rotate",
-        "durationMs": 600
+        "type": "none",
+        "durationMs": 0
       },
       "data": {
         "headline": "6 **Scene Types**",
         "category": "Component Library",
         "description": "Title cards, terminals, typewriters, code blocks, animated cards, split intros, and camera sequences.",
-        "bgColor": "#DADBD4"
+        "bgColor": "#FEFDF9"
       }
     },
     {
@@ -184,8 +183,8 @@
       "type": "animated-card",
       "durationMs": 4500,
       "transition": {
-        "type": "scale-rotate",
-        "durationMs": 600
+        "type": "none",
+        "durationMs": 0
       },
       "data": {
         "headline": "What\u2019s **Working**",
@@ -194,7 +193,8 @@
         "bgColor": [
           "#4C3E8C",
           "#493C82"
-        ]
+        ],
+        "accentColor": "#FFFFFF"
       }
     },
     {
@@ -216,8 +216,8 @@
       "type": "animated-card",
       "durationMs": 4500,
       "transition": {
-        "type": "scale-rotate",
-        "durationMs": 600
+        "type": "none",
+        "durationMs": 0
       },
       "data": {
         "headline": "How You **Ship**",
@@ -226,7 +226,8 @@
         "bgColor": [
           "#2376CA",
           "#2071C1"
-        ]
+        ],
+        "accentColor": "#FFFFFF"
       }
     },
     {
@@ -240,7 +241,7 @@
       "data": {
         "textSide": "left",
         "textAlign": "left",
-        "panelWidth": 0.45,
+        "panelWidth": 0.5,
         "title": "Video Engine",
         "highlightLine": "**manifest-driven**",
         "subtitle": "video generation",
@@ -267,9 +268,13 @@
                 "isOutput": true,
                 "color": "#9cc7ff"
               }
-            ]
+            ],
+            "width": "100%",
+            "maxWidth": "100%"
           }
-        }
+        },
+        "gap": 22,
+        "panelPadding": 20
       }
     }
   ]

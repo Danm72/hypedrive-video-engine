@@ -15,6 +15,8 @@ export const TerminalScene: React.FC<SceneProps> = ({data, theme}) => {
   const prompt = (data.prompt as string) || '$ ';
   const bgColor = (data.bgColor as string) || theme.bgColor;
   const windowTitle = (data.windowTitle as string) || 'Terminal';
+  const width = (data.width as string | number) || undefined;
+  const maxWidth = (data.maxWidth as string | number) || undefined;
   const height = (data.height as string | number) || '70%';
   const mascot = data.mascot === true;
   const mascotScale = (data.mascotScale as number) || 2;
@@ -23,6 +25,7 @@ export const TerminalScene: React.FC<SceneProps> = ({data, theme}) => {
   const showInputArea = data.showInputArea === true;
   const inputValue = (data.inputValue as string) || '';
   const inputPlaceholder = (data.inputPlaceholder as string) || 'Type a command...';
+  const animateIn = data.animateIn !== false;
 
   return (
     <AbsoluteFill
@@ -36,6 +39,8 @@ export const TerminalScene: React.FC<SceneProps> = ({data, theme}) => {
         commands={commands}
         prompt={prompt}
         windowTitle={windowTitle}
+        width={width}
+        maxWidth={maxWidth}
         height={height}
         mascot={mascot}
         mascotScale={mascotScale}
@@ -44,6 +49,7 @@ export const TerminalScene: React.FC<SceneProps> = ({data, theme}) => {
         showInputArea={showInputArea}
         inputValue={inputValue}
         inputPlaceholder={inputPlaceholder}
+        animateIn={animateIn}
       />
     </AbsoluteFill>
   );

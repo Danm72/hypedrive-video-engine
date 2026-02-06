@@ -12,6 +12,7 @@ type Props = {
   bgColor?: string | [string, string];
   textColor?: string;
   accentColor?: string;
+  fontFamily?: string;
   serifFontFamily?: string;
   icon?: string;
   delay?: number;
@@ -21,15 +22,17 @@ export const AnimatedCard: React.FC<Props> = ({
   headline,
   category,
   description,
-  bgColor = '#DADBD4',
+  bgColor = '#FEFDF9',
   textColor,
   accentColor = '#D57456',
-  serifFontFamily = 'Playfair Display, Georgia, serif',
+  fontFamily = 'Source Sans 3, Inter, sans-serif',
+  serifFontFamily = 'DM Serif Display, serif',
   icon,
   delay = 0,
 }) => {
   const frame = useCurrentFrame();
-  const {fps, durationInFrames} = useVideoConfig();
+  const {fps, durationInFrames, width, height} = useVideoConfig();
+  const viewportScale = Math.max(0.75, Math.min(1.35, Math.min(width / 1280, height / 720)));
 
   const headlineSegments = parseHighlightedText(headline);
   const descriptionSegments = parseHighlightedText(description || '');
@@ -68,45 +71,53 @@ export const AnimatedCard: React.FC<Props> = ({
     return '#ffffff';
   })();
 
-  const enter = spring({frame, fps, delay, config: {damping: 12, stiffness: 150, mass: 0.6}});
+  const enter = spring({
+    frame,
+    fps,
+    delay,
+    config: {damping: 18, stiffness: 120, mass: 0.9},
+  });
   const exit = spring({
     frame,
     fps,
-    config: {damping: 15, stiffness: 120, mass: 0.8},
-    durationInFrames: 20,
-    delay: Math.max(0, durationInFrames - 20),
+    config: {damping: 20, stiffness: 110, mass: 1},
+    durationInFrames: 16,
+    delay: Math.max(0, durationInFrames - 16),
   });
 
-  const scale = interpolate(enter - exit, [-1, 0, 1], [0, 0, 1], {
+  const scale = interpolate(enter, [0, 1], [0.985, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
-  const translateY = interpolate(enter, [0, 1], [40, 0], {
+  const translateY = interpolate(enter, [0, 1], [16, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
-  const rotation = interpolate(enter, [0, 1], [-3, 0], {
+  const opacity = interpolate(enter - exit, [0, 1], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
+  const resolvedAccentColor =
+    resolvedTextColor === '#ffffff' ? '#ffffff' : accentColor;
 
   return (
     <div
       style={{
-        transform: `scale(${scale}) translateY(${translateY}px) rotate(${rotation}deg)`,
-        opacity: enter,
+        transform: `scale(${scale}) translateY(${translateY}px)`,
+        opacity,
         background: Array.isArray(bgColor)
           ? `linear-gradient(to bottom, ${bgColor[0]}, ${bgColor[1]})`
           : bgColor,
-        borderRadius: 24,
-        padding: 'min(80px, 5%)',
+        borderRadius: 30 * viewportScale,
+        padding: `${72 * viewportScale}px ${74 * viewportScale}px`,
         display: 'flex',
         flexDirection: 'column',
+        justifyContent: 'center',
         alignItems: 'flex-start',
-        gap: 16,
-        width: '100%',
-        maxWidth: '100%',
-        minHeight: '60%',
+        gap: 22 * viewportScale,
+        width: '84%',
+        maxWidth: 1580,
+        minHeight: '68%',
         boxSizing: 'border-box',
         boxShadow: '0 25px 80px rgba(0,0,0,0.4)',
       }}
@@ -114,12 +125,13 @@ export const AnimatedCard: React.FC<Props> = ({
       {category && (
         <div
           style={{
-            fontSize: 18,
-            fontWeight: 600,
+            fontSize: 18 * viewportScale,
+            fontWeight: 700,
+            fontFamily,
             textTransform: 'uppercase',
-            letterSpacing: 2,
+            letterSpacing: 2.8,
             color: resolvedTextColor,
-            opacity: 0.6,
+            opacity: 0.72,
           }}
         >
           {icon && <span style={{marginRight: 8}}>{icon}</span>}
@@ -128,27 +140,31 @@ export const AnimatedCard: React.FC<Props> = ({
       )}
       <h2
         style={{
-          fontSize: 80,
-          fontWeight: 800,
+          fontSize: 88 * viewportScale,
+          fontWeight: 600,
           fontFamily: serifFontFamily,
           color: resolvedTextColor,
           margin: 0,
-          lineHeight: 1.2,
+          lineHeight: 1.03,
+          maxWidth: '78%',
         }}
       >
-        {renderHighlightedText(headlineSegments, accentColor)}
+        {renderHighlightedText(headlineSegments, resolvedAccentColor)}
       </h2>
       {description && (
         <p
           style={{
-            fontSize: 24,
+            fontFamily,
+            fontSize: 34 * viewportScale,
+            fontWeight: 500,
             color: resolvedTextColor,
-            opacity: 0.7,
+            opacity: 0.94,
             margin: 0,
-            lineHeight: 1.5,
+            lineHeight: 1.2,
+            maxWidth: '76%',
           }}
         >
-          {renderHighlightedText(descriptionSegments, accentColor)}
+          {renderHighlightedText(descriptionSegments, resolvedAccentColor)}
         </p>
       )}
     </div>

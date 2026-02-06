@@ -14,6 +14,8 @@ type Props = {
   prompt?: string;
   bgColor?: string;
   windowTitle?: string;
+  width?: string | number;
+  maxWidth?: string | number;
   height?: string | number;
   mascot?: boolean;
   mascotScale?: number;
@@ -22,6 +24,7 @@ type Props = {
   showInputArea?: boolean;
   inputValue?: string;
   inputPlaceholder?: string;
+  animateIn?: boolean;
 };
 
 export const Terminal: React.FC<Props> = ({
@@ -29,18 +32,27 @@ export const Terminal: React.FC<Props> = ({
   prompt = '$ ',
   bgColor = '#181716',
   windowTitle = 'Terminal',
-  height = '70%',
+  width: terminalWidth = '92%',
+  maxWidth,
+  height = '82%',
   mascot = false,
-  mascotScale = 2,
+  mascotScale = 2.6,
   mascotSpriteSheet = 'sprites/claude-mascot.png',
   welcomeMessage,
   showInputArea = false,
   inputValue = '',
   inputPlaceholder = 'Type a command...',
+  animateIn = true,
 }) => {
   const frame = useCurrentFrame();
-  const {fps} = useVideoConfig();
-  const enter = spring({frame, fps, config: {damping: 15, stiffness: 120, mass: 0.8}});
+  const {fps, width, height: viewportHeight} = useVideoConfig();
+  const viewportScale = Math.max(
+    0.8,
+    Math.min(1.35, Math.min(width / 1280, viewportHeight / 720)),
+  );
+  const enter = animateIn
+    ? spring({frame, fps, config: {damping: 15, stiffness: 120, mass: 0.8}})
+    : 1;
   const scale = interpolate(enter, [0, 1], [0.95, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
@@ -68,7 +80,8 @@ export const Terminal: React.FC<Props> = ({
         backgroundColor: bgColor,
         borderRadius: 12,
         overflow: 'hidden',
-        width: '80%',
+        width: terminalWidth,
+        maxWidth: maxWidth ?? 1060 * viewportScale,
         height,
         display: 'flex',
         flexDirection: 'column',
@@ -80,19 +93,19 @@ export const Terminal: React.FC<Props> = ({
         style={{
           display: 'flex',
           alignItems: 'center',
-          gap: 8,
-          padding: '12px 16px',
+          gap: 8 * viewportScale,
+          padding: `${12 * viewportScale}px ${16 * viewportScale}px`,
           backgroundColor: '#252623',
         }}
       >
-        <div style={{width: 12, height: 12, borderRadius: '50%', backgroundColor: '#FF564B'}} />
-        <div style={{width: 12, height: 12, borderRadius: '50%', backgroundColor: '#FFBC13'}} />
-        <div style={{width: 12, height: 12, borderRadius: '50%', backgroundColor: '#1CD23A'}} />
+        <div style={{width: 12 * viewportScale, height: 12 * viewportScale, borderRadius: '50%', backgroundColor: '#FF564B'}} />
+        <div style={{width: 12 * viewportScale, height: 12 * viewportScale, borderRadius: '50%', backgroundColor: '#FFBC13'}} />
+        <div style={{width: 12 * viewportScale, height: 12 * viewportScale, borderRadius: '50%', backgroundColor: '#1CD23A'}} />
         <span
           style={{
             flex: 1,
             textAlign: 'center',
-            fontSize: 13,
+            fontSize: 14 * viewportScale,
             color: 'rgba(197, 196, 193, 0.5)',
             fontFamily: 'sans-serif',
           }}
@@ -108,11 +121,11 @@ export const Terminal: React.FC<Props> = ({
             backgroundColor: '#20201d',
             border: '1px solid #2f2f2c',
             borderRadius: 10,
-            padding: '12px 14px',
+            padding: `${12 * viewportScale}px ${14 * viewportScale}px`,
             display: 'flex',
             alignItems: 'center',
-            gap: 12,
-            minHeight: 62,
+            gap: 12 * viewportScale,
+            minHeight: 72 * viewportScale,
           }}
         >
           {mascot && (
@@ -126,7 +139,7 @@ export const Terminal: React.FC<Props> = ({
               style={{
                 color: '#C5C4C1',
                 fontFamily: 'Inter, sans-serif',
-                fontSize: 15,
+                fontSize: 18 * viewportScale,
               }}
             >
               {welcomeMessage}
@@ -138,9 +151,9 @@ export const Terminal: React.FC<Props> = ({
       {/* Terminal content */}
       <div
         style={{
-          padding: 24,
+          padding: 28 * viewportScale,
           fontFamily: '"Fira Code", monospace',
-          fontSize: 18,
+          fontSize: 24 * viewportScale,
           lineHeight: 1.6,
           flex: 1,
           overflow: 'hidden',
@@ -177,13 +190,13 @@ export const Terminal: React.FC<Props> = ({
             border: '1px solid #D57456',
             backgroundColor: '#222220',
             borderRadius: 10,
-            minHeight: 50,
+            minHeight: 62 * viewportScale,
             display: 'flex',
             alignItems: 'center',
-            padding: '0 14px',
+            padding: `0 ${14 * viewportScale}px`,
             fontFamily: '"Fira Code", monospace',
             color: '#DCDCDC',
-            fontSize: 15,
+            fontSize: 18 * viewportScale,
           }}
         >
           {inputValue || (

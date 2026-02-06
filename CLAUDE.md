@@ -120,6 +120,51 @@ npx remotion render VideoFromManifest \
 
 After rendering a video, use these scripts to analyze quality and compare against reference profiles.
 
+### Frame-by-Frame Comparison Process (Visual Style)
+
+Use this process when tuning style parity (UI sizing, typography, camera behavior, transitions), independent of story timing.
+
+1. Render current candidate:
+
+```bash
+npx remotion render VideoFromManifest out/video-engine-overhaul-720-v4.mp4 \
+  --props='{"manifest": ...}'
+```
+
+2. Generate triptych comparison frames (`generated | reference | diff`):
+
+```bash
+bash scripts/frame-compare.sh \
+  out/video-engine-overhaul-720-v4.mp4 \
+  "docs/Twitter Video Download.mp4" \
+  v1-720-v4 \
+  out/compare-frames \
+  30
+```
+
+3. Pull targeted stills from generated output for direct visual review:
+
+```bash
+mkdir -p out/review-v4
+ffmpeg -y -ss 26 -i out/video-engine-overhaul-720-v4.mp4 -vframes 1 out/review-v4/generated-blue.jpg
+ffmpeg -y -ss 17 -i out/video-engine-overhaul-720-v4.mp4 -vframes 1 out/review-v4/generated-purple.jpg
+ffmpeg -y -ss 12 -i out/video-engine-overhaul-720-v4.mp4 -vframes 1 out/review-v4/generated-white.jpg
+```
+
+4. Review specific problem windows (example around the awkward second scene):
+- `out/compare-frames/v1-720-v4/triptych/frame_00136.jpg`
+- `out/compare-frames/v1-720-v4/triptych/frame_00137.jpg`
+- `out/compare-frames/v1-720-v4/triptych/frame_00149.jpg`
+
+5. Compare against reference using style criteria only:
+- Continuous camera on same subject
+- Transition behavior (no unintended fade/cross-scene ghosting)
+- UI element sizing and placement
+- Typography scale/weight/legibility
+- Card margins, radius, and vertical alignment
+
+6. Apply one focused change set, rerender, and repeat from step 2.
+
 ### Scripts
 
 | Script | Purpose | Usage |

@@ -12,6 +12,7 @@ export const SplitIntroScene: React.FC<SceneProps> = ({data, theme, durationMs})
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
 
+  const animateIn = data.animateIn !== false;
   const textSide = (data.textSide as 'left' | 'right') || 'left';
   const panelWidth = (data.panelWidth as number) || 0.55;
   const textAlign = (data.textAlign as 'left' | 'center' | 'right') || (textSide === 'left' ? 'left' : 'right');
@@ -20,16 +21,18 @@ export const SplitIntroScene: React.FC<SceneProps> = ({data, theme, durationMs})
   const subtitle = (data.subtitle as string) || '';
   const bgColor = (data.bgColor as string) || theme.bgColor;
   const panel = (data.panel as PanelSpec) || null;
-  const gap = (data.gap as number) || 36;
-  const panelPadding = (data.panelPadding as number) || 32;
+  const gap = (data.gap as number) || 24;
+  const panelPadding = (data.panelPadding as number) || 20;
 
   const PanelComponent = panel ? SCENE_REGISTRY[panel.type] : null;
 
-  const introSpring = spring({
-    frame,
-    fps,
-    config: {damping: 18, stiffness: 100, mass: 1},
-  });
+  const introSpring = animateIn
+    ? spring({
+        frame,
+        fps,
+        config: {damping: 18, stiffness: 100, mass: 1},
+      })
+    : 1;
 
   const textX = interpolate(introSpring, [0, 1], [textSide === 'left' ? -30 : 30, 0], {
     extrapolateLeft: 'clamp',

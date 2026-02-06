@@ -31,7 +31,8 @@ type ZoomTarget = {
 type ScaleRotateProps = {
   startScale?: number;
   exitScale?: number;
-  rotationDeg?: number;
+  enterTranslateY?: number;
+  exitTranslateY?: number;
 };
 
 type ZoomProps = {
@@ -44,25 +45,26 @@ const ScaleRotatePresentation: React.FC<
   TransitionPresentationComponentProps<ScaleRotateProps>
 > = ({children, presentationDirection, presentationProgress, passedProps}) => {
   const entering = presentationDirection === 'entering';
-  const startScale = passedProps.startScale ?? 0.82;
-  const exitScale = passedProps.exitScale ?? 1.08;
-  const rotationDeg = passedProps.rotationDeg ?? 5;
+  const startScale = passedProps.startScale ?? 0.96;
+  const exitScale = passedProps.exitScale ?? 1.02;
+  const enterTranslateY = passedProps.enterTranslateY ?? 24;
+  const exitTranslateY = passedProps.exitTranslateY ?? -8;
 
   const scale = entering
     ? startScale + (1 - startScale) * presentationProgress
     : 1 + (exitScale - 1) * presentationProgress;
-  const rotate = entering
-    ? rotationDeg * (1 - presentationProgress)
-    : -rotationDeg * presentationProgress;
+  const translateY = entering
+    ? enterTranslateY * (1 - presentationProgress)
+    : exitTranslateY * presentationProgress;
   const opacity = entering
-    ? presentationProgress
-    : 1 - presentationProgress * 0.8;
+    ? 0.92 + presentationProgress * 0.08
+    : 1 - presentationProgress * 0.08;
 
   return (
     <AbsoluteFill
       style={{
         opacity,
-        transform: `scale(${scale}) rotate(${rotate}deg)`,
+        transform: `translateY(${translateY}px) scale(${scale})`,
       }}
     >
       {children}

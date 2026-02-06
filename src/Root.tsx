@@ -1,12 +1,17 @@
 import {Composition} from 'remotion';
-import {loadFont as loadPlayfairDisplay, fontFamily as playfairFontFamily} from '@remotion/google-fonts/PlayfairDisplay';
+import {loadFont as loadCormorantGaramond, fontFamily as cormorantGaramondFontFamily} from '@remotion/google-fonts/CormorantGaramond';
+import {loadFont as loadManrope, fontFamily as manropeFontFamily} from '@remotion/google-fonts/Manrope';
 import {z} from 'zod';
 import {VideoFromManifest} from './compositions/VideoFromManifest';
 import {VideoManifestSchema} from './types/manifest';
 import {calculateMetadata} from './calculateMetadata';
 
-const {fontFamily: loadedSerifFontFamily} = loadPlayfairDisplay('normal', {
-  weights: ['700', '800'],
+const {fontFamily: loadedSerifFontFamily} = loadCormorantGaramond('normal', {
+  weights: ['600', '700'],
+  subsets: ['latin'],
+});
+const {fontFamily: loadedSansFontFamily} = loadManrope('normal', {
+  weights: ['500', '600', '700'],
   subsets: ['latin'],
 });
 
@@ -23,9 +28,9 @@ const defaultManifest = {
     primaryColor: '#D57456',
     accentColor: '#D57456',
     textColor: '#ffffff',
-    fontFamily: 'Inter',
+    fontFamily: loadedSansFontFamily || manropeFontFamily,
     monoFontFamily: 'Fira Code',
-    serifFontFamily: loadedSerifFontFamily || playfairFontFamily,
+    serifFontFamily: loadedSerifFontFamily || cormorantGaramondFontFamily,
   },
   scenes: [
     {

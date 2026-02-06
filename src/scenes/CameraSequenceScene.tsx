@@ -13,6 +13,7 @@ type PositionedElement = {
     height: number;
   };
   data?: Record<string, unknown>;
+  animateIn?: boolean;
   enterAtMs?: number;
   exitAtMs?: number | null;
 };
@@ -79,13 +80,16 @@ export const CameraSequenceScene: React.FC<SceneProps> = ({data, theme, duration
             height: Math.min(1, view.height + visibilityPadding * 2),
           };
           const isNearCamera = intersects(position, paddedView);
+          const animateIn = element.animateIn !== false;
 
           const enterAtFrames = Math.round(((element.enterAtMs ?? 0) / 1000) * fps);
-          const enterProgress = spring({
-            frame: frame - enterAtFrames,
-            fps,
-            config: ENTRY_SPRING,
-          });
+          const enterProgress = animateIn
+            ? spring({
+                frame: frame - enterAtFrames,
+                fps,
+                config: ENTRY_SPRING,
+              })
+            : 1;
 
           const exitAtMs = element.exitAtMs;
           const exitProgress =
@@ -98,7 +102,9 @@ export const CameraSequenceScene: React.FC<SceneProps> = ({data, theme, duration
               : 0;
 
           const opacity = Math.max(0, Math.min(1, enterProgress - exitProgress));
-          const localScale = 0.96 + Math.max(0, Math.min(1, enterProgress)) * 0.04;
+          const localScale = animateIn
+            ? 0.96 + Math.max(0, Math.min(1, enterProgress)) * 0.04
+            : 1;
 
           if (!isNearCamera && opacity <= 0.01) {
             return null;

@@ -1,0 +1,281 @@
+{
+  "meta": {
+    "title": "Video Engine Demo",
+    "fps": 30,
+    "width": 1280,
+    "height": 720,
+    "loop": true
+  },
+  "theme": {
+    "bgColor": "#0a0a0a",
+    "primaryColor": "#D57456",
+    "accentColor": "#D57456",
+    "textColor": "#ffffff",
+    "fontFamily": "Source Sans 3",
+    "monoFontFamily": "Fira Code",
+    "serifFontFamily": "DM Serif Display, serif"
+  },
+  "music": {
+    "prompt": "Warm uplifting lo-fi electronic beats, major key, gentle bass-heavy groove with bright synth pads, positive productivity vibe, steady confident rhythm, coding music that feels like an achievement unlocked, 92 BPM, instrumental only",
+    "durationMs": 35000,
+    "volume": 0.15,
+    "cached": "audio/music/innovation-horizon.mp3"
+  },
+  "scenes": [
+    {
+      "id": "intro-split",
+      "type": "split-intro",
+      "durationMs": 5000,
+      "data": {
+        "textSide": "right",
+        "textAlign": "left",
+        "panelWidth": 0.5,
+        "title": "Video Engine",
+        "highlightLine": "**manifest-driven**",
+        "subtitle": "video generation",
+        "panel": {
+          "type": "terminal",
+          "data": {
+            "windowTitle": "video-engine",
+            "prompt": "~/video-engine $ ",
+            "height": "100%",
+            "mascot": true,
+            "welcomeMessage": "Welcome to Claude Code!",
+            "showInputArea": true,
+            "inputValue": "@browser test the login flow",
+            "inputPlaceholder": "Type a command...",
+            "commands": [
+              {
+                "text": "npx remotion studio",
+                "delayMs": 700
+              },
+              {
+                "text": "Server ready at http://localhost:3000",
+                "delayMs": 1100,
+                "isOutput": true,
+                "color": "#28ca41"
+              }
+            ],
+            "width": "100%",
+            "maxWidth": "100%"
+          }
+        },
+        "gap": 22,
+        "panelPadding": 20
+      }
+    },
+    {
+      "id": "camera-terminal-zoom",
+      "type": "camera-sequence",
+      "durationMs": 6000,
+      "transition": {
+        "type": "none",
+        "durationMs": 0
+      },
+      "data": {
+        "canvasWidth": 1280,
+        "canvasHeight": 720,
+        "keyframes": [
+          {
+            "atMs": 0,
+            "view": {
+              "left": 0,
+              "top": 0,
+              "width": 1,
+              "height": 1
+            },
+            "easing": "spring"
+          },
+          {
+            "atMs": 2800,
+            "view": {
+              "left": 0.01,
+              "top": 0.58,
+              "width": 0.57,
+              "height": 0.34
+            },
+            "easing": "spring"
+          },
+          {
+            "atMs": 5200,
+            "view": {
+              "left": 0.03,
+              "top": 0.61,
+              "width": 0.52,
+              "height": 0.3
+            },
+            "easing": "ease-out"
+          }
+        ],
+        "elements": [
+          {
+            "id": "split-base",
+            "type": "split-intro",
+            "position": {
+              "left": 0,
+              "top": 0,
+              "width": 1,
+              "height": 1
+            },
+            "animateIn": false,
+            "enterAtMs": 0,
+            "data": {
+              "animateIn": false,
+              "textSide": "right",
+              "textAlign": "left",
+              "panelWidth": 0.5,
+              "title": "Video Engine",
+              "highlightLine": "**manifest-driven**",
+              "subtitle": "video generation",
+              "gap": 22,
+              "panelPadding": 20,
+              "panel": {
+                "type": "terminal",
+                "data": {
+                  "windowTitle": "video-engine",
+                  "prompt": "~/video-engine $ ",
+                  "height": "100%",
+                  "mascot": true,
+                  "welcomeMessage": "Welcome to Claude Code!",
+                  "showInputArea": true,
+                  "inputValue": "@browser test the login flow",
+                  "inputPlaceholder": "Type a command...",
+                  "commands": [
+                    {
+                      "text": "npx remotion studio",
+                      "delayMs": 700
+                    },
+                    {
+                      "text": "Server ready at http://localhost:3000",
+                      "delayMs": 1100,
+                      "isOutput": true,
+                      "color": "#28ca41"
+                    }
+                  ],
+                  "width": "100%",
+                  "maxWidth": "100%",
+                  "animateIn": false
+                }
+              }
+            },
+            "exitAtMs": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-types-card",
+      "type": "animated-card",
+      "durationMs": 4500,
+      "transition": {
+        "type": "none",
+        "durationMs": 0
+      },
+      "data": {
+        "headline": "6 **Scene Types**",
+        "category": "Component Library",
+        "description": "Title cards, terminals, typewriters, code blocks, animated cards, split intros, and camera sequences.",
+        "bgColor": "#FEFDF9"
+      }
+    },
+    {
+      "id": "purple-card",
+      "type": "animated-card",
+      "durationMs": 4500,
+      "transition": {
+        "type": "none",
+        "durationMs": 0
+      },
+      "data": {
+        "headline": "What\u2019s **Working**",
+        "category": "Insights",
+        "description": "Move from static slides to cinematic motion with deliberate pacing and depth.",
+        "bgColor": [
+          "#4C3E8C",
+          "#493C82"
+        ],
+        "accentColor": "#FFFFFF"
+      }
+    },
+    {
+      "id": "manifest-code",
+      "type": "code-block",
+      "durationMs": 5000,
+      "transition": {
+        "type": "zoom-in",
+        "durationMs": 600
+      },
+      "data": {
+        "language": "json",
+        "revealMode": "line-by-line",
+        "code": "{\n  \"type\": \"split-intro\",\n  \"transition\": {\"type\": \"camera-zoom\"},\n  \"data\": {\n    \"highlightLine\": \"**manifest-driven**\",\n    \"panel\": {\"type\": \"terminal\"}\n  }\n}"
+      }
+    },
+    {
+      "id": "blue-card",
+      "type": "animated-card",
+      "durationMs": 4500,
+      "transition": {
+        "type": "none",
+        "durationMs": 0
+      },
+      "data": {
+        "headline": "How You **Ship**",
+        "category": "Rendering",
+        "description": "Every frame is React. Motion, typography, and layout are all data-driven.",
+        "bgColor": [
+          "#2376CA",
+          "#2071C1"
+        ],
+        "accentColor": "#FFFFFF"
+      }
+    },
+    {
+      "id": "outro-split",
+      "type": "split-intro",
+      "durationMs": 5500,
+      "transition": {
+        "type": "zoom-out",
+        "durationMs": 700
+      },
+      "data": {
+        "textSide": "left",
+        "textAlign": "left",
+        "panelWidth": 0.5,
+        "title": "Video Engine",
+        "highlightLine": "**manifest-driven**",
+        "subtitle": "video generation",
+        "panel": {
+          "type": "terminal",
+          "data": {
+            "windowTitle": "video-engine",
+            "prompt": "~/video-engine $ ",
+            "height": "100%",
+            "mascot": true,
+            "welcomeMessage": "Welcome to Claude Code!",
+            "showInputArea": true,
+            "inputValue": "npx remotion render VideoFromManifest out/video.mp4",
+            "commands": [
+              {
+                "text": "Rendered 1050 frames in 12.4s",
+                "delayMs": 700,
+                "isOutput": true,
+                "color": "#28ca41"
+              },
+              {
+                "text": "Output: out/video.mp4 (2.0 MB)",
+                "delayMs": 500,
+                "isOutput": true,
+                "color": "#9cc7ff"
+              }
+            ],
+            "width": "100%",
+            "maxWidth": "100%"
+          }
+        },
+        "gap": 22,
+        "panelPadding": 20
+      }
+    }
+  ]
+}
