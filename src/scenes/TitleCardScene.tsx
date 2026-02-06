@@ -1,5 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate} from 'remotion';
+import {SPRING_PRESETS} from '../lib/springs';
 import type {SceneProps} from './index';
 import {
   parseHighlightedText,
@@ -16,12 +17,12 @@ export const TitleCardScene: React.FC<SceneProps> = ({data, theme}) => {
   const titleSegments = parseHighlightedText(title);
   const subtitleSegments = parseHighlightedText(subtitle);
 
-  const titleSpring = spring({frame, fps, config: {damping: 18, stiffness: 100, mass: 1.0}});
+  const titleSpring = spring({frame, fps, config: SPRING_PRESETS.gentleEnter});
   const subtitleSpring = spring({
     frame,
     fps,
     delay: 10,
-    config: {damping: 18, stiffness: 100, mass: 1.0},
+    config: SPRING_PRESETS.gentleEnter,
   });
 
   const titleScale = interpolate(titleSpring, [0, 1], [0.8, 1], {

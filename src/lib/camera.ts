@@ -1,4 +1,5 @@
 import {Easing, interpolate, spring} from 'remotion';
+import {SPRING_PRESETS} from './springs';
 
 export type CameraView = {
   left: number;
@@ -27,11 +28,7 @@ const DEFAULT_VIEW: CameraView = {
   height: 1,
 };
 
-const CAMERA_SPRING = {
-  damping: 15,
-  stiffness: 120,
-  mass: 0.8,
-};
+const CAMERA_SPRING = SPRING_PRESETS.standardEnter;
 
 const clamp = (value: number, min: number, max: number): number =>
   Math.min(max, Math.max(min, value));
