@@ -3,7 +3,8 @@
     "title": "Video Engine Demo",
     "fps": 30,
     "width": 1920,
-    "height": 1080
+    "height": 1080,
+    "loop": true
   },
   "theme": {
     "bgColor": "#0a0a0a",
@@ -11,202 +12,265 @@
     "accentColor": "#D57456",
     "textColor": "#ffffff",
     "fontFamily": "Inter",
-    "monoFontFamily": "Fira Code"
+    "monoFontFamily": "Fira Code",
+    "serifFontFamily": "Playfair Display, Georgia, serif"
   },
   "music": {
-    "prompt": "Upbeat positive lo-fi electronic music, warm happy vibes, gentle piano and soft synth pads, feel-good coding playlist, light and joyful atmosphere, 120 BPM, instrumental only",
+    "prompt": "Warm uplifting lo-fi electronic beats, major key, gentle bass-heavy groove with bright synth pads, positive productivity vibe, steady confident rhythm, coding music that feels like an achievement unlocked, 92 BPM, instrumental only",
     "durationMs": 35000,
     "volume": 0.15,
-    "cached": "audio/music/1a96ddc2c8a2a4bf.mp3"
+    "cached": "audio/music/innovation-horizon.mp3"
   },
   "scenes": [
     {
-      "id": "intro",
-      "type": "title-card",
-      "durationMs": 3000,
+      "id": "intro-split",
+      "type": "split-intro",
+      "durationMs": 5000,
       "data": {
+        "textSide": "right",
+        "textAlign": "left",
+        "panelWidth": 0.45,
         "title": "Video Engine",
-        "subtitle": "Manifest-driven video generation"
-      },
-      "transition": {
-        "type": "fade",
-        "durationMs": 500
-      },
-      "audio": [
-        {
-          "prompt": "Digital whoosh transition with soft bass impact, futuristic UI sound, smooth and clean, not harsh",
-          "triggerMs": 0,
-          "durationS": 1,
-          "volume": 0.5,
-          "cached": "audio/sfx/5d6bfc6bd0227787.mp3"
+        "highlightLine": "**manifest-driven**",
+        "subtitle": "video generation",
+        "panel": {
+          "type": "terminal",
+          "data": {
+            "windowTitle": "video-engine",
+            "prompt": "~/video-engine $ ",
+            "height": "100%",
+            "mascot": true,
+            "welcomeMessage": "Welcome to Claude Code!",
+            "showInputArea": true,
+            "inputPlaceholder": "Type a command...",
+            "commands": [
+              {
+                "text": "npx remotion studio",
+                "delayMs": 700
+              },
+              {
+                "text": "Server ready at http://localhost:3000",
+                "delayMs": 1100,
+                "isOutput": true,
+                "color": "#28ca41"
+              }
+            ]
+          }
         }
-      ]
+      }
     },
     {
-      "id": "terminal-demo",
-      "type": "terminal",
-      "durationMs": 8000,
+      "id": "camera-terminal-zoom",
+      "type": "camera-sequence",
+      "durationMs": 6000,
+      "transition": {
+        "type": "camera-zoom",
+        "durationMs": 700,
+        "target": {
+          "left": 0.05,
+          "top": 0.62,
+          "width": 0.55,
+          "height": 0.28
+        }
+      },
       "data": {
-        "windowTitle": "video-engine",
-        "prompt": "~/video-engine $",
-        "commands": [
+        "canvasWidth": 3840,
+        "canvasHeight": 2160,
+        "keyframes": [
           {
-            "text": "npx remotion studio",
-            "delayMs": 800
+            "atMs": 0,
+            "view": {
+              "left": 0,
+              "top": 0,
+              "width": 1,
+              "height": 1
+            },
+            "easing": "spring"
           },
           {
-            "text": "Server ready at http://localhost:3000",
-            "delayMs": 1200,
-            "isOutput": true,
-            "color": "#10b981"
+            "atMs": 2600,
+            "view": {
+              "left": 0.05,
+              "top": 0.62,
+              "width": 0.55,
+              "height": 0.28
+            },
+            "easing": "spring"
           },
           {
-            "text": "npx remotion render VideoFromManifest out/video.mp4",
-            "delayMs": 1500
+            "atMs": 5200,
+            "view": {
+              "left": 0.04,
+              "top": 0.6,
+              "width": 0.58,
+              "height": 0.32
+            },
+            "easing": "ease-out"
+          }
+        ],
+        "elements": [
+          {
+            "id": "terminal-panel",
+            "type": "terminal",
+            "position": {
+              "left": 0.03,
+              "top": 0.06,
+              "width": 0.52,
+              "height": 0.88
+            },
+            "enterAtMs": 0,
+            "data": {
+              "windowTitle": "video-engine",
+              "prompt": "~/video-engine $ ",
+              "height": "100%",
+              "mascot": true,
+              "welcomeMessage": "Welcome to Claude Code!",
+              "showInputArea": true,
+              "inputPlaceholder": "Type a command...",
+              "commands": [
+                {
+                  "text": "npx remotion studio",
+                  "delayMs": 700
+                },
+                {
+                  "text": "Server ready at http://localhost:3000",
+                  "delayMs": 1100,
+                  "isOutput": true,
+                  "color": "#28ca41"
+                }
+              ]
+            }
           },
           {
-            "text": "Rendering frame 1/1050...",
-            "delayMs": 600,
-            "isOutput": true
-          },
-          {
-            "text": "Rendered 1050 frames in 12.4s",
-            "delayMs": 800,
-            "isOutput": true,
-            "color": "#10b981"
-          },
-          {
-            "text": "Output: out/video.mp4 (4.2 MB)",
-            "delayMs": 400,
-            "isOutput": true,
-            "color": "#3b82f6"
+            "id": "command-type",
+            "type": "typewriter",
+            "position": {
+              "left": 0.09,
+              "top": 0.67,
+              "width": 0.43,
+              "height": 0.12
+            },
+            "enterAtMs": 1300,
+            "data": {
+              "text": "npx remotion render VideoFromManifest out/video.mp4",
+              "fontSize": 44,
+              "charFrames": 1,
+              "showCursor": true,
+              "color": "#dcdcdc",
+              "pauseAfter": "VideoFromManifest",
+              "transparent": true
+            }
           }
         ]
-      },
-      "transition": {
-        "type": "slide",
-        "durationMs": 500
-      },
-      "audio": [
-        {
-          "prompt": "Soft mechanical keyboard typing sounds, gentle key clicks, coding atmosphere",
-          "triggerMs": 500,
-          "durationS": 5,
-          "volume": 0.3,
-          "cached": "audio/sfx/0a58c493676c1c37.mp3"
-        }
-      ]
+      }
     },
     {
       "id": "scene-types-card",
       "type": "animated-card",
-      "durationMs": 4000,
+      "durationMs": 4500,
+      "transition": {
+        "type": "scale-rotate",
+        "durationMs": 600
+      },
       "data": {
-        "headline": "6 Scene Types",
+        "headline": "6 **Scene Types**",
         "category": "Component Library",
-        "description": "Title cards, terminals, typewriters, code blocks, animated cards, and split layouts.",
-        "icon": "layers",
+        "description": "Title cards, terminals, typewriters, code blocks, animated cards, split intros, and camera sequences.",
         "bgColor": "#DADBD4"
-      },
-      "transition": {
-        "type": "fade",
-        "durationMs": 500
-      },
-      "audio": [
-        {
-          "prompt": "Soft digital card flip with gentle whoosh, UI element appearing, subtle and clean",
-          "triggerMs": 0,
-          "durationS": 0.5,
-          "volume": 0.5,
-          "cached": "audio/sfx/ca67dd54e5bbe04c.mp3"
-        }
-      ]
+      }
     },
     {
-      "id": "code-snippet",
+      "id": "purple-card",
+      "type": "animated-card",
+      "durationMs": 4500,
+      "transition": {
+        "type": "scale-rotate",
+        "durationMs": 600
+      },
+      "data": {
+        "headline": "What\u2019s **Working**",
+        "category": "Insights",
+        "description": "Move from static slides to cinematic motion with deliberate pacing and depth.",
+        "bgColor": [
+          "#4C3E8C",
+          "#493C82"
+        ]
+      }
+    },
+    {
+      "id": "manifest-code",
       "type": "code-block",
-      "durationMs": 6000,
+      "durationMs": 5000,
+      "transition": {
+        "type": "zoom-in",
+        "durationMs": 600
+      },
       "data": {
-        "language": "typescript",
+        "language": "json",
         "revealMode": "line-by-line",
-        "code": "const manifest = {\n  meta: { title: \"My Video\", fps: 30 },\n  scenes: [\n    { type: \"title-card\",\n      durationMs: 3000,\n      data: { title: \"Hello World\" } },\n    { type: \"terminal\",\n      durationMs: 5000,\n      data: { commands: [...] } }\n  ]\n};"
-      },
-      "transition": {
-        "type": "wipe",
-        "durationMs": 500
-      },
-      "audio": [
-        {
-          "prompt": "Smooth digital zoom effect sound, camera focus transition, cinematic but subtle",
-          "triggerMs": 0,
-          "durationS": 0.5,
-          "volume": 0.4,
-          "cached": "audio/sfx/f93a49fc398e7719.mp3"
-        }
-      ]
+        "code": "{\n  \"type\": \"split-intro\",\n  \"transition\": {\"type\": \"camera-zoom\"},\n  \"data\": {\n    \"highlightLine\": \"**manifest-driven**\",\n    \"panel\": {\"type\": \"terminal\"}\n  }\n}"
+      }
     },
     {
-      "id": "typewriter-tagline",
-      "type": "typewriter",
-      "durationMs": 5000,
-      "data": {
-        "text": "From JSON manifest to polished MP4 in seconds.",
-        "fontSize": 64,
-        "showCursor": true,
-        "pauseAfter": "JSON manifest"
-      },
+      "id": "blue-card",
+      "type": "animated-card",
+      "durationMs": 4500,
       "transition": {
-        "type": "fade",
-        "durationMs": 500
+        "type": "scale-rotate",
+        "durationMs": 600
       },
-      "audio": []
+      "data": {
+        "headline": "How You **Ship**",
+        "category": "Rendering",
+        "description": "Every frame is React. Motion, typography, and layout are all data-driven.",
+        "bgColor": [
+          "#2376CA",
+          "#2071C1"
+        ]
+      }
     },
     {
-      "id": "features-split",
-      "type": "split-layout",
-      "durationMs": 5000,
+      "id": "outro-split",
+      "type": "split-intro",
+      "durationMs": 5500,
+      "transition": {
+        "type": "zoom-out",
+        "durationMs": 700
+      },
       "data": {
-        "ratio": 0.5,
-        "gap": 40,
-        "left": {
-          "type": "animated-card",
+        "textSide": "left",
+        "textAlign": "left",
+        "panelWidth": 0.45,
+        "title": "Video Engine",
+        "highlightLine": "**manifest-driven**",
+        "subtitle": "video generation",
+        "panel": {
+          "type": "terminal",
           "data": {
-            "headline": "Audio-First",
-            "category": "Pipeline",
-            "description": "Audio durations drive the timeline. Music and SFX generated via ElevenLabs.",
-            "bgColor": "#4C3E8C"
-          }
-        },
-        "right": {
-          "type": "animated-card",
-          "data": {
-            "headline": "React-Powered",
-            "category": "Rendering",
-            "description": "Every frame is a React component. Spring physics and interpolation built in.",
-            "bgColor": "#2376CA"
+            "windowTitle": "video-engine",
+            "prompt": "~/video-engine $ ",
+            "height": "100%",
+            "mascot": true,
+            "welcomeMessage": "Welcome to Claude Code!",
+            "showInputArea": true,
+            "inputValue": "npx remotion render VideoFromManifest out/video.mp4",
+            "commands": [
+              {
+                "text": "Rendered 1050 frames in 12.4s",
+                "delayMs": 700,
+                "isOutput": true,
+                "color": "#28ca41"
+              },
+              {
+                "text": "Output: out/video.mp4 (2.0 MB)",
+                "delayMs": 500,
+                "isOutput": true,
+                "color": "#9cc7ff"
+              }
+            ]
           }
         }
-      },
-      "transition": {
-        "type": "slide",
-        "durationMs": 500
-      },
-      "audio": []
-    },
-    {
-      "id": "outro",
-      "type": "title-card",
-      "durationMs": 4000,
-      "data": {
-        "title": "Built with Remotion",
-        "subtitle": "React-powered video",
-        "bgColor": "#0a0a0a"
-      },
-      "transition": {
-        "type": "fade",
-        "durationMs": 500
-      },
-      "audio": []
+      }
     }
   ]
 }

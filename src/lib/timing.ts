@@ -7,14 +7,24 @@ export function framesToMs(frames: number, fps: number): number {
 }
 
 export function computeSceneOffsets(
-  scenes: Array<{durationMs: number}>,
+  scenes: Array<{
+    durationMs: number;
+    transition?: {type?: string; durationMs?: number};
+  }>,
   fps: number,
 ): Array<{startFrame: number; durationInFrames: number}> {
   let currentFrame = 0;
-  return scenes.map((scene) => {
+  return scenes.map((scene, index) => {
     const startFrame = currentFrame;
     const durationInFrames = msToFrames(scene.durationMs, fps);
     currentFrame += durationInFrames;
+
+    const nextTransition = scenes[index + 1]?.transition;
+    if (nextTransition && nextTransition.type !== 'none') {
+      const overlapFrames = msToFrames(nextTransition.durationMs ?? 0, fps);
+      currentFrame -= Math.floor(overlapFrames / 2);
+    }
+
     return {startFrame, durationInFrames};
   });
 }

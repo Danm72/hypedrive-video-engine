@@ -10,20 +10,22 @@ export const TypewriterScene: React.FC<SceneProps> = ({data, theme}) => {
   const charFrames = (data.charFrames as number) || 2;
   const showCursor = data.showCursor !== false;
   const pauseAfter = (data.pauseAfter as string) || '';
+  const transparent = data.transparent === true;
 
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: theme.bgColor,
+        backgroundColor: transparent ? 'transparent' : theme.bgColor,
         justifyContent: 'center',
         alignItems: 'center',
-        padding: 80,
+        padding: transparent ? 0 : 80,
       }}
     >
       <TypewriterText
         text={text}
         fontSize={fontSize}
         color={color}
+        accentColor={theme.accentColor}
         fontFamily={theme.monoFontFamily}
         charFrames={charFrames}
         showCursor={showCursor}

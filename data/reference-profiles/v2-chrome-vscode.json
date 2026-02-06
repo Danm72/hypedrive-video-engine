@@ -11,7 +11,21 @@
     "confidence": 0.859
   },
   "chords": {
-    "sequence": ["C", "C", "G", "Am", "Am", "F", "F", "G", "C", "C", "C", "C", "G"],
+    "sequence": [
+      "C",
+      "C",
+      "G",
+      "Am",
+      "Am",
+      "F",
+      "F",
+      "G",
+      "C",
+      "C",
+      "C",
+      "C",
+      "G"
+    ],
     "unique_progression": "C \u2192 G \u2192 Am \u2192 F \u2192 G \u2192 C \u2192 G",
     "roman_numeral": "I \u2192 V \u2192 vi \u2192 IV \u2192 V \u2192 I \u2192 V",
     "major_segment_count": 11,
@@ -26,8 +40,23 @@
     "harmonic_ratio": 0.687,
     "brightness": "warm",
     "overall": "positive",
-    "descriptors": ["clean", "positive", "optimistic", "productive", "chill", "upbeat", "bright harmonics"],
-    "anti_descriptors": ["dark", "moody", "atmospheric", "dreamy", "melancholic", "minor"]
+    "descriptors": [
+      "clean",
+      "positive",
+      "optimistic",
+      "productive",
+      "chill",
+      "upbeat",
+      "bright harmonics"
+    ],
+    "anti_descriptors": [
+      "dark",
+      "moody",
+      "atmospheric",
+      "dreamy",
+      "melancholic",
+      "minor"
+    ]
   },
   "frequency_bands": {
     "bass_pct": 33.8,
@@ -65,14 +94,63 @@
     "avg_scene_duration_s": 6.9,
     "overall_brightness": 47,
     "primary_background": "#000000",
-    "accent_colors": ["#E06060", "#602020"],
-    "motion_types": ["crossfade"],
-    "layout_sequence": ["full-width", "center", "center", "center"],
+    "accent_colors": [
+      "#E06060",
+      "#602020"
+    ],
+    "motion_types": [
+      "crossfade"
+    ],
+    "layout_sequence": [
+      "full-width",
+      "center",
+      "center",
+      "center"
+    ],
     "color_phases": {
-      "vscode_input": {"dominant": "#202020", "accent": "#E06060", "brightness": 22},
-      "split_view": {"dominant": "#202020", "secondary": "#E0E0E0", "brightness": 91},
-      "transition": {"dominant": "#202020", "brightness": 57},
-      "outro": {"dominant": "#202020", "accent": "#E06060", "brightness": 17}
-    }
+      "vscode_input": {
+        "dominant": "#202020",
+        "accent": "#E06060",
+        "brightness": 22
+      },
+      "split_view": {
+        "dominant": "#202020",
+        "secondary": "#E0E0E0",
+        "brightness": 91
+      },
+      "transition": {
+        "dominant": "#202020",
+        "brightness": 57
+      },
+      "outro": {
+        "dominant": "#202020",
+        "accent": "#E06060",
+        "brightness": 17
+      }
+    },
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "background_hex": "#000000",
+    "accent_hex": "#E06060",
+    "expected_scene_count": {
+      "min": 3,
+      "max": 5
+    },
+    "expected_duration_s": {
+      "min": 23.7,
+      "max": 31.7
+    },
+    "brightness_range": {
+      "min": 22,
+      "max": 72
+    },
+    "transition_types": [
+      "fade"
+    ],
+    "accent_color_tolerance": 40,
+    "min_contrast_ratio": 3.0,
+    "max_clipping_ratio": 0.18
   }
 }

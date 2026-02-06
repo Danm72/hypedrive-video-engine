@@ -1,10 +1,15 @@
 import React from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useVideoConfig} from 'remotion';
-import {TransitionSeries, linearTiming} from '@remotion/transitions';
+import {
+  TransitionSeries,
+  linearTiming,
+  type TransitionPresentation,
+  type TransitionPresentationComponentProps,
+} from '@remotion/transitions';
 import {fade} from '@remotion/transitions/fade';
 import {slide} from '@remotion/transitions/slide';
 import {wipe} from '@remotion/transitions/wipe';
-import type {VideoManifest, Scene} from '../types/manifest';
+import type {VideoManifest} from '../types/manifest';
 import {SCENE_REGISTRY} from '../scenes';
 import {msToFrames} from '../lib/timing';
 
@@ -16,12 +21,125 @@ type Props = {
   };
 };
 
-function getTransitionPresentation(type: string) {
-  switch (type) {
+type ZoomTarget = {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+};
+
+type ScaleRotateProps = {
+  startScale?: number;
+  exitScale?: number;
+  rotationDeg?: number;
+};
+
+type ZoomProps = {
+  mode: 'in' | 'out';
+  amount?: number;
+  target?: ZoomTarget;
+};
+
+const ScaleRotatePresentation: React.FC<
+  TransitionPresentationComponentProps<ScaleRotateProps>
+> = ({children, presentationDirection, presentationProgress, passedProps}) => {
+  const entering = presentationDirection === 'entering';
+  const startScale = passedProps.startScale ?? 0.82;
+  const exitScale = passedProps.exitScale ?? 1.08;
+  const rotationDeg = passedProps.rotationDeg ?? 5;
+
+  const scale = entering
+    ? startScale + (1 - startScale) * presentationProgress
+    : 1 + (exitScale - 1) * presentationProgress;
+  const rotate = entering
+    ? rotationDeg * (1 - presentationProgress)
+    : -rotationDeg * presentationProgress;
+  const opacity = entering
+    ? presentationProgress
+    : 1 - presentationProgress * 0.8;
+
+  return (
+    <AbsoluteFill
+      style={{
+        opacity,
+        transform: `scale(${scale}) rotate(${rotate}deg)`,
+      }}
+    >
+      {children}
+    </AbsoluteFill>
+  );
+};
+
+const ZoomPresentation: React.FC<
+  TransitionPresentationComponentProps<ZoomProps>
+> = ({children, presentationDirection, presentationProgress, passedProps}) => {
+  const entering = presentationDirection === 'entering';
+  const zoomAmount = passedProps.amount ?? 0.22;
+  const mode = passedProps.mode;
+  const target = passedProps.target;
+
+  const originX = target
+    ? `${(target.left + target.width / 2) * 100}%`
+    : '50%';
+  const originY = target
+    ? `${(target.top + target.height / 2) * 100}%`
+    : '50%';
+
+  let scale = 1;
+  if (mode === 'in') {
+    scale = entering
+      ? 1 + zoomAmount * (1 - presentationProgress)
+      : 1 - zoomAmount * presentationProgress;
+  } else {
+    scale = entering
+      ? 1 - zoomAmount * (1 - presentationProgress)
+      : 1 + zoomAmount * presentationProgress;
+  }
+
+  const opacity = entering
+    ? 0.85 + presentationProgress * 0.15
+    : 1 - presentationProgress * 0.25;
+
+  return (
+    <AbsoluteFill
+      style={{
+        transform: `scale(${scale})`,
+        transformOrigin: `${originX} ${originY}`,
+        opacity,
+      }}
+    >
+      {children}
+    </AbsoluteFill>
+  );
+};
+
+const scaleRotate = (props: ScaleRotateProps = {}): TransitionPresentation<ScaleRotateProps> => ({
+  component: ScaleRotatePresentation,
+  props,
+});
+
+const zoom = (props: ZoomProps): TransitionPresentation<ZoomProps> => ({
+  component: ZoomPresentation,
+  props,
+});
+
+function getTransitionPresentation(transition: {
+  type: string;
+  target?: ZoomTarget;
+}): TransitionPresentation<any> {
+  switch (transition.type) {
     case 'slide':
       return slide({direction: 'from-right'});
     case 'wipe':
       return wipe({direction: 'from-left'});
+    case 'scale-rotate':
+      return scaleRotate();
+    case 'zoom-in':
+      return zoom({mode: 'in', amount: 0.2});
+    case 'zoom-out':
+      return zoom({mode: 'out', amount: 0.2});
+    case 'camera-zoom':
+      return zoom({mode: 'in', amount: 0.25, target: transition.target});
     case 'fade':
     default:
       return fade();
@@ -65,7 +183,7 @@ export const VideoFromManifest: React.FC<Props> = ({manifest}) => {
               {/* Transition between scenes (not before first scene) */}
               {i > 0 && transition && transition.type !== 'none' && (
                 <TransitionSeries.Transition
-                  presentation={getTransitionPresentation(transition.type)}
+                  presentation={getTransitionPresentation(transition)}
                   timing={linearTiming({
                     durationInFrames: msToFrames(transition.durationMs, fps),
                   })}
@@ -75,7 +193,7 @@ export const VideoFromManifest: React.FC<Props> = ({manifest}) => {
               <TransitionSeries.Sequence durationInFrames={durationInFrames}>
                 <AbsoluteFill>
                   {/* Per-scene audio (SFX) */}
-                  {scene.audio
+                  {(scene.audio ?? [])
                     .filter((cue) => cue.cached)
                     .map((cue, j) => (
                       <Sequence

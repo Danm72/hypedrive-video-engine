@@ -12,7 +12,26 @@
     "confidence": 0.946
   },
   "chords": {
-    "sequence": ["F#", "B", "F#m", "E", "Em", "F#", "G#m", "F#m", "Em", "E", "F#", "D#m", "B", "F#", "G#m", "F#", "G#m", "C#m"],
+    "sequence": [
+      "F#",
+      "B",
+      "F#m",
+      "E",
+      "Em",
+      "F#",
+      "G#m",
+      "F#m",
+      "Em",
+      "E",
+      "F#",
+      "D#m",
+      "B",
+      "F#",
+      "G#m",
+      "F#",
+      "G#m",
+      "C#m"
+    ],
     "unique_progression": "F# \u2192 B \u2192 F#m \u2192 E \u2192 Em \u2192 F# \u2192 G#m \u2192 F#m \u2192 Em \u2192 E \u2192 F# \u2192 D#m \u2192 B \u2192 F# \u2192 G#m \u2192 C#m",
     "major_segment_count": 10,
     "minor_segment_count": 9,
@@ -26,8 +45,21 @@
     "harmonic_ratio": 0.695,
     "brightness": "warm",
     "overall": "positive",
-    "descriptors": ["warm", "confident", "achievement", "productive", "bright harmonics", "bass-heavy foundation"],
-    "anti_descriptors": ["dark", "moody", "atmospheric", "dreamy", "sad"]
+    "descriptors": [
+      "warm",
+      "confident",
+      "achievement",
+      "productive",
+      "bright harmonics",
+      "bass-heavy foundation"
+    ],
+    "anti_descriptors": [
+      "dark",
+      "moody",
+      "atmospheric",
+      "dreamy",
+      "sad"
+    ]
   },
   "frequency_bands": {
     "bass_pct": 66.8,
@@ -65,16 +97,84 @@
     "avg_scene_duration_s": 4.4,
     "overall_brightness": 93,
     "primary_background": "#0B0B0B",
-    "accent_colors": ["#E06060", "#6020A0", "#2060E0", "#202060"],
-    "motion_types": ["zoom-in", "crossfade", "zoom-out"],
-    "layout_sequence": ["center", "full-width", "full-width", "full-width", "full-width", "full-width", "center", "full-width", "split"],
+    "accent_colors": [
+      "#E06060",
+      "#6020A0",
+      "#2060E0",
+      "#202060"
+    ],
+    "motion_types": [
+      "zoom-in",
+      "crossfade",
+      "zoom-out"
+    ],
+    "layout_sequence": [
+      "center",
+      "full-width",
+      "full-width",
+      "full-width",
+      "full-width",
+      "full-width",
+      "center",
+      "full-width",
+      "split"
+    ],
     "color_phases": {
-      "intro": {"dominant": "#202020", "accent": "#E06060", "brightness": 16},
-      "card_white": {"dominant": "#E0E0E0", "brightness": 177},
-      "card_terracotta": {"dominant": "#E06060", "accent": "#E06060", "brightness": 102},
-      "card_purple": {"dominant": "#6020A0", "accent": "#6020A0", "brightness": 60},
-      "card_blue": {"dominant": "#2060E0", "accent": "#2060E0", "brightness": 79},
-      "outro": {"dominant": "#202020", "accent": "#E06060", "brightness": 17}
-    }
+      "intro": {
+        "dominant": "#202020",
+        "accent": "#E06060",
+        "brightness": 16
+      },
+      "card_white": {
+        "dominant": "#E0E0E0",
+        "brightness": 177
+      },
+      "card_terracotta": {
+        "dominant": "#E06060",
+        "accent": "#E06060",
+        "brightness": 102
+      },
+      "card_purple": {
+        "dominant": "#6020A0",
+        "accent": "#6020A0",
+        "brightness": 60
+      },
+      "card_blue": {
+        "dominant": "#2060E0",
+        "accent": "#2060E0",
+        "brightness": 79
+      },
+      "outro": {
+        "dominant": "#202020",
+        "accent": "#E06060",
+        "brightness": 17
+      }
+    },
+    "resolution": {
+      "width": 1280,
+      "height": 720
+    },
+    "background_hex": "#0B0B0B",
+    "accent_hex": "#E06060",
+    "expected_scene_count": {
+      "min": 8,
+      "max": 10
+    },
+    "expected_duration_s": {
+      "min": 35.4,
+      "max": 43.4
+    },
+    "brightness_range": {
+      "min": 68,
+      "max": 118
+    },
+    "transition_types": [
+      "fade",
+      "zoom-in",
+      "zoom-out"
+    ],
+    "accent_color_tolerance": 40,
+    "min_contrast_ratio": 3.0,
+    "max_clipping_ratio": 0.18
   }
 }

@@ -2,7 +2,6 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {SCENE_REGISTRY} from './index';
 import type {SceneProps} from './index';
-import type {Theme} from '../types/manifest';
 
 export const SplitLayoutScene: React.FC<SceneProps> = ({data, theme, durationMs}) => {
   const leftData = (data.left as {type: string; data: Record<string, unknown>}) || null;

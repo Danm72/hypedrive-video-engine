@@ -1,10 +1,17 @@
 import React from 'react';
 import {useCurrentFrame, useVideoConfig, interpolate} from 'remotion';
+import {
+  parseHighlightedText,
+  toPlainText,
+  clipSegments,
+  renderHighlightedText,
+} from '../lib/highlightText';
 
 type Props = {
   text: string;
   fontSize?: number;
   color?: string;
+  accentColor?: string;
   fontFamily?: string;
   charFrames?: number;
   showCursor?: boolean;
@@ -16,6 +23,7 @@ export const TypewriterText: React.FC<Props> = ({
   text,
   fontSize = 48,
   color = '#ffffff',
+  accentColor = '#D57456',
   fontFamily = 'monospace',
   charFrames = 2,
   showCursor = true,
@@ -25,9 +33,11 @@ export const TypewriterText: React.FC<Props> = ({
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const pauseFrames = Math.round(fps * pauseSeconds);
+  const parsedSegments = parseHighlightedText(text);
+  const plainText = toPlainText(parsedSegments);
 
   let typedChars: number;
-  const pauseIndex = pauseAfter ? text.indexOf(pauseAfter) : -1;
+  const pauseIndex = pauseAfter ? plainText.indexOf(pauseAfter) : -1;
 
   if (pauseIndex >= 0) {
     const preLen = pauseIndex + pauseAfter.length;
@@ -40,13 +50,12 @@ export const TypewriterText: React.FC<Props> = ({
       typedChars = preLen;
     } else {
       const postFrame = frame - pauseEnd;
-      typedChars = Math.min(text.length, preLen + Math.floor(postFrame / charFrames));
+      typedChars = Math.min(plainText.length, preLen + Math.floor(postFrame / charFrames));
     }
   } else {
-    typedChars = Math.min(text.length, Math.floor(frame / charFrames));
+    typedChars = Math.min(plainText.length, Math.floor(frame / charFrames));
   }
-
-  const displayText = text.slice(0, typedChars);
+  const displaySegments = clipSegments(parsedSegments, typedChars);
 
   // Blinking cursor
   const cursorOpacity = interpolate(
@@ -58,7 +67,7 @@ export const TypewriterText: React.FC<Props> = ({
 
   return (
     <div style={{fontSize, fontWeight: 700, fontFamily, color, whiteSpace: 'pre-wrap'}}>
-      <span>{displayText}</span>
+      <span>{renderHighlightedText(displaySegments, accentColor)}</span>
       {showCursor && (
         <span style={{opacity: cursorOpacity}}>{'\u258C'}</span>
       )}

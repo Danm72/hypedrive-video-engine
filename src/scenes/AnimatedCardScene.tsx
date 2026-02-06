@@ -7,8 +7,8 @@ export const AnimatedCardScene: React.FC<SceneProps> = ({data, theme}) => {
   const headline = (data.headline as string) || '';
   const category = data.category as string | undefined;
   const description = data.description as string | undefined;
-  const bgColor = (data.bgColor as string) || undefined;
-  const textColor = (data.textColor as string) || theme.textColor;
+  const bgColor = (data.bgColor as string | [string, string]) || undefined;
+  const textColor = (data.textColor as string) || undefined;
   const icon = data.icon as string | undefined;
 
   return (
@@ -25,6 +25,8 @@ export const AnimatedCardScene: React.FC<SceneProps> = ({data, theme}) => {
         description={description}
         bgColor={bgColor}
         textColor={textColor}
+        accentColor={theme.accentColor}
+        serifFontFamily={theme.serifFontFamily}
         icon={icon}
       />
     </AbsoluteFill>

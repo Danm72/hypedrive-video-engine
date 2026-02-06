@@ -17,11 +17,29 @@ const VALID_SCENE_TYPES = [
   'animated-card',
   'code-block',
   'split-layout',
+  'camera-sequence',
+  'split-intro',
+  'vscode-panel',
+  'browser-window',
+  'sprite',
 ];
 
 interface Issue {
   level: 'error' | 'warning';
   message: string;
+}
+
+function resolveCachedAssetPath(baseDir: string, assetPath: string): string {
+  if (path.isAbsolute(assetPath)) {
+    return assetPath;
+  }
+
+  const direct = path.resolve(baseDir, assetPath);
+  if (fs.existsSync(direct)) {
+    return direct;
+  }
+
+  return path.resolve(baseDir, 'public', assetPath);
 }
 
 function run(): void {
@@ -98,9 +116,7 @@ function run(): void {
     if (!scene.audio || scene.audio.length === 0) continue;
     scene.audio.forEach((cue, cueIndex) => {
       if (!cue.cached) return;
-      const resolved = path.isAbsolute(cue.cached)
-        ? cue.cached
-        : path.resolve(resolveBase, cue.cached);
+      const resolved = resolveCachedAssetPath(resolveBase, cue.cached);
       if (!fs.existsSync(resolved)) {
         const msg = `Audio file not found: ${cue.cached} (scene: ${scene.id}, cue: ${cueIndex})`;
         console.log(`\u26A0 ${msg}`);
@@ -111,9 +127,7 @@ function run(): void {
 
   // --- Music cached file check ---
   if (manifest.music?.cached) {
-    const resolved = path.isAbsolute(manifest.music.cached)
-      ? manifest.music.cached
-      : path.resolve(resolveBase, manifest.music.cached);
+    const resolved = resolveCachedAssetPath(resolveBase, manifest.music.cached);
     if (!fs.existsSync(resolved)) {
       const msg = `Music file not found: ${manifest.music.cached}`;
       console.log(`\u26A0 ${msg}`);

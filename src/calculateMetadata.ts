@@ -11,7 +11,10 @@ export const calculateMetadata: CalculateMetadataFunction<Props> = async ({
 }) => {
   const {manifest} = props;
   const fps = manifest.meta.fps;
-  const durationInFrames = totalDurationInFrames(manifest.scenes, fps);
+  const rawDurationInFrames = totalDurationInFrames(manifest.scenes, fps);
+  const durationInFrames = manifest.meta.loop
+    ? Math.max(1, rawDurationInFrames - 1)
+    : rawDurationInFrames;
   const sceneOffsets = computeSceneOffsets(manifest.scenes, fps);
 
   return {

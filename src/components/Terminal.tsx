@@ -1,5 +1,6 @@
 import React from 'react';
-import {useCurrentFrame, useVideoConfig} from 'remotion';
+import {useCurrentFrame, useVideoConfig, spring, interpolate} from 'remotion';
+import {PixelMascot} from './PixelMascot';
 
 type Command = {
   text: string;
@@ -13,6 +14,14 @@ type Props = {
   prompt?: string;
   bgColor?: string;
   windowTitle?: string;
+  height?: string | number;
+  mascot?: boolean;
+  mascotScale?: number;
+  mascotSpriteSheet?: string;
+  welcomeMessage?: string;
+  showInputArea?: boolean;
+  inputValue?: string;
+  inputPlaceholder?: string;
 };
 
 export const Terminal: React.FC<Props> = ({
@@ -20,9 +29,26 @@ export const Terminal: React.FC<Props> = ({
   prompt = '$ ',
   bgColor = '#181716',
   windowTitle = 'Terminal',
+  height = '70%',
+  mascot = false,
+  mascotScale = 2,
+  mascotSpriteSheet = 'sprites/claude-mascot.png',
+  welcomeMessage,
+  showInputArea = false,
+  inputValue = '',
+  inputPlaceholder = 'Type a command...',
 }) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
+  const enter = spring({frame, fps, config: {damping: 15, stiffness: 120, mass: 0.8}});
+  const scale = interpolate(enter, [0, 1], [0.95, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const translateY = interpolate(enter, [0, 1], [20, 0], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
 
   // Pre-compute command frame timings
   let cumulativeFrame = 0;
@@ -37,10 +63,15 @@ export const Terminal: React.FC<Props> = ({
   return (
     <div
       style={{
+        transform: `translateY(${translateY}px) scale(${scale})`,
+        opacity: enter,
         backgroundColor: bgColor,
         borderRadius: 12,
         overflow: 'hidden',
         width: '80%',
+        height,
+        display: 'flex',
+        flexDirection: 'column',
         boxShadow: '0 20px 60px rgba(0,0,0,0.5)',
       }}
     >
@@ -70,8 +101,51 @@ export const Terminal: React.FC<Props> = ({
         </span>
       </div>
 
+      {(mascot || welcomeMessage) && (
+        <div
+          style={{
+            margin: '16px 16px 0',
+            backgroundColor: '#20201d',
+            border: '1px solid #2f2f2c',
+            borderRadius: 10,
+            padding: '12px 14px',
+            display: 'flex',
+            alignItems: 'center',
+            gap: 12,
+            minHeight: 62,
+          }}
+        >
+          {mascot && (
+            <PixelMascot
+              spriteSheet={mascotSpriteSheet}
+              scale={mascotScale}
+            />
+          )}
+          {welcomeMessage && (
+            <div
+              style={{
+                color: '#C5C4C1',
+                fontFamily: 'Inter, sans-serif',
+                fontSize: 15,
+              }}
+            >
+              {welcomeMessage}
+            </div>
+          )}
+        </div>
+      )}
+
       {/* Terminal content */}
-      <div style={{padding: 24, fontFamily: '"Fira Code", monospace', fontSize: 18, lineHeight: 1.6}}>
+      <div
+        style={{
+          padding: 24,
+          fontFamily: '"Fira Code", monospace',
+          fontSize: 18,
+          lineHeight: 1.6,
+          flex: 1,
+          overflow: 'hidden',
+        }}
+      >
         {commandTimings.map((cmd, i) => {
           if (frame < cmd.startFrame) return null;
 
@@ -95,6 +169,28 @@ export const Terminal: React.FC<Props> = ({
           );
         })}
       </div>
+
+      {showInputArea && (
+        <div
+          style={{
+            margin: '0 16px 16px',
+            border: '1px solid #D57456',
+            backgroundColor: '#222220',
+            borderRadius: 10,
+            minHeight: 50,
+            display: 'flex',
+            alignItems: 'center',
+            padding: '0 14px',
+            fontFamily: '"Fira Code", monospace',
+            color: '#DCDCDC',
+            fontSize: 15,
+          }}
+        >
+          {inputValue || (
+            <span style={{color: '#8f8f8c'}}>{inputPlaceholder}</span>
+          )}
+        </div>
+      )}
     </div>
   );
 };

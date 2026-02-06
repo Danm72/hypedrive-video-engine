@@ -1,8 +1,27 @@
 import {z} from 'zod';
 
 export const TransitionSchema = z.object({
-  type: z.enum(['fade', 'slide', 'wipe', 'none']).default('fade'),
+  type: z
+    .enum([
+      'fade',
+      'slide',
+      'wipe',
+      'none',
+      'scale-rotate',
+      'zoom-in',
+      'zoom-out',
+      'camera-zoom',
+    ])
+    .default('fade'),
   durationMs: z.number().default(500),
+  target: z
+    .object({
+      left: z.number().min(0).max(1),
+      top: z.number().min(0).max(1),
+      width: z.number().min(0.01).max(1),
+      height: z.number().min(0.01).max(1),
+    })
+    .optional(),
 });
 
 export const AudioCueSchema = z.object({
@@ -23,12 +42,13 @@ export const SceneSchema = z.object({
 });
 
 export const ThemeSchema = z.object({
-  bgColor: z.string().default('#0f0f1a'),
+  bgColor: z.string().default('#0a0a0a'),
   primaryColor: z.string(),
   accentColor: z.string(),
   textColor: z.string().default('#ffffff'),
   fontFamily: z.string().default('Inter'),
   monoFontFamily: z.string().default('Fira Code'),
+  serifFontFamily: z.string().default('Playfair Display, Georgia, serif'),
 });
 
 export const MusicSchema = z.object({
@@ -44,6 +64,7 @@ export const VideoManifestSchema = z.object({
     fps: z.number().default(30),
     width: z.number().default(1920),
     height: z.number().default(1080),
+    loop: z.boolean().default(false),
   }),
   theme: ThemeSchema,
   music: MusicSchema.optional(),

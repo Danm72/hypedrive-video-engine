@@ -1,6 +1,10 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig, spring, interpolate} from 'remotion';
 import type {SceneProps} from './index';
+import {
+  parseHighlightedText,
+  renderHighlightedText,
+} from '../lib/highlightText';
 
 export const TitleCardScene: React.FC<SceneProps> = ({data, theme}) => {
   const frame = useCurrentFrame();
@@ -9,9 +13,16 @@ export const TitleCardScene: React.FC<SceneProps> = ({data, theme}) => {
   const title = (data.title as string) || '';
   const subtitle = (data.subtitle as string) || '';
   const bgColor = (data.bgColor as string) || theme.bgColor;
+  const titleSegments = parseHighlightedText(title);
+  const subtitleSegments = parseHighlightedText(subtitle);
 
-  const titleSpring = spring({frame, fps, config: {damping: 200}});
-  const subtitleSpring = spring({frame, fps, delay: 10, config: {damping: 200}});
+  const titleSpring = spring({frame, fps, config: {damping: 18, stiffness: 100, mass: 1.0}});
+  const subtitleSpring = spring({
+    frame,
+    fps,
+    delay: 10,
+    config: {damping: 18, stiffness: 100, mass: 1.0},
+  });
 
   const titleScale = interpolate(titleSpring, [0, 1], [0.8, 1], {
     extrapolateLeft: 'clamp',
@@ -37,16 +48,17 @@ export const TitleCardScene: React.FC<SceneProps> = ({data, theme}) => {
       <div style={{textAlign: 'center'}}>
         <h1
           style={{
-            fontSize: 72,
-            fontWeight: 800,
+            fontSize: 82,
+            fontWeight: 600,
             color: theme.textColor,
             fontFamily: theme.fontFamily,
             margin: 0,
+            lineHeight: 1.08,
             transform: `scale(${titleScale}) translateY(${titleY}px)`,
             opacity: titleSpring,
           }}
         >
-          {title}
+          {renderHighlightedText(titleSegments, theme.accentColor)}
         </h1>
         {subtitle && (
           <p
@@ -54,12 +66,13 @@ export const TitleCardScene: React.FC<SceneProps> = ({data, theme}) => {
               fontSize: 28,
               color: theme.primaryColor,
               fontFamily: theme.fontFamily,
+              fontWeight: 400,
               marginTop: 16,
               transform: `translateY(${subtitleY}px)`,
               opacity: subtitleSpring,
             }}
           >
-            {subtitle}
+            {renderHighlightedText(subtitleSegments, theme.accentColor)}
           </p>
         )}
       </div>

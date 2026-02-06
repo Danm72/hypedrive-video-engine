@@ -1,7 +1,14 @@
 import {Composition} from 'remotion';
+import {loadFont as loadPlayfairDisplay, fontFamily as playfairFontFamily} from '@remotion/google-fonts/PlayfairDisplay';
+import {z} from 'zod';
 import {VideoFromManifest} from './compositions/VideoFromManifest';
 import {VideoManifestSchema} from './types/manifest';
 import {calculateMetadata} from './calculateMetadata';
+
+const {fontFamily: loadedSerifFontFamily} = loadPlayfairDisplay('normal', {
+  weights: ['700', '800'],
+  subsets: ['latin'],
+});
 
 const defaultManifest = {
   meta: {
@@ -9,14 +16,16 @@ const defaultManifest = {
     fps: 30,
     width: 1920,
     height: 1080,
+    loop: false,
   },
   theme: {
-    bgColor: '#0f0f1a',
-    primaryColor: '#3b82f6',
-    accentColor: '#10b981',
+    bgColor: '#0a0a0a',
+    primaryColor: '#D57456',
+    accentColor: '#D57456',
     textColor: '#ffffff',
     fontFamily: 'Inter',
     monoFontFamily: 'Fira Code',
+    serifFontFamily: loadedSerifFontFamily || playfairFontFamily,
   },
   scenes: [
     {
@@ -31,6 +40,10 @@ const defaultManifest = {
   ],
 };
 
+const VideoFromManifestCompositionSchema = z.object({
+  manifest: VideoManifestSchema,
+});
+
 export const RemotionRoot: React.FC = () => {
   return (
     <Composition
@@ -40,7 +53,7 @@ export const RemotionRoot: React.FC = () => {
       fps={30}
       width={1920}
       height={1080}
-      schema={VideoManifestSchema}
+      schema={VideoFromManifestCompositionSchema}
       defaultProps={{manifest: defaultManifest as any}}
       calculateMetadata={calculateMetadata}
     />

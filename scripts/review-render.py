@@ -408,6 +408,33 @@ def _visual_recommendation(check: dict, visual_data: dict | None) -> dict | None
             "expected": reference,
             "fix": "Layout sequence doesn't match reference. Review scene layout types in the manifest.",
         }
+    elif dim == "transition_types":
+        return {
+            "dimension": "Transition types",
+            "status": status,
+            "description": f"Transition match: {check.get('detail', generated)}",
+            "current": generated,
+            "expected": reference,
+            "fix": "Adjust scene transition.type values to include expected zoom/slide/fade motion.",
+        }
+    elif dim == "text_contrast":
+        return {
+            "dimension": "Text contrast",
+            "status": status,
+            "description": f"Estimated contrast {generated} below target {reference}",
+            "current": generated,
+            "expected": reference,
+            "fix": "Increase foreground/background contrast (textColor, bgColor, gradients) in the manifest and scene styles.",
+        }
+    elif dim == "element_clipping":
+        return {
+            "dimension": "Element clipping",
+            "status": status,
+            "description": f"Clipping risk is {generated}, target {reference}",
+            "current": generated,
+            "expected": reference,
+            "fix": "Reduce oversized element widths/heights or increase scene padding to keep content away from viewport edges.",
+        }
     return None
 
 
@@ -1134,8 +1161,16 @@ def main() -> None:
                 if audio_comparison is None:
                     errors["Audio comparison"] = "Script succeeded but JSON output was invalid"
             else:
-                errors["Audio comparison"] = err
-                print(f"  Warning: Audio comparison failed: {err}", file=sys.stderr)
+                # compare-* scripts may exit non-zero when checks fail but still write JSON.
+                audio_comparison = load_json(audio_comp_json_path)
+                if audio_comparison is None:
+                    errors["Audio comparison"] = err
+                    print(f"  Warning: Audio comparison failed: {err}", file=sys.stderr)
+                else:
+                    print(
+                        "  Warning: Audio comparison returned non-zero status (using JSON output anyway).",
+                        file=sys.stderr,
+                    )
 
             # Step 4: Visual comparison
             print("Running visual comparison...", file=sys.stderr)
@@ -1149,8 +1184,15 @@ def main() -> None:
                 if visual_comparison is None:
                     errors["Visual comparison"] = "Script succeeded but JSON output was invalid"
             else:
-                errors["Visual comparison"] = err
-                print(f"  Warning: Visual comparison failed: {err}", file=sys.stderr)
+                visual_comparison = load_json(visual_comp_json_path)
+                if visual_comparison is None:
+                    errors["Visual comparison"] = err
+                    print(f"  Warning: Visual comparison failed: {err}", file=sys.stderr)
+                else:
+                    print(
+                        "  Warning: Visual comparison returned non-zero status (using JSON output anyway).",
+                        file=sys.stderr,
+                    )
 
     # Generate output
     if args.json_only:

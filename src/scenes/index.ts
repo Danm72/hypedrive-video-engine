@@ -6,6 +6,11 @@ import {TypewriterScene} from './TypewriterScene';
 import {AnimatedCardScene} from './AnimatedCardScene';
 import {CodeBlockScene} from './CodeBlockScene';
 import {SplitLayoutScene} from './SplitLayoutScene';
+import {CameraSequenceScene} from './CameraSequenceScene';
+import {SplitIntroScene} from './SplitIntroScene';
+import {VSCodePanelScene} from './VSCodePanelScene';
+import {BrowserWindowScene} from './BrowserWindowScene';
+import {SpriteScene} from './SpriteScene';
 
 export type SceneProps = {
   data: Record<string, unknown>;
@@ -20,4 +25,9 @@ export const SCENE_REGISTRY: Record<string, React.FC<SceneProps>> = {
   'animated-card': AnimatedCardScene,
   'code-block': CodeBlockScene,
   'split-layout': SplitLayoutScene,
+  'camera-sequence': CameraSequenceScene,
+  'split-intro': SplitIntroScene,
+  'vscode-panel': VSCodePanelScene,
+  'browser-window': BrowserWindowScene,
+  'sprite': SpriteScene,
 };

@@ -177,7 +177,6 @@ function buildJobs(manifest: VideoManifest): AudioJob[] {
       const durationS = cue.durationS ?? 2;
       const key = `${cue.prompt}:${durationS}`;
       const hash = hashKey(key);
-      const relativePath = `audio/sfx/${hash}.mp3`;
       const cachePath = path.join(CACHE_DIR, 'sfx', `${hash}.mp3`);
 
       jobs.push({
@@ -199,7 +198,6 @@ function buildJobs(manifest: VideoManifest): AudioJob[] {
     const music = manifest.music;
     const key = `${music.prompt}:${music.durationMs}`;
     const hash = hashKey(key);
-    const relativePath = `audio/music/${hash}.mp3`;
     const cachePath = path.join(CACHE_DIR, 'music', `${hash}.mp3`);
 
     jobs.push({

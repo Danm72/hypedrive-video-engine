@@ -20,7 +20,7 @@ export const CodeBlock: React.FC<Props> = ({
   const {fps} = useVideoConfig();
   const lines = code.split('\n');
 
-  const enter = spring({frame, fps, config: {damping: 200}});
+  const enter = spring({frame, fps, config: {damping: 15, stiffness: 120, mass: 0.8}});
 
   let visibleLines: string[];
 
@@ -47,7 +47,7 @@ export const CodeBlock: React.FC<Props> = ({
       style={{
         transform: `scale(${enter})`,
         opacity: enter,
-        backgroundColor: '#0d1117',
+        backgroundColor: '#181716',
         borderRadius: 12,
         padding: 24,
         fontFamily: '"Fira Code", monospace',

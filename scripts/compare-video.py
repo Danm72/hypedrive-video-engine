@@ -301,6 +301,138 @@ def compute_brightness(frames: list[str]) -> float:
     return total / count if count > 0 else 0.0
 
 
+def _luminance(rgb: tuple[int, int, int]) -> float:
+    """Relative luminance from sRGB tuple, range 0-1."""
+    def to_lin(v: int) -> float:
+        c = v / 255.0
+        if c <= 0.04045:
+            return c / 12.92
+        return ((c + 0.055) / 1.055) ** 2.4
+
+    r, g, b = rgb
+    return 0.2126 * to_lin(r) + 0.7152 * to_lin(g) + 0.0722 * to_lin(b)
+
+
+def _contrast_ratio(l1: float, l2: float) -> float:
+    brighter = max(l1, l2)
+    darker = min(l1, l2)
+    return (brighter + 0.05) / (darker + 0.05)
+
+
+def estimate_text_contrast_ratio(frames: list[str], bg_hex: str) -> float:
+    """Estimate foreground/background contrast by sampling non-bg pixels."""
+    bg_rgb = hex_to_rgb(bg_hex)
+    contrasts: list[float] = []
+
+    for frame_path in frames:
+        img = Image.open(frame_path).convert("RGB")
+        w, h = img.size
+        step = max(1, min(w, h) // 120)
+        fg_luma_samples: list[float] = []
+
+        for y in range(0, h, step):
+            for x in range(0, w, step):
+                r, g, b = img.getpixel((x, y))
+                dist_bg = abs(r - bg_rgb[0]) + abs(g - bg_rgb[1]) + abs(b - bg_rgb[2])
+                if dist_bg > 45:
+                    fg_luma_samples.append(_luminance((r, g, b)))
+
+        if len(fg_luma_samples) < 20:
+            continue
+
+        fg_luma_samples.sort()
+        dark = fg_luma_samples[max(0, int(len(fg_luma_samples) * 0.1) - 1)]
+        light = fg_luma_samples[min(len(fg_luma_samples) - 1, int(len(fg_luma_samples) * 0.9))]
+        contrasts.append(_contrast_ratio(light, dark))
+
+    if not contrasts:
+        return 1.0
+
+    return sum(contrasts) / len(contrasts)
+
+
+def detect_clipping_ratio(frames: list[str], bg_hex: str, margin_ratio: float = 0.015) -> float:
+    """Estimate clipping risk by counting frames whose content touches viewport edges."""
+    clipped = 0
+    total = 0
+
+    for frame_path in frames:
+        img = Image.open(frame_path).convert("RGB")
+        w, h = img.size
+        bbox = compute_content_bbox(img, bg_hex)
+        margin_x = max(2, int(w * margin_ratio))
+        margin_y = max(2, int(h * margin_ratio))
+
+        touches_edge = (
+            bbox["left"] <= margin_x
+            or bbox["top"] <= margin_y
+            or bbox["right"] >= (w - 1 - margin_x)
+            or bbox["bottom"] >= (h - 1 - margin_y)
+        )
+
+        total += 1
+        if touches_edge:
+            clipped += 1
+
+    if total == 0:
+        return 0.0
+
+    return clipped / total
+
+
+def _bbox_metrics(img: Image.Image, bg_hex: str) -> dict:
+    bbox = compute_content_bbox(img, bg_hex)
+    w, h = img.size
+    width = max(1, bbox["right"] - bbox["left"] + 1)
+    height = max(1, bbox["bottom"] - bbox["top"] + 1)
+    area = width * height
+    center_x = (bbox["left"] + bbox["right"]) / 2
+    center_y = (bbox["top"] + bbox["bottom"]) / 2
+    return {
+        "area": area,
+        "center_x": center_x,
+        "center_y": center_y,
+        "width": w,
+        "height": h,
+    }
+
+
+def detect_transition_types(frames: list[str], scenes: list[dict], bg_hex: str) -> list[str]:
+    """Classify transitions at scene boundaries as zoom/slide/fade heuristics."""
+    if len(scenes) < 2:
+        return []
+
+    detected: list[str] = []
+    for i in range(len(scenes) - 1):
+        end_idx = scenes[i]["end_frame"]
+        start_idx = scenes[i + 1]["start_frame"]
+        if end_idx < 0 or start_idx >= len(frames):
+            continue
+
+        img_a = Image.open(frames[end_idx]).convert("RGB")
+        img_b = Image.open(frames[start_idx]).convert("RGB")
+        a = _bbox_metrics(img_a, bg_hex)
+        b = _bbox_metrics(img_b, bg_hex)
+
+        area_ratio = b["area"] / max(1, a["area"])
+        dx_norm = abs(b["center_x"] - a["center_x"]) / max(1, a["width"])
+        dy_norm = abs(b["center_y"] - a["center_y"]) / max(1, a["height"])
+
+        if area_ratio > 1.2:
+            t = "zoom-in"
+        elif area_ratio < 0.8:
+            t = "zoom-out"
+        elif dx_norm > 0.12 or dy_norm > 0.12:
+            t = "slide"
+        else:
+            t = "fade"
+
+        if not detected or detected[-1] != t:
+            detected.append(t)
+
+    return detected
+
+
 def detect_scenes(frames: list[str], threshold: float = 0.15) -> list[dict]:
     """Detect scene boundaries via mean absolute pixel difference > threshold.
 
@@ -484,9 +616,12 @@ def analyze_visual(video_path: str) -> dict:
 
         # Brightness
         brightness = compute_brightness(frames)
+        contrast_ratio = estimate_text_contrast_ratio(frames, bg_hex)
+        clipping_ratio = detect_clipping_ratio(frames, bg_hex)
 
         # Scene detection
         scenes = detect_scenes(frames)
+        transition_types = detect_transition_types(frames, scenes, bg_hex)
 
         # Layout per scene (use middle frame of each scene)
         fps_extract = 2  # matches extraction rate
@@ -518,9 +653,12 @@ def analyze_visual(video_path: str) -> dict:
         "background_hex": bg_hex,
         "accent_hex": accent_hex,
         "brightness": round(brightness, 1),
+        "estimated_text_contrast_ratio": round(contrast_ratio, 2),
+        "clipping_ratio": round(clipping_ratio, 3),
         "scene_count": len(scene_details),
         "scenes": scene_details,
         "layout_sequence": [s["layout"] for s in scene_details],
+        "transition_types": transition_types,
     }
 
 
@@ -564,17 +702,99 @@ def match_layout_sequence(generated: list[str], expected: list[str]) -> tuple[in
     return matches, total, matches / total
 
 
-def compare(generated: dict, reference_visual: dict, strict: bool = False) -> dict:
+def _parse_resolution(value: object) -> dict | None:
+    if isinstance(value, dict):
+        if "width" in value and "height" in value:
+            return {"width": int(value["width"]), "height": int(value["height"])}
+        return None
+
+    if isinstance(value, str) and "x" in value.lower():
+        parts = value.lower().split("x")
+        if len(parts) == 2 and parts[0].strip().isdigit() and parts[1].strip().isdigit():
+            return {"width": int(parts[0]), "height": int(parts[1])}
+    return None
+
+
+def normalize_reference_visual(reference_visual: dict, root_reference: dict) -> dict:
+    """Support both compact and expanded visual profile formats."""
+    normalized = dict(reference_visual)
+
+    resolution = _parse_resolution(reference_visual.get("resolution"))
+    if resolution is None:
+        resolution = _parse_resolution(root_reference.get("resolution"))
+    if resolution is None:
+        resolution = {"width": 1920, "height": 1080}
+    normalized["resolution"] = resolution
+
+    if "background_hex" not in normalized:
+        normalized["background_hex"] = (
+            reference_visual.get("primary_background")
+            or "#000000"
+        )
+
+    if "accent_hex" not in normalized:
+        accents = reference_visual.get("accent_colors", [])
+        normalized["accent_hex"] = accents[0] if accents else "#808080"
+
+    if "expected_scene_count" not in normalized:
+        sc = reference_visual.get("scene_count")
+        if isinstance(sc, int):
+            normalized["expected_scene_count"] = {
+                "min": max(1, sc - 1),
+                "max": sc + 1,
+            }
+        else:
+            normalized["expected_scene_count"] = {"min": 0, "max": 999}
+
+    if "expected_duration_s" not in normalized:
+        dur = root_reference.get("duration_s")
+        if isinstance(dur, (int, float)):
+            normalized["expected_duration_s"] = {
+                "min": max(1, float(dur) - 3.0),
+                "max": float(dur) + 3.0,
+            }
+        else:
+            normalized["expected_duration_s"] = {"min": 0, "max": 9999}
+
+    if "brightness_range" not in normalized:
+        b = reference_visual.get("overall_brightness")
+        if isinstance(b, (int, float)):
+            normalized["brightness_range"] = {
+                "min": max(0, int(float(b) - 25)),
+                "max": min(255, int(float(b) + 25)),
+            }
+        else:
+            normalized["brightness_range"] = {"min": 0, "max": 255}
+
+    if "transition_types" not in normalized:
+        normalized["transition_types"] = reference_visual.get("motion_types", [])
+
+    normalized["min_contrast_ratio"] = float(
+        reference_visual.get("min_contrast_ratio", 3.0),
+    )
+    normalized["max_clipping_ratio"] = float(
+        reference_visual.get("max_clipping_ratio", 0.15),
+    )
+    return normalized
+
+
+def compare(
+    generated: dict,
+    reference_visual: dict,
+    strict: bool = False,
+    root_reference: dict | None = None,
+) -> dict:
     """Compare generated visual analysis against reference visual profile.
 
     Returns a comparison result dict with checks, summary, and scene details.
     """
     checks = []
+    normalized = normalize_reference_visual(reference_visual, root_reference or {})
 
     # --- 1. Resolution (critical: must match exactly) ---
     gen_w, gen_h = generated["resolution"]["width"], generated["resolution"]["height"]
-    ref_w = reference_visual["resolution"]["width"]
-    ref_h = reference_visual["resolution"]["height"]
+    ref_w = normalized["resolution"]["width"]
+    ref_h = normalized["resolution"]["height"]
     gen_res = f"{gen_w}x{gen_h}"
     ref_res = f"{ref_w}x{ref_h}"
 
@@ -599,7 +819,7 @@ def compare(generated: dict, reference_visual: dict, strict: bool = False) -> di
 
     # --- 2. Background color ---
     gen_bg = generated["background_hex"]
-    ref_bg = reference_visual.get("background_hex", "#000000")
+    ref_bg = normalized.get("background_hex", "#000000")
     bg_delta = color_distance(gen_bg, ref_bg)
     bg_tol = 10.0 if not strict else 5.0
     bg_warn_tol = bg_tol * 1.5
@@ -622,8 +842,8 @@ def compare(generated: dict, reference_visual: dict, strict: bool = False) -> di
 
     # --- 3. Accent color ---
     gen_accent = generated["accent_hex"]
-    ref_accent = reference_visual.get("accent_hex", "#808080")
-    ref_accent_tol = reference_visual.get("accent_color_tolerance", 40)
+    ref_accent = normalized.get("accent_hex", "#808080")
+    ref_accent_tol = normalized.get("accent_color_tolerance", 40)
     if strict:
         accent_tol = ref_accent_tol / 2
     else:
@@ -649,7 +869,7 @@ def compare(generated: dict, reference_visual: dict, strict: bool = False) -> di
 
     # --- 4. Scene count ---
     gen_scenes = generated["scene_count"]
-    ref_sc = reference_visual.get("expected_scene_count", {})
+    ref_sc = normalized.get("expected_scene_count", {})
     sc_min = ref_sc.get("min", 0)
     sc_max = ref_sc.get("max", 999)
     # Strict: tighten range by 20%
@@ -677,7 +897,7 @@ def compare(generated: dict, reference_visual: dict, strict: bool = False) -> di
 
     # --- 5. Duration ---
     gen_dur = generated["duration_s"]
-    ref_dur = reference_visual.get("expected_duration_s", {})
+    ref_dur = normalized.get("expected_duration_s", {})
     dur_min = ref_dur.get("min", 0)
     dur_max = ref_dur.get("max", 9999)
     if strict:
@@ -703,7 +923,7 @@ def compare(generated: dict, reference_visual: dict, strict: bool = False) -> di
 
     # --- 6. Brightness ---
     gen_bright = generated["brightness"]
-    ref_br = reference_visual.get("brightness_range", {})
+    ref_br = normalized.get("brightness_range", {})
     br_min = ref_br.get("min", 0)
     br_max = ref_br.get("max", 255)
     if strict:
@@ -728,7 +948,7 @@ def compare(generated: dict, reference_visual: dict, strict: bool = False) -> di
     })
 
     # --- 7. Layout sequence ---
-    ref_layout = reference_visual.get("layout_sequence", [])
+    ref_layout = normalized.get("layout_sequence", [])
     gen_layout = generated["layout_sequence"]
     matches, total, ratio = match_layout_sequence(gen_layout, ref_layout)
     layout_threshold = 0.80 if strict else 0.60
@@ -753,6 +973,81 @@ def compare(generated: dict, reference_visual: dict, strict: bool = False) -> di
         "reference": f"{layout_threshold:.0%} required",
         "status": layout_status,
         "detail": layout_detail,
+    })
+
+    # --- 8. Transition types ---
+    expected_transitions = normalized.get("transition_types", [])
+    generated_transitions = generated.get("transition_types", [])
+    if not expected_transitions:
+        transition_status = "pass"
+        transition_detail = "No transition reference"
+        transition_generated = ", ".join(generated_transitions) or "none"
+        transition_reference = "none"
+    else:
+        overlap = len(set(generated_transitions) & set(expected_transitions))
+        required = max(1, len(set(expected_transitions)))
+        ratio_transitions = overlap / required
+        if ratio_transitions >= 0.6:
+            transition_status = "pass"
+        elif ratio_transitions >= 0.35:
+            transition_status = "warn"
+        else:
+            transition_status = "fail"
+        transition_detail = f"{overlap}/{required} matched"
+        transition_generated = ", ".join(generated_transitions) or "none"
+        transition_reference = ", ".join(expected_transitions)
+
+    checks.append({
+        "dimension": "transition_types",
+        "label": "Transitions",
+        "generated": transition_generated,
+        "reference": transition_reference,
+        "status": transition_status,
+        "detail": transition_detail,
+    })
+
+    # --- 9. Estimated text contrast ---
+    generated_contrast = float(generated.get("estimated_text_contrast_ratio", 1.0))
+    min_contrast = float(normalized.get("min_contrast_ratio", 3.0))
+    if strict:
+        min_contrast += 0.5
+
+    if generated_contrast >= min_contrast:
+        contrast_status = "pass"
+    elif generated_contrast >= min_contrast * 0.85:
+        contrast_status = "warn"
+    else:
+        contrast_status = "fail"
+
+    checks.append({
+        "dimension": "text_contrast",
+        "label": "Text contrast",
+        "generated": f"{generated_contrast:.2f}:1",
+        "reference": f">= {min_contrast:.2f}:1",
+        "status": contrast_status,
+        "detail": "Estimated from foreground/background luminance",
+    })
+
+    # --- 10. Element clipping ---
+    clipping_ratio = float(generated.get("clipping_ratio", 0.0))
+    max_clipping_ratio = float(normalized.get("max_clipping_ratio", 0.15))
+    if strict:
+        max_clipping_ratio *= 0.8
+
+    if clipping_ratio <= max_clipping_ratio:
+        clipping_status = "pass"
+    elif clipping_ratio <= max_clipping_ratio * 1.5:
+        clipping_status = "warn"
+    else:
+        clipping_status = "fail"
+
+    checks.append({
+        "dimension": "element_clipping",
+        "label": "Element clipping",
+        "generated": f"{clipping_ratio:.1%}",
+        "reference": f"<= {max_clipping_ratio:.1%}",
+        "status": clipping_status,
+        "detail": "Frames where content touches viewport edge",
     })
 
     # --- Summary ---
@@ -962,6 +1257,8 @@ def print_analysis_only(analysis: dict, ref_path: str) -> None:
     print(f"  Accent:      {analysis['accent_hex']}")
     print(f"  Scenes:      {analysis['scene_count']} detected")
     print(f"  Brightness:  {brightness_val} ({brightness_label})")
+    print(f"  Contrast:    {analysis.get('estimated_text_contrast_ratio', 1.0)}:1 (estimated)")
+    print(f"  Clipping:    {analysis.get('clipping_ratio', 0.0):.1%} frames touching edge")
     print()
 
     # Layout sequence
@@ -980,6 +1277,8 @@ def print_analysis_only(analysis: dict, ref_path: str) -> None:
             line += entry
         if line.strip():
             print(line)
+    if analysis.get("transition_types"):
+        print(f"  Transition Types: {', '.join(analysis['transition_types'])}")
 
     print()
 
@@ -1047,7 +1346,12 @@ def main() -> None:
 
     if has_visual_ref:
         # Full comparison mode
-        result = compare(analysis, reference["visual"], strict=args.strict)
+        result = compare(
+            analysis,
+            reference["visual"],
+            strict=args.strict,
+            root_reference=reference,
+        )
         # Set reference profile name from the JSON
         result["reference_profile"] = reference.get("name", "unknown")
 

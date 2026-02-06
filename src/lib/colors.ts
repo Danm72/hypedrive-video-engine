@@ -57,5 +57,6 @@ export function getThemeDefaults(): Theme {
     textColor: '#ffffff',
     fontFamily: 'Inter',
     monoFontFamily: 'Fira Code',
+    serifFontFamily: 'Playfair Display, Georgia, serif',
   };
 }
