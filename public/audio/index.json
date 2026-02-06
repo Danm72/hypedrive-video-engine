@@ -1,0 +1,47 @@
+[
+  {
+    "hash": "5d6bfc6bd0227787",
+    "kind": "sfx",
+    "prompt": "Digital whoosh transition with soft bass impact, futuristic UI sound, smooth and clean, not harsh",
+    "duration": 1,
+    "durationUnit": "s",
+    "file": "audio/sfx/5d6bfc6bd0227787.mp3",
+    "generatedAt": "2026-02-06T09:42:16.098Z"
+  },
+  {
+    "hash": "0a58c493676c1c37",
+    "kind": "sfx",
+    "prompt": "Soft mechanical keyboard typing sounds, gentle key clicks, coding atmosphere",
+    "duration": 5,
+    "durationUnit": "s",
+    "file": "audio/sfx/0a58c493676c1c37.mp3",
+    "generatedAt": "2026-02-06T09:42:16.099Z"
+  },
+  {
+    "hash": "ca67dd54e5bbe04c",
+    "kind": "sfx",
+    "prompt": "Soft digital card flip with gentle whoosh, UI element appearing, subtle and clean",
+    "duration": 0.5,
+    "durationUnit": "s",
+    "file": "audio/sfx/ca67dd54e5bbe04c.mp3",
+    "generatedAt": "2026-02-06T09:42:16.099Z"
+  },
+  {
+    "hash": "f93a49fc398e7719",
+    "kind": "sfx",
+    "prompt": "Smooth digital zoom effect sound, camera focus transition, cinematic but subtle",
+    "duration": 0.5,
+    "durationUnit": "s",
+    "file": "audio/sfx/f93a49fc398e7719.mp3",
+    "generatedAt": "2026-02-06T09:42:16.099Z"
+  },
+  {
+    "hash": "1a96ddc2c8a2a4bf",
+    "kind": "music",
+    "prompt": "Upbeat positive lo-fi electronic music, warm happy vibes, gentle piano and soft synth pads, feel-good coding playlist, light and joyful atmosphere, 120 BPM, instrumental only",
+    "duration": 35000,
+    "durationUnit": "ms",
+    "file": "audio/music/1a96ddc2c8a2a4bf.mp3",
+    "generatedAt": "2026-02-06T09:42:16.099Z"
+  }
+]

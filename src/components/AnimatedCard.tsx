@@ -15,13 +15,26 @@ export const AnimatedCard: React.FC<Props> = ({
   headline,
   category,
   description,
-  bgColor = 'rgba(30, 30, 50, 0.9)',
-  textColor = '#ffffff',
+  bgColor = '#DADBD4',
+  textColor,
   icon,
   delay = 0,
 }) => {
   const frame = useCurrentFrame();
   const {fps, durationInFrames} = useVideoConfig();
+
+  // Smart text color: detect light backgrounds and use dark text
+  const resolvedTextColor = (() => {
+    if (textColor) return textColor;
+    if (bgColor.startsWith('#') && bgColor.length >= 7) {
+      const r = parseInt(bgColor.slice(1, 3), 16);
+      const g = parseInt(bgColor.slice(3, 5), 16);
+      const b = parseInt(bgColor.slice(5, 7), 16);
+      const avg = (r + g + b) / 3;
+      return avg > 128 ? '#12120E' : '#ffffff';
+    }
+    return '#ffffff';
+  })();
 
   const enter = spring({frame, fps, delay, config: {damping: 200}});
   const exit = spring({
@@ -40,30 +53,36 @@ export const AnimatedCard: React.FC<Props> = ({
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
+  const rotation = interpolate(enter, [0, 1], [-3, 0], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
 
   return (
     <div
       style={{
-        transform: `scale(${scale}) translateY(${translateY}px)`,
+        transform: `scale(${scale}) translateY(${translateY}px) rotate(${rotation}deg)`,
         opacity: enter,
         backgroundColor: bgColor,
-        borderRadius: 16,
-        padding: 48,
-        border: '1px solid rgba(255,255,255,0.1)',
+        borderRadius: 24,
+        padding: 80,
         display: 'flex',
         flexDirection: 'column',
+        alignItems: 'flex-start',
         gap: 16,
-        maxWidth: 800,
+        width: 1632,
+        minHeight: 756,
+        boxShadow: '0 25px 80px rgba(0,0,0,0.4)',
       }}
     >
       {category && (
         <div
           style={{
-            fontSize: 14,
+            fontSize: 18,
             fontWeight: 600,
             textTransform: 'uppercase',
             letterSpacing: 2,
-            color: textColor,
+            color: resolvedTextColor,
             opacity: 0.6,
           }}
         >
@@ -73,9 +92,10 @@ export const AnimatedCard: React.FC<Props> = ({
       )}
       <h2
         style={{
-          fontSize: 42,
+          fontSize: 80,
           fontWeight: 800,
-          color: textColor,
+          fontFamily: 'Georgia, "Times New Roman", serif',
+          color: resolvedTextColor,
           margin: 0,
           lineHeight: 1.2,
         }}
@@ -85,8 +105,8 @@ export const AnimatedCard: React.FC<Props> = ({
       {description && (
         <p
           style={{
-            fontSize: 20,
-            color: textColor,
+            fontSize: 24,
+            color: resolvedTextColor,
             opacity: 0.7,
             margin: 0,
             lineHeight: 1.5,

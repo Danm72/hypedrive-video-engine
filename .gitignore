@@ -1,9 +1,11 @@
 node_modules/
 out/
-cache/audio/
 .env
 *.mp4
 *.mp3
 *.wav
+# Allow cached audio assets
+!public/audio/**/*.mp3
+!public/audio/**/*.wav
 dist/
 .DS_Store

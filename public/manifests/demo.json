@@ -6,17 +6,18 @@
     "height": 1080
   },
   "theme": {
-    "bgColor": "#0f0f1a",
-    "primaryColor": "#3b82f6",
-    "accentColor": "#10b981",
+    "bgColor": "#0a0a0a",
+    "primaryColor": "#D57456",
+    "accentColor": "#D57456",
     "textColor": "#ffffff",
     "fontFamily": "Inter",
     "monoFontFamily": "Fira Code"
   },
   "music": {
-    "prompt": "upbeat electronic tech background music with subtle synth pads",
+    "prompt": "Upbeat positive lo-fi electronic music, warm happy vibes, gentle piano and soft synth pads, feel-good coding playlist, light and joyful atmosphere, 120 BPM, instrumental only",
     "durationMs": 35000,
-    "volume": 0.15
+    "volume": 0.15,
+    "cached": "audio/music/1a96ddc2c8a2a4bf.mp3"
   },
   "scenes": [
     {
@@ -33,10 +34,11 @@
       },
       "audio": [
         {
-          "prompt": "subtle whoosh transition",
+          "prompt": "Digital whoosh transition with soft bass impact, futuristic UI sound, smooth and clean, not harsh",
           "triggerMs": 0,
           "durationS": 1,
-          "volume": 0.5
+          "volume": 0.5,
+          "cached": "audio/sfx/5d6bfc6bd0227787.mp3"
         }
       ]
     },
@@ -48,12 +50,37 @@
         "windowTitle": "video-engine",
         "prompt": "~/video-engine $",
         "commands": [
-          { "text": "npx remotion studio", "delayMs": 800 },
-          { "text": "Server ready at http://localhost:3000", "delayMs": 1200, "isOutput": true, "color": "#10b981" },
-          { "text": "npx remotion render VideoFromManifest out/video.mp4", "delayMs": 1500 },
-          { "text": "Rendering frame 1/1050...", "delayMs": 600, "isOutput": true },
-          { "text": "Rendered 1050 frames in 12.4s", "delayMs": 800, "isOutput": true, "color": "#10b981" },
-          { "text": "Output: out/video.mp4 (4.2 MB)", "delayMs": 400, "isOutput": true, "color": "#3b82f6" }
+          {
+            "text": "npx remotion studio",
+            "delayMs": 800
+          },
+          {
+            "text": "Server ready at http://localhost:3000",
+            "delayMs": 1200,
+            "isOutput": true,
+            "color": "#10b981"
+          },
+          {
+            "text": "npx remotion render VideoFromManifest out/video.mp4",
+            "delayMs": 1500
+          },
+          {
+            "text": "Rendering frame 1/1050...",
+            "delayMs": 600,
+            "isOutput": true
+          },
+          {
+            "text": "Rendered 1050 frames in 12.4s",
+            "delayMs": 800,
+            "isOutput": true,
+            "color": "#10b981"
+          },
+          {
+            "text": "Output: out/video.mp4 (4.2 MB)",
+            "delayMs": 400,
+            "isOutput": true,
+            "color": "#3b82f6"
+          }
         ]
       },
       "transition": {
@@ -62,10 +89,11 @@
       },
       "audio": [
         {
-          "prompt": "mechanical keyboard typing",
+          "prompt": "Soft mechanical keyboard typing sounds, gentle key clicks, coding atmosphere",
           "triggerMs": 500,
           "durationS": 5,
-          "volume": 0.3
+          "volume": 0.3,
+          "cached": "audio/sfx/0a58c493676c1c37.mp3"
         }
       ]
     },
@@ -77,13 +105,22 @@
         "headline": "6 Scene Types",
         "category": "Component Library",
         "description": "Title cards, terminals, typewriters, code blocks, animated cards, and split layouts.",
-        "icon": "layers"
+        "icon": "layers",
+        "bgColor": "#DADBD4"
       },
       "transition": {
         "type": "fade",
         "durationMs": 500
       },
-      "audio": []
+      "audio": [
+        {
+          "prompt": "Soft digital card flip with gentle whoosh, UI element appearing, subtle and clean",
+          "triggerMs": 0,
+          "durationS": 0.5,
+          "volume": 0.5,
+          "cached": "audio/sfx/ca67dd54e5bbe04c.mp3"
+        }
+      ]
     },
     {
       "id": "code-snippet",
@@ -98,7 +135,15 @@
         "type": "wipe",
         "durationMs": 500
       },
-      "audio": []
+      "audio": [
+        {
+          "prompt": "Smooth digital zoom effect sound, camera focus transition, cinematic but subtle",
+          "triggerMs": 0,
+          "durationS": 0.5,
+          "volume": 0.4,
+          "cached": "audio/sfx/f93a49fc398e7719.mp3"
+        }
+      ]
     },
     {
       "id": "typewriter-tagline",
@@ -128,7 +173,8 @@
           "data": {
             "headline": "Audio-First",
             "category": "Pipeline",
-            "description": "Audio durations drive the timeline. Music and SFX generated via ElevenLabs."
+            "description": "Audio durations drive the timeline. Music and SFX generated via ElevenLabs.",
+            "bgColor": "#4C3E8C"
           }
         },
         "right": {
@@ -136,7 +182,8 @@
           "data": {
             "headline": "React-Powered",
             "category": "Rendering",
-            "description": "Every frame is a React component. Spring physics and interpolation built in."
+            "description": "Every frame is a React component. Spring physics and interpolation built in.",
+            "bgColor": "#2376CA"
           }
         }
       },
@@ -152,7 +199,8 @@
       "durationMs": 4000,
       "data": {
         "title": "Built with Remotion",
-        "subtitle": "React-powered video"
+        "subtitle": "React-powered video",
+        "bgColor": "#0a0a0a"
       },
       "transition": {
         "type": "fade",

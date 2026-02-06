@@ -12,15 +12,15 @@ Render a Remotion video from a JSON manifest with production quality settings.
 
 Arguments:
   MANIFEST  Path to manifest JSON file (default: public/manifests/demo.json)
-  OUTPUT    Output video path (default: out/video.mp4)
+  OUTPUT    Output video path (default: out/{title-slug}/{title-slug}-{timestamp}.mp4)
 
 Options:
   -h, --help  Show this help message
 
 Examples:
-  $(basename "$0")
-  $(basename "$0") public/manifests/custom.json
-  $(basename "$0") public/manifests/custom.json out/custom.mp4
+  $(basename "$0")                                    # auto-named output
+  $(basename "$0") public/manifests/custom.json       # auto-named from manifest title
+  $(basename "$0") public/manifests/custom.json out/custom.mp4  # explicit output
 EOF
 }
 
@@ -33,13 +33,24 @@ for arg in "$@"; do
 done
 
 MANIFEST="${1:-public/manifests/demo.json}"
-OUTPUT="${2:-out/video.mp4}"
 
-# Resolve relative paths from project root
+# Resolve manifest path from project root
 cd "$PROJECT_DIR"
 if [[ "$MANIFEST" != /* ]]; then
   MANIFEST="$PROJECT_DIR/$MANIFEST"
 fi
+
+# Determine output path
+if [[ -n "${2:-}" ]]; then
+  OUTPUT="$2"
+else
+  TITLE=$(jq -r '.meta.title // "untitled"' "$MANIFEST" 2>/dev/null || echo "untitled")
+  SLUG=$(echo "$TITLE" | tr '[:upper:]' '[:lower:]' | tr ' ' '-' | sed 's/[^a-z0-9-]//g' | sed 's/--*/-/g' | sed 's/^-//;s/-$//')
+  SLUG="${SLUG:-untitled}"
+  TIMESTAMP=$(date +"%Y%m%d-%H%M%S")
+  OUTPUT="out/${SLUG}/${SLUG}-${TIMESTAMP}.mp4"
+fi
+
 if [[ "$OUTPUT" != /* ]]; then
   OUTPUT="$PROJECT_DIR/$OUTPUT"
 fi

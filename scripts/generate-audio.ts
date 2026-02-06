@@ -21,7 +21,7 @@ import type {VideoManifest} from '../src/types/manifest';
 // Constants
 // ---------------------------------------------------------------------------
 
-const CACHE_DIR = path.resolve('cache/audio');
+const CACHE_DIR = path.resolve('public/audio');
 const DEFAULT_MANIFEST = 'public/manifests/demo.json';
 const MAX_RETRIES = 3;
 const BASE_DELAY_MS = 1000;
@@ -177,8 +177,8 @@ function buildJobs(manifest: VideoManifest): AudioJob[] {
       const durationS = cue.durationS ?? 2;
       const key = `${cue.prompt}:${durationS}`;
       const hash = hashKey(key);
-      const relativePath = `cache/audio/${hash}.mp3`;
-      const cachePath = path.resolve(relativePath);
+      const relativePath = `audio/sfx/${hash}.mp3`;
+      const cachePath = path.join(CACHE_DIR, 'sfx', `${hash}.mp3`);
 
       jobs.push({
         kind: 'sfx',
@@ -199,8 +199,8 @@ function buildJobs(manifest: VideoManifest): AudioJob[] {
     const music = manifest.music;
     const key = `${music.prompt}:${music.durationMs}`;
     const hash = hashKey(key);
-    const relativePath = `cache/audio/${hash}.mp3`;
-    const cachePath = path.resolve(relativePath);
+    const relativePath = `audio/music/${hash}.mp3`;
+    const cachePath = path.join(CACHE_DIR, 'music', `${hash}.mp3`);
 
     jobs.push({
       kind: 'music',
@@ -276,7 +276,8 @@ async function executeJobs(apiKey: string, jobs: AudioJob[]): Promise<JobResult[
 
     if (job.cached) {
       console.log(` \u2192 \u2713 cached`);
-      job.applyPath(`cache/audio/${job.hash}.mp3`);
+      const subdir = job.kind === 'sfx' ? 'sfx' : 'music';
+      job.applyPath(`audio/${subdir}/${job.hash}.mp3`);
       results.push({status: 'cached', job});
       continue;
     }
@@ -292,7 +293,8 @@ async function executeJobs(apiKey: string, jobs: AudioJob[]): Promise<JobResult[
 
       fs.writeFileSync(job.cachePath, Buffer.from(audioData));
 
-      const relativePath = `cache/audio/${job.hash}.mp3`;
+      const subdir = job.kind === 'sfx' ? 'sfx' : 'music';
+      const relativePath = `audio/${subdir}/${job.hash}.mp3`;
       job.applyPath(relativePath);
 
       console.log(` \u2192 \u2713 generated (${relativePath})`);
@@ -322,6 +324,52 @@ function printSummary(results: JobResult[], manifestPath: string, didUpdate: boo
   if (didUpdate) {
     console.log(`Manifest updated: ${manifestPath}`);
   }
+}
+
+// ---------------------------------------------------------------------------
+// Asset index for reuse
+// ---------------------------------------------------------------------------
+
+interface AssetEntry {
+  hash: string;
+  kind: 'sfx' | 'music';
+  prompt: string;
+  duration: number;
+  durationUnit: 's' | 'ms';
+  file: string;
+  generatedAt: string;
+}
+
+function updateAssetIndex(results: JobResult[]): void {
+  const indexPath = path.join(CACHE_DIR, 'index.json');
+
+  let index: AssetEntry[] = [];
+  try {
+    const existing = fs.readFileSync(indexPath, 'utf-8');
+    index = JSON.parse(existing);
+  } catch {
+    // No existing index, start fresh
+  }
+
+  const existingHashes = new Set(index.map((e) => e.hash));
+
+  for (const result of results) {
+    if (result.status === 'failed') continue;
+    const job = result.job;
+    if (existingHashes.has(job.hash)) continue;
+
+    index.push({
+      hash: job.hash,
+      kind: job.kind,
+      prompt: job.prompt,
+      duration: job.duration,
+      durationUnit: job.kind === 'sfx' ? 's' : 'ms',
+      file: `audio/${job.kind === 'sfx' ? 'sfx' : 'music'}/${job.hash}.mp3`,
+      generatedAt: new Date().toISOString(),
+    });
+  }
+
+  fs.writeFileSync(indexPath, JSON.stringify(index, null, 2) + '\n', 'utf-8');
 }
 
 // ---------------------------------------------------------------------------
@@ -378,6 +426,8 @@ async function main(): Promise<void> {
 
   // Ensure cache directory exists
   fs.mkdirSync(CACHE_DIR, {recursive: true});
+  fs.mkdirSync(path.join(CACHE_DIR, 'sfx'), {recursive: true});
+  fs.mkdirSync(path.join(CACHE_DIR, 'music'), {recursive: true});
 
   // Build jobs
   const jobs = buildJobs(manifest);
@@ -400,10 +450,12 @@ async function main(): Promise<void> {
   if (toGenerate.length === 0) {
     // Still apply cached paths to manifest
     for (const job of jobs) {
-      job.applyPath(`cache/audio/${job.hash}.mp3`);
+      const subdir = job.kind === 'sfx' ? 'sfx' : 'music';
+      job.applyPath(`audio/${subdir}/${job.hash}.mp3`);
     }
     const updatedJson = JSON.stringify(manifest, null, 2) + '\n';
     fs.writeFileSync(manifestPath, updatedJson, 'utf-8');
+    updateAssetIndex(jobs.map((j) => ({status: 'cached' as const, job: j})));
     printSummary(
       jobs.map((j) => ({status: 'cached' as const, job: j})),
       manifestArg,
@@ -432,6 +484,8 @@ async function main(): Promise<void> {
     const updatedJson = JSON.stringify(manifest, null, 2) + '\n';
     fs.writeFileSync(manifestPath, updatedJson, 'utf-8');
   }
+
+  updateAssetIndex(results);
 
   printSummary(results, manifestArg, hasAnySuccess);
 

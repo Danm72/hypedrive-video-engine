@@ -18,7 +18,7 @@ type Props = {
 export const Terminal: React.FC<Props> = ({
   commands,
   prompt = '$ ',
-  bgColor = '#1a1a2e',
+  bgColor = '#181716',
   windowTitle = 'Terminal',
 }) => {
   const frame = useCurrentFrame();
@@ -51,18 +51,18 @@ export const Terminal: React.FC<Props> = ({
           alignItems: 'center',
           gap: 8,
           padding: '12px 16px',
-          backgroundColor: 'rgba(255,255,255,0.05)',
+          backgroundColor: '#252623',
         }}
       >
-        <div style={{width: 12, height: 12, borderRadius: '50%', backgroundColor: '#ff5f57'}} />
-        <div style={{width: 12, height: 12, borderRadius: '50%', backgroundColor: '#ffbd2e'}} />
-        <div style={{width: 12, height: 12, borderRadius: '50%', backgroundColor: '#28ca41'}} />
+        <div style={{width: 12, height: 12, borderRadius: '50%', backgroundColor: '#FF564B'}} />
+        <div style={{width: 12, height: 12, borderRadius: '50%', backgroundColor: '#FFBC13'}} />
+        <div style={{width: 12, height: 12, borderRadius: '50%', backgroundColor: '#1CD23A'}} />
         <span
           style={{
             flex: 1,
             textAlign: 'center',
             fontSize: 13,
-            color: 'rgba(255,255,255,0.4)',
+            color: 'rgba(197, 196, 193, 0.5)',
             fontFamily: 'sans-serif',
           }}
         >
@@ -83,9 +83,9 @@ export const Terminal: React.FC<Props> = ({
           const isComplete = charsToShow >= cmd.text.length;
 
           return (
-            <div key={i} style={{marginBottom: 4, color: cmd.color || (cmd.isOutput ? '#28ca41' : '#e0e0e0')}}>
+            <div key={i} style={{marginBottom: 4, color: cmd.color || (cmd.isOutput ? '#28ca41' : '#C5C4C1')}}>
               {!cmd.isOutput && (
-                <span style={{color: '#4361ee'}}>{prompt}</span>
+                <span style={{color: '#D57456'}}>{prompt}</span>
               )}
               <span>{displayText}</span>
               {!cmd.isOutput && !isComplete && (

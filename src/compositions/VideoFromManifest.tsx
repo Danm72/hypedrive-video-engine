@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Sequence, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, Sequence, staticFile, useVideoConfig} from 'remotion';
 import {TransitionSeries, linearTiming} from '@remotion/transitions';
 import {fade} from '@remotion/transitions/fade';
 import {slide} from '@remotion/transitions/slide';
@@ -19,9 +19,9 @@ type Props = {
 function getTransitionPresentation(type: string) {
   switch (type) {
     case 'slide':
-      return slide();
+      return slide({direction: 'from-right'});
     case 'wipe':
-      return wipe();
+      return wipe({direction: 'from-left'});
     case 'fade':
     default:
       return fade();
@@ -29,12 +29,10 @@ function getTransitionPresentation(type: string) {
 }
 
 function resolveAudioSrc(src: string): string {
-  // Absolute paths are used as-is, relative paths go through public/
   if (src.startsWith('/') || src.startsWith('http')) {
     return src;
   }
-  // For paths relative to public/, Remotion handles via staticFile-like resolution
-  return src;
+  return staticFile(src);
 }
 
 export const VideoFromManifest: React.FC<Props> = ({manifest}) => {
