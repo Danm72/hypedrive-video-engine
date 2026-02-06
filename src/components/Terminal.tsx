@@ -1,5 +1,6 @@
 import React from 'react';
 import {useCurrentFrame, useVideoConfig, spring, interpolate} from 'remotion';
+import {makeTransform, translateY as translateYT, scale as scaleT} from '@remotion/animation-utils';
 import {SPRING_PRESETS} from '../lib/springs';
 import {useViewportScale} from '../lib/useViewportScale';
 import {PixelMascot} from './PixelMascot';
@@ -9,6 +10,7 @@ type Command = {
   delayMs: number;
   isOutput?: boolean;
   color?: string;
+  typewriter?: boolean;
 };
 
 type Props = {
@@ -26,10 +28,14 @@ type Props = {
   mascot?: boolean;
   mascotScale?: number;
   mascotSpriteSheet?: string;
+  mascotReactionAtMs?: number;
   welcomeMessage?: string;
   showInputArea?: boolean;
   inputValue?: string;
   inputPlaceholder?: string;
+  inputTypewriter?: boolean;
+  inputTypewriterDelayMs?: number;
+  inputClearAfterMs?: number;
   animateIn?: boolean;
 };
 
@@ -48,10 +54,14 @@ export const Terminal: React.FC<Props> = ({
   mascot = false,
   mascotScale = 2.6,
   mascotSpriteSheet = 'sprites/claude-mascot.png',
+  mascotReactionAtMs,
   welcomeMessage,
   showInputArea = false,
   inputValue = '',
   inputPlaceholder = 'Type a command...',
+  inputTypewriter = false,
+  inputTypewriterDelayMs,
+  inputClearAfterMs,
   animateIn = true,
 }) => {
   const frame = useCurrentFrame();
@@ -75,45 +85,63 @@ export const Terminal: React.FC<Props> = ({
     return commands.map((cmd) => {
       const startFrame = cumulativeFrame;
       const delayFrames = Math.ceil((cmd.delayMs / 1000) * fps);
-      const typingFrames = cmd.isOutput ? 1 : cmd.text.length * 2;
+      const typingFrames = cmd.isOutput ? 1 : cmd.text.length * 5;
       cumulativeFrame = startFrame + delayFrames + typingFrames;
       return {...cmd, startFrame: startFrame + delayFrames, typingFrames};
     });
   }, [commands, fps]);
 
+  const displayedInputValue = React.useMemo(() => {
+    if (!inputTypewriter || !inputValue) return inputValue;
+    const lastTiming = commandTimings[commandTimings.length - 1];
+    const inputStartFrame = inputTypewriterDelayMs !== undefined
+      ? Math.ceil((inputTypewriterDelayMs / 1000) * fps)
+      : lastTiming
+        ? lastTiming.startFrame + lastTiming.typingFrames
+        : 0;
+    if (frame < inputStartFrame) return '';
+    const inputLocalFrame = frame - inputStartFrame;
+    const charsToShow = Math.min(inputValue.length, Math.floor(inputLocalFrame / 5));
+
+    // Clear input after typing completes + delay
+    if (inputClearAfterMs !== undefined && charsToShow >= inputValue.length) {
+      const typingDoneFrame = inputStartFrame + inputValue.length * 5;
+      const clearFrame = typingDoneFrame + Math.ceil((inputClearAfterMs / 1000) * fps);
+      if (frame >= clearFrame) {
+        return '';
+      }
+    }
+
+    return inputValue.slice(0, charsToShow);
+  }, [inputTypewriter, inputValue, inputTypewriterDelayMs, inputClearAfterMs, commandTimings, fps, frame]);
+
   return (
     <div
+      className="flex flex-col overflow-hidden rounded-xl"
       style={{
-        transform: `translateY(${translateY}px) scale(${scale})`,
+        transform: makeTransform([translateYT(translateY), scaleT(scale)]),
         opacity: enter,
         backgroundColor: bgColor,
-        borderRadius: 12,
-        overflow: 'hidden',
         width: terminalWidth,
         maxWidth: maxWidth ?? 1060 * viewportScale,
         height,
-        display: 'flex',
-        flexDirection: 'column',
         boxShadow: '0 20px 60px rgba(0,0,0,0.5)',
       }}
     >
       {/* Title bar */}
       <div
+        className="flex items-center bg-[#252623]"
         style={{
-          display: 'flex',
-          alignItems: 'center',
           gap: 8 * viewportScale,
           padding: `${12 * viewportScale}px ${16 * viewportScale}px`,
-          backgroundColor: '#252623',
         }}
       >
         <div style={{width: 12 * viewportScale, height: 12 * viewportScale, borderRadius: '50%', backgroundColor: '#FF564B'}} />
         <div style={{width: 12 * viewportScale, height: 12 * viewportScale, borderRadius: '50%', backgroundColor: '#FFBC13'}} />
         <div style={{width: 12 * viewportScale, height: 12 * viewportScale, borderRadius: '50%', backgroundColor: '#1CD23A'}} />
         <span
+          className="flex-1 text-center"
           style={{
-            flex: 1,
-            textAlign: 'center',
             fontSize: 14 * viewportScale,
             color: 'rgba(197, 196, 193, 0.5)',
             fontFamily,
@@ -125,14 +153,9 @@ export const Terminal: React.FC<Props> = ({
 
       {(mascot || welcomeMessage) && (
         <div
+          className="flex items-center bg-[#20201d] border border-[#2f2f2c] rounded-[10px] mx-4 mt-4"
           style={{
-            margin: '16px 16px 0',
-            backgroundColor: '#20201d',
-            border: '1px solid #2f2f2c',
-            borderRadius: 10,
             padding: `${12 * viewportScale}px ${14 * viewportScale}px`,
-            display: 'flex',
-            alignItems: 'center',
             gap: 12 * viewportScale,
             minHeight: 72 * viewportScale,
           }}
@@ -141,6 +164,7 @@ export const Terminal: React.FC<Props> = ({
             <PixelMascot
               spriteSheet={mascotSpriteSheet}
               scale={mascotScale}
+              reactionAtMs={mascotReactionAtMs}
             />
           )}
           {welcomeMessage && (
@@ -149,6 +173,7 @@ export const Terminal: React.FC<Props> = ({
                 color: textColor,
                 fontFamily,
                 fontSize: 18 * viewportScale,
+                whiteSpace: 'pre-line',
               }}
             >
               {welcomeMessage}
@@ -159,22 +184,22 @@ export const Terminal: React.FC<Props> = ({
 
       {/* Terminal content */}
       <div
+        className="flex-1 overflow-hidden"
         style={{
           padding: 28 * viewportScale,
           fontFamily: monoFontFamily,
           fontSize: 24 * viewportScale,
           lineHeight: 1.6,
-          flex: 1,
-          overflow: 'hidden',
         }}
       >
         {commandTimings.map((cmd, i) => {
           if (frame < cmd.startFrame) return null;
 
           const localFrame = frame - cmd.startFrame;
-          const charsToShow = cmd.isOutput
-            ? cmd.text.length
-            : Math.min(cmd.text.length, Math.floor(localFrame / 2));
+          const shouldTypewrite = cmd.typewriter === true || !cmd.isOutput;
+          const charsToShow = shouldTypewrite
+            ? Math.min(cmd.text.length, Math.floor(localFrame / 2))
+            : cmd.text.length;
           const displayText = cmd.text.slice(0, charsToShow);
           const isComplete = charsToShow >= cmd.text.length;
 
@@ -184,7 +209,7 @@ export const Terminal: React.FC<Props> = ({
                 <span style={{color: accentColor}}>{prompt}</span>
               )}
               <span>{displayText}</span>
-              {!cmd.isOutput && !isComplete && (
+              {shouldTypewrite && !isComplete && (
                 <span style={{opacity: frame % 16 < 8 ? 1 : 0}}>{'\u258C'}</span>
               )}
             </div>
@@ -194,21 +219,24 @@ export const Terminal: React.FC<Props> = ({
 
       {showInputArea && (
         <div
+          className="flex items-center bg-[#222220] rounded-[10px] mx-4 mb-4 text-[#DCDCDC]"
           style={{
-            margin: '0 16px 16px',
             border: `1px solid ${accentColor}`,
-            backgroundColor: '#222220',
-            borderRadius: 10,
             minHeight: 62 * viewportScale,
-            display: 'flex',
-            alignItems: 'center',
             padding: `0 ${14 * viewportScale}px`,
             fontFamily: monoFontFamily,
-            color: '#DCDCDC',
             fontSize: 18 * viewportScale,
           }}
         >
-          {inputValue || (
+          <span style={{color: accentColor, marginRight: 4}}>{prompt}</span>
+          {displayedInputValue ? (
+            <>
+              <span>{displayedInputValue}</span>
+              {inputTypewriter && displayedInputValue.length < inputValue.length && (
+                <span style={{opacity: frame % 16 < 8 ? 1 : 0}}>{'\u258C'}</span>
+              )}
+            </>
+          ) : (
             <span style={{color: '#8f8f8c'}}>{inputPlaceholder}</span>
           )}
         </div>

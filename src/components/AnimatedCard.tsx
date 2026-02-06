@@ -1,7 +1,10 @@
 import React from 'react';
 import {useCurrentFrame, useVideoConfig, spring, interpolate} from 'remotion';
+import {fitText} from '@remotion/layout-utils';
 import {SPRING_PRESETS} from '../lib/springs';
+import {makeTransform, scale as scaleT, translateY as translateYT} from '@remotion/animation-utils';
 import {useViewportScale} from '../lib/useViewportScale';
+import {getTextContainerWidth} from '../lib/useContainerWidth';
 import {
   parseHighlightedText,
   renderHighlightedText,
@@ -20,6 +23,7 @@ type Props = {
   serifFontFamily?: string;
   icon?: string;
   delay?: number;
+  stats?: Array<{value: string; label: string}>;
 };
 
 export const AnimatedCard: React.FC<Props> = ({
@@ -33,9 +37,10 @@ export const AnimatedCard: React.FC<Props> = ({
   serifFontFamily = DEFAULT_THEME.serifFontFamily,
   icon,
   delay = 0,
+  stats,
 }) => {
   const frame = useCurrentFrame();
-  const {fps, durationInFrames} = useVideoConfig();
+  const {fps, durationInFrames, width: videoWidth} = useVideoConfig();
   const viewportScale = useViewportScale();
 
   const headlineSegments = React.useMemo(() => parseHighlightedText(headline), [headline]);
@@ -91,35 +96,30 @@ export const AnimatedCard: React.FC<Props> = ({
     extrapolateRight: 'clamp',
   });
 
+  const cardContainerWidth = getTextContainerWidth({videoWidth, scene: 'animated-card'});
+  const headlineFontSize = Math.min(88, Math.max(24, fitText({text: headline, withinWidth: cardContainerWidth, fontFamily: serifFontFamily, fontWeight: 600}).fontSize)) * viewportScale;
+
   return (
     <div
+      className="flex flex-col justify-center items-start w-[84%] max-w-[1580px] min-h-[68%] box-border"
       style={{
-        transform: `scale(${scale}) translateY(${translateY}px)`,
+        transform: makeTransform([scaleT(scale), translateYT(translateY)]),
         opacity,
         background: Array.isArray(bgColor)
           ? `linear-gradient(to bottom, ${bgColor[0]}, ${bgColor[1]})`
           : bgColor,
         borderRadius: 30 * viewportScale,
         padding: `${72 * viewportScale}px ${74 * viewportScale}px`,
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'center',
-        alignItems: 'flex-start',
         gap: 22 * viewportScale,
-        width: '84%',
-        maxWidth: 1580,
-        minHeight: '68%',
-        boxSizing: 'border-box',
         boxShadow: '0 25px 80px rgba(0,0,0,0.4)',
       }}
     >
       {category && (
         <div
+          className="font-bold uppercase"
           style={{
             fontSize: 18 * viewportScale,
-            fontWeight: 700,
             fontFamily,
-            textTransform: 'uppercase',
             letterSpacing: 2.8,
             color: resolvedTextColor,
             opacity: 0.72,
@@ -130,33 +130,67 @@ export const AnimatedCard: React.FC<Props> = ({
         </div>
       )}
       <h2
+        className="font-semibold m-0 max-w-[78%]"
         style={{
-          fontSize: 88 * viewportScale,
-          fontWeight: 600,
+          fontSize: headlineFontSize,
           fontFamily: serifFontFamily,
           color: resolvedTextColor,
-          margin: 0,
           lineHeight: 1.03,
-          maxWidth: '78%',
         }}
       >
         {renderHighlightedText(headlineSegments, accentColor)}
       </h2>
       {description && (
         <p
+          className="font-medium m-0 max-w-[76%]"
           style={{
             fontFamily,
             fontSize: 34 * viewportScale,
-            fontWeight: 500,
             color: resolvedTextColor,
             opacity: 0.94,
-            margin: 0,
             lineHeight: 1.2,
-            maxWidth: '76%',
           }}
         >
           {renderHighlightedText(descriptionSegments, accentColor)}
         </p>
+      )}
+      {stats && stats.length > 0 && (
+        <div
+          className="flex mt-4"
+          style={{
+            gap: 48 * viewportScale,
+            paddingTop: 16 * viewportScale,
+          }}
+        >
+          {stats.map((stat, i) => (
+            <div key={i} className="flex flex-col">
+              <span
+                style={{
+                  fontFamily: serifFontFamily,
+                  fontSize: 56 * viewportScale,
+                  fontWeight: 600,
+                  color: resolvedTextColor,
+                  lineHeight: 1.1,
+                }}
+              >
+                {stat.value}
+              </span>
+              <span
+                className="font-semibold uppercase"
+                style={{
+                  fontFamily,
+                  fontSize: 16 * viewportScale,
+                  color: resolvedTextColor,
+                  opacity: 0.6,
+                  letterSpacing: 2,
+                  marginTop: 4 * viewportScale,
+                }}
+              >
+                {stat.label}
+              </span>
+            </div>
+          ))}
+        </div>
       )}
     </div>
   );

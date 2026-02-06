@@ -32,11 +32,8 @@ export const BrowserWindowScene: React.FC<SceneProps> = ({data, theme}) => {
 
   return (
     <AbsoluteFill
-      style={{
-        backgroundColor: bgColor,
-        justifyContent: 'center',
-        alignItems: 'center',
-      }}
+      className="justify-center items-center"
+      style={{backgroundColor: bgColor}}
     >
       <div style={{width: windowWidth, height: windowHeight}}>
         <BrowserWindow

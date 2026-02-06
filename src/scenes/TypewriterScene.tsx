@@ -14,10 +14,9 @@ export const TypewriterScene: React.FC<SceneProps> = ({data, theme}) => {
 
   return (
     <AbsoluteFill
+      className="justify-center items-center"
       style={{
         backgroundColor: transparent ? 'transparent' : theme.bgColor,
-        justifyContent: 'center',
-        alignItems: 'center',
         padding: transparent ? 0 : 80,
       }}
     >

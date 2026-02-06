@@ -2,10 +2,6 @@ export function msToFrames(ms: number, fps: number): number {
   return Math.ceil((ms / 1000) * fps);
 }
 
-export function framesToMs(frames: number, fps: number): number {
-  return Math.round((frames / fps) * 1000);
-}
-
 export function computeSceneOffsets(
   scenes: Array<{
     durationMs: number;

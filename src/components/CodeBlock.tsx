@@ -1,5 +1,6 @@
 import React from 'react';
 import {useCurrentFrame, useVideoConfig, spring} from 'remotion';
+import {makeTransform, scale as scaleT} from '@remotion/animation-utils';
 import {SPRING_PRESETS} from '../lib/springs';
 
 type Props = {
@@ -45,28 +46,16 @@ export const CodeBlock: React.FC<Props> = ({
 
   return (
     <div
+      className="bg-[#181716] rounded-xl overflow-hidden w-4/5 font-mono text-base leading-relaxed"
       style={{
-        transform: `scale(${enter})`,
+        transform: makeTransform([scaleT(enter)]),
         opacity: enter,
-        backgroundColor: '#181716',
-        borderRadius: 12,
         padding: 24,
-        fontFamily: '"Fira Code", monospace',
-        fontSize: 16,
-        lineHeight: 1.6,
-        overflow: 'hidden',
-        width: '80%',
         boxShadow: '0 20px 60px rgba(0,0,0,0.5)',
       }}
     >
       <div
-        style={{
-          color: '#8b949e',
-          fontSize: 12,
-          marginBottom: 12,
-          textTransform: 'uppercase',
-          letterSpacing: 1,
-        }}
+        className="text-[#8b949e] text-xs mb-3 uppercase tracking-wide"
       >
         {language}
       </div>
@@ -81,7 +70,7 @@ export const CodeBlock: React.FC<Props> = ({
             padding: '0 8px',
           }}
         >
-          <span style={{color: '#6e7681', marginRight: 16, userSelect: 'none'}}>
+          <span className="text-[#6e7681] mr-4 select-none">
             {String(i + 1).padStart(3)}
           </span>
           {line}

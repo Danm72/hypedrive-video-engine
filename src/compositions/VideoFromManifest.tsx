@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 import {AbsoluteFill, Audio, Sequence, staticFile, useVideoConfig} from 'remotion';
 import {
   TransitionSeries,
@@ -9,10 +9,13 @@ import {
 import {fade} from '@remotion/transitions/fade';
 import {slide} from '@remotion/transitions/slide';
 import {wipe} from '@remotion/transitions/wipe';
+import {preloadAudio} from '@remotion/preload';
+import {makeTransform, translateY as translateYT, scale as scaleT} from '@remotion/animation-utils';
 import type {VideoManifest} from '../types/manifest';
 import {SCENE_REGISTRY} from '../scenes';
 import {msToFrames} from '../lib/timing';
 import {normalizeTheme} from '../theme/system';
+import {NoiseGrain} from '../components/NoiseGrain';
 
 type SceneOffset = {startFrame: number; durationInFrames: number};
 
@@ -65,7 +68,7 @@ const ScaleSlidePresentation: React.FC<
     <AbsoluteFill
       style={{
         opacity,
-        transform: `translateY(${translateY}px) scale(${scale})`,
+        transform: makeTransform([translateYT(translateY), scaleT(scale)]),
       }}
     >
       {children}
@@ -106,7 +109,7 @@ const ZoomPresentation: React.FC<
   return (
     <AbsoluteFill
       style={{
-        transform: `scale(${scale})`,
+        transform: makeTransform([scaleT(scale)]),
         transformOrigin: `${originX} ${originY}`,
         opacity,
       }}
@@ -161,6 +164,24 @@ export const VideoFromManifest: React.FC<Props> = ({manifest}) => {
   const {fps} = useVideoConfig();
   const theme = normalizeTheme(manifest.theme);
 
+  useEffect(() => {
+    const cleanups: (() => void)[] = [];
+
+    if (manifest.music?.cached) {
+      cleanups.push(preloadAudio(resolveAudioSrc(manifest.music.cached)));
+    }
+
+    for (const scene of manifest.scenes) {
+      for (const cue of scene.audio ?? []) {
+        if (cue.cached) {
+          cleanups.push(preloadAudio(resolveAudioSrc(cue.cached)));
+        }
+      }
+    }
+
+    return () => cleanups.forEach((fn) => fn());
+  }, [manifest]);
+
   return (
     <AbsoluteFill style={{backgroundColor: theme.bgColor}}>
       {/* Global background music */}
@@ -210,6 +231,7 @@ export const VideoFromManifest: React.FC<Props> = ({manifest}) => {
                       <Sequence
                         key={`audio-${scene.id}-${j}`}
                         from={msToFrames(cue.triggerMs, fps)}
+                        durationInFrames={cue.durationS != null ? Math.ceil(cue.durationS * fps) : Infinity}
                         layout="none"
                       >
                         <Audio
@@ -231,6 +253,7 @@ export const VideoFromManifest: React.FC<Props> = ({manifest}) => {
           );
         })}
       </TransitionSeries>
+      <NoiseGrain />
     </AbsoluteFill>
   );
 };

@@ -12,11 +12,8 @@ export const CodeBlockScene: React.FC<SceneProps> = ({data, theme}) => {
 
   return (
     <AbsoluteFill
-      style={{
-        backgroundColor: theme.bgColor,
-        justifyContent: 'center',
-        alignItems: 'center',
-      }}
+      className="justify-center items-center"
+      style={{backgroundColor: theme.bgColor}}
     >
       <CodeBlock
         code={code}
