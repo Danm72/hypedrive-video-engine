@@ -226,21 +226,21 @@ cp out/video.mp4 content-pipeline/drafts/{slug}/post_video.mp4
 Set up the Remotion sub-project and build the core pipeline.
 
 **Deliverables:**
-- [ ] Remotion project scaffolded at `~/dev/ai/video-engine/`
+- [x] Remotion project scaffolded at `~/dev/ai/video-engine/`
   - `package.json` with remotion, @remotion/cli, @remotion/renderer, @remotion/media-parser, zod, react, typescript
   - `tsconfig.json` with Remotion-compatible settings
   - `remotion.config.ts` with default codec/format settings
   - `src/index.ts` with `registerRoot()`
   - `src/Root.tsx` with `<Composition>` registration
   - `src/types/manifest.ts` with Zod schemas
-- [ ] `calculateMetadata` function that computes total duration from scene durations
-- [ ] `VideoFromManifest` composition that orchestrates scenes via `<TransitionSeries>`
-- [ ] Manifest validation script (`scripts/validate-manifest.ts`)
+- [x] `calculateMetadata` function that computes total duration from scene durations
+- [x] `VideoFromManifest` composition that orchestrates scenes via `<TransitionSeries>`
+- [x] Manifest validation script (`scripts/validate-manifest.ts`)
   - Validates against Zod schema
   - Checks all scene types exist in component registry
   - Checks audio file references exist
   - Reports errors with line numbers
-- [ ] Render script wrapper (`scripts/render.sh`)
+- [x] Render script wrapper (`scripts/render.sh`)
 
 **Files:**
 ```
@@ -294,16 +294,16 @@ Set up the Remotion sub-project and build the core pipeline.
 Build the 6 MVP scene components for Stats/Promo videos.
 
 **Deliverables:**
-- [ ] `<TitleCard>` — full-screen title with animated entrance (spring scale + fade)
-- [ ] `<Terminal>` — macOS terminal chrome with command typing animation + output reveal
-- [ ] `<TypewriterText>` — character-by-character text reveal with blinking cursor
-- [ ] `<AnimatedCard>` — stat/info card with spring entrance, colored background, category label
-- [ ] `<CodeBlock>` — syntax-highlighted code with line-by-line or typewriter reveal
-- [ ] `<SplitLayout>` — side-by-side rendering of two child scenes
-- [ ] `<FadeTransition>` — cross-fade between scenes (via TransitionSeries)
-- [ ] Demo manifest (`public/manifests/demo.json`) that exercises all 6 components
-- [ ] Verify in Remotion Studio: `npx remotion studio` → all scenes render correctly
-- [ ] Render demo video: verify MP4 output quality at 1080p 30fps
+- [x] `<TitleCard>` — full-screen title with animated entrance (spring scale + fade)
+- [x] `<Terminal>` — macOS terminal chrome with command typing animation + output reveal
+- [x] `<TypewriterText>` — character-by-character text reveal with blinking cursor
+- [x] `<AnimatedCard>` — stat/info card with spring entrance, colored background, category label
+- [x] `<CodeBlock>` — syntax-highlighted code with line-by-line or typewriter reveal
+- [x] `<SplitLayout>` — side-by-side rendering of two child scenes
+- [x] `<FadeTransition>` — cross-fade between scenes (via TransitionSeries)
+- [x] Demo manifest (`public/manifests/demo.json`) that exercises all 6 components
+- [x] Verify in Remotion Studio: `npx remotion studio` → all scenes render correctly
+- [x] Render demo video: verify MP4 output quality at 1080p 30fps
 
 **Animation rules (from Remotion docs):**
 - ALL animations via `useCurrentFrame()` — CSS transitions/Tailwind animation classes are FORBIDDEN
@@ -317,7 +317,7 @@ Build the 6 MVP scene components for Stats/Promo videos.
 Build the ElevenLabs integration for SFX and music generation.
 
 **Deliverables:**
-- [ ] `scripts/generate-audio.ts` — reads manifest, generates all audio
+- [x] `scripts/generate-audio.ts` — reads manifest, generates all audio
   - SFX generation via `POST /v1/sound-generation`
     - Model: `eleven_text_to_sound_v2`
     - Duration: 0.5-30s per clip

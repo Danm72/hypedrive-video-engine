@@ -1,0 +1,164 @@
+{
+  "meta": {
+    "title": "Video Engine Demo",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080
+  },
+  "theme": {
+    "bgColor": "#0f0f1a",
+    "primaryColor": "#3b82f6",
+    "accentColor": "#10b981",
+    "textColor": "#ffffff",
+    "fontFamily": "Inter",
+    "monoFontFamily": "Fira Code"
+  },
+  "music": {
+    "prompt": "upbeat electronic tech background music with subtle synth pads",
+    "durationMs": 35000,
+    "volume": 0.15
+  },
+  "scenes": [
+    {
+      "id": "intro",
+      "type": "title-card",
+      "durationMs": 3000,
+      "data": {
+        "title": "Video Engine",
+        "subtitle": "Manifest-driven video generation"
+      },
+      "transition": {
+        "type": "fade",
+        "durationMs": 500
+      },
+      "audio": [
+        {
+          "prompt": "subtle whoosh transition",
+          "triggerMs": 0,
+          "durationS": 1,
+          "volume": 0.5
+        }
+      ]
+    },
+    {
+      "id": "terminal-demo",
+      "type": "terminal",
+      "durationMs": 8000,
+      "data": {
+        "windowTitle": "video-engine",
+        "prompt": "~/video-engine $",
+        "commands": [
+          { "text": "npx remotion studio", "delayMs": 800 },
+          { "text": "Server ready at http://localhost:3000", "delayMs": 1200, "isOutput": true, "color": "#10b981" },
+          { "text": "npx remotion render VideoFromManifest out/video.mp4", "delayMs": 1500 },
+          { "text": "Rendering frame 1/1050...", "delayMs": 600, "isOutput": true },
+          { "text": "Rendered 1050 frames in 12.4s", "delayMs": 800, "isOutput": true, "color": "#10b981" },
+          { "text": "Output: out/video.mp4 (4.2 MB)", "delayMs": 400, "isOutput": true, "color": "#3b82f6" }
+        ]
+      },
+      "transition": {
+        "type": "slide",
+        "durationMs": 500
+      },
+      "audio": [
+        {
+          "prompt": "mechanical keyboard typing",
+          "triggerMs": 500,
+          "durationS": 5,
+          "volume": 0.3
+        }
+      ]
+    },
+    {
+      "id": "scene-types-card",
+      "type": "animated-card",
+      "durationMs": 4000,
+      "data": {
+        "headline": "6 Scene Types",
+        "category": "Component Library",
+        "description": "Title cards, terminals, typewriters, code blocks, animated cards, and split layouts.",
+        "icon": "layers"
+      },
+      "transition": {
+        "type": "fade",
+        "durationMs": 500
+      },
+      "audio": []
+    },
+    {
+      "id": "code-snippet",
+      "type": "code-block",
+      "durationMs": 6000,
+      "data": {
+        "language": "typescript",
+        "revealMode": "line-by-line",
+        "code": "const manifest = {\n  meta: { title: \"My Video\", fps: 30 },\n  scenes: [\n    { type: \"title-card\",\n      durationMs: 3000,\n      data: { title: \"Hello World\" } },\n    { type: \"terminal\",\n      durationMs: 5000,\n      data: { commands: [...] } }\n  ]\n};"
+      },
+      "transition": {
+        "type": "wipe",
+        "durationMs": 500
+      },
+      "audio": []
+    },
+    {
+      "id": "typewriter-tagline",
+      "type": "typewriter",
+      "durationMs": 5000,
+      "data": {
+        "text": "From JSON manifest to polished MP4 in seconds.",
+        "fontSize": 64,
+        "showCursor": true,
+        "pauseAfter": "JSON manifest"
+      },
+      "transition": {
+        "type": "fade",
+        "durationMs": 500
+      },
+      "audio": []
+    },
+    {
+      "id": "features-split",
+      "type": "split-layout",
+      "durationMs": 5000,
+      "data": {
+        "ratio": 0.5,
+        "gap": 40,
+        "left": {
+          "type": "animated-card",
+          "data": {
+            "headline": "Audio-First",
+            "category": "Pipeline",
+            "description": "Audio durations drive the timeline. Music and SFX generated via ElevenLabs."
+          }
+        },
+        "right": {
+          "type": "animated-card",
+          "data": {
+            "headline": "React-Powered",
+            "category": "Rendering",
+            "description": "Every frame is a React component. Spring physics and interpolation built in."
+          }
+        }
+      },
+      "transition": {
+        "type": "slide",
+        "durationMs": 500
+      },
+      "audio": []
+    },
+    {
+      "id": "outro",
+      "type": "title-card",
+      "durationMs": 4000,
+      "data": {
+        "title": "Built with Remotion",
+        "subtitle": "React-powered video"
+      },
+      "transition": {
+        "type": "fade",
+        "durationMs": 500
+      },
+      "audio": []
+    }
+  ]
+}
