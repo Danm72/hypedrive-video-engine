@@ -223,5 +223,14 @@
     "durationUnit": "ms",
     "file": "audio/sfx/epic-magical-expansion.mp3",
     "generatedAt": "2026-02-06T10:12:27.000Z"
+  },
+  {
+    "hash": "sfx4",
+    "kind": "sfx",
+    "prompt": "The sound of a knight in armor",
+    "duration": 4000,
+    "durationUnit": "ms",
+    "file": "audio/sfx/knight-armor.wav",
+    "generatedAt": "2026-02-06T10:12:27.000Z"
   }
 ]
