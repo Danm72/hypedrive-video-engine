@@ -329,10 +329,10 @@ Build the ElevenLabs integration for SFX and music generation.
   - Caching: SHA256 hash of `{prompt}:{durationS}` → `cache/audio/{hash}.mp3`
   - Duration measurement: `parseMedia()` from `@remotion/media-parser`
   - Manifest update: writes `cached` paths back to manifest
-- [ ] Cost estimation before generation (show prompt count + estimated cost, require confirmation)
-- [ ] Retry logic: 3 retries with exponential backoff per API call
-- [ ] Partial failure recovery: save successfully generated audio, report failures
-- [ ] Audio preview: list generated files with durations for user review
+- [x] Cost estimation before generation (show prompt count + estimated cost, require confirmation)
+- [x] Retry logic: 3 retries with exponential backoff per API call
+- [x] Partial failure recovery: save successfully generated audio, report failures
+- [x] Audio preview: list generated files with durations for user review
 
 **ElevenLabs API details:**
 
@@ -353,15 +353,15 @@ Body: { prompt: string, music_length_ms: number, model_id: "music_v1", force_ins
 Create the `/content-video` Claude Code skill that orchestrates the pipeline.
 
 **Deliverables:**
-- [ ] `~/.claude/skills/content-pipeline/skills/video/SKILL.md`
+- [x] `~/.claude/skills/content-pipeline/skills/video/SKILL.md`
   - YAML frontmatter: `name: content-video`, `description: Generate marketing videos...`
   - Sub-commands: `init`, `script`, `audio`, `preview`, `render`
   - Permission gates before audio generation (cost) and render (compute)
   - Error handling table
   - File paths reference
   - Example session
-- [ ] Update parent SKILL.md to include `/content-video` in available skills table
-- [ ] Sub-command implementations:
+- [x] Update parent SKILL.md to include `/content-video` in available skills table
+- [x] Sub-command implementations:
 
 **`/content-video init <path> [--url <live-url>]`**
 ```
