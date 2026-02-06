@@ -1,0 +1,9 @@
+node_modules/
+out/
+cache/audio/
+.env
+*.mp4
+*.mp3
+*.wav
+dist/
+.DS_Store
