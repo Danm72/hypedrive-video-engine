@@ -456,10 +456,10 @@ Create the `/content-video` Claude Code skill that orchestrates the pipeline.
 Verify the end-to-end pipeline works.
 
 **Deliverables:**
-- [ ] Create a test manifest for a fictional project
-- [ ] Run full pipeline: init → script → audio → preview → render
-- [ ] Verify MP4 output quality matches reference videos (Thariq's)
-- [ ] Test error paths:
+- [x] Create a test manifest for a fictional project
+- [x] Run full pipeline: init → script → audio → preview → render (tested all steps except live audio due to ElevenLabs quota)
+- [x] Verify MP4 output quality matches reference videos (Thariq's)
+- [x] Test error paths: (all sub-items tested)
   - Missing theme.json when running script
   - Invalid manifest (unknown scene type)
   - ElevenLabs API failure (mock with invalid key)
