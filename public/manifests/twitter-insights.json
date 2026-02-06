@@ -36,7 +36,7 @@
         "gap": 22,
         "panelPadding": 20,
         "slideStartMs": 3000,
-        "typingStartMs": 3200,
+        "typingStartMs": 3000,
         "terminal": {
           "windowTitle": "claude",
           "prompt": "> ",
@@ -46,10 +46,11 @@
           "inputPlaceholder": "Try \"help me refactor auth\"",
           "inputValue": "/insights",
           "inputClearAfterMs": 500,
+          "mascotReactionAtMs": 3000,
           "commands": [
             {
               "text": "● Found 598 sessions. Generating your insights...",
-              "delayMs": 5000,
+              "delayMs": 5500,
               "isOutput": true,
               "typewriter": true,
               "color": "#C5C4C1"
@@ -58,7 +59,8 @@
         }
       },
       "audio": [
-        {"prompt": "keyboard typing", "triggerMs": 3200, "volume": 0.4, "cached": "audio/sfx/ca67dd54e5bbe04c.mp3"}
+        {"prompt": "keyboard typing", "triggerMs": 3000, "durationS": 2, "volume": 0.4, "cached": "audio/sfx/0a58c493676c1c37.mp3"},
+        {"prompt": "ui text reveal", "triggerMs": 5300, "volume": 0.35, "cached": "audio/sfx/ui-text-reveal.mp3"}
       ]
     },
     {
@@ -79,7 +81,7 @@
     {
       "id": "card-orange-impact",
       "type": "animated-card",
-      "durationMs": 4500,
+      "durationMs": 6000,
       "transition": {
         "type": "scale-slide",
         "durationMs": 500
@@ -100,7 +102,7 @@
     {
       "id": "card-purple-working",
       "type": "animated-card",
-      "durationMs": 4000,
+      "durationMs": 5500,
       "transition": {
         "type": "fade",
         "durationMs": 600
@@ -116,7 +118,7 @@
     {
       "id": "card-blue-work",
       "type": "animated-card",
-      "durationMs": 4000,
+      "durationMs": 6000,
       "transition": {
         "type": "fade",
         "durationMs": 500
@@ -132,7 +134,7 @@
     {
       "id": "card-cream-loop",
       "type": "animated-card",
-      "durationMs": 2500,
+      "durationMs": 4000,
       "transition": {
         "type": "scale-slide",
         "durationMs": 600
@@ -147,7 +149,7 @@
     {
       "id": "outro-split",
       "type": "split-intro",
-      "durationMs": 5000,
+      "durationMs": 3000,
       "transition": {
         "type": "fade",
         "durationMs": 700

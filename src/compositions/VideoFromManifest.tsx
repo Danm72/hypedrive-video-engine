@@ -231,6 +231,7 @@ export const VideoFromManifest: React.FC<Props> = ({manifest}) => {
                       <Sequence
                         key={`audio-${scene.id}-${j}`}
                         from={msToFrames(cue.triggerMs, fps)}
+                        durationInFrames={cue.durationS != null ? Math.ceil(cue.durationS * fps) : Infinity}
                         layout="none"
                       >
                         <Audio

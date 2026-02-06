@@ -47,6 +47,7 @@ export const TerminalHeroScene: React.FC<SceneProps> = ({data, theme, durationMs
 		inputPlaceholder: string;
 		inputValue: string;
 		inputClearAfterMs?: number;
+		mascotReactionAtMs?: number;
 		commands: Array<{text: string; delayMs: number; isOutput?: boolean; color?: string; typewriter?: boolean}>;
 	}) || {
 		windowTitle: 'Terminal',
@@ -266,6 +267,7 @@ export const TerminalHeroScene: React.FC<SceneProps> = ({data, theme, durationMs
 				inputPlaceholder={terminal.inputPlaceholder}
 				inputValue={terminal.inputValue}
 				inputClearAfterMs={terminal.inputClearAfterMs}
+				mascotReactionAtMs={terminal.mascotReactionAtMs}
 				inputTypewriter
 				inputTypewriterDelayMs={typingStartMs}
 				animateIn={false}

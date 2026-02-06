@@ -28,6 +28,7 @@ type Props = {
   mascot?: boolean;
   mascotScale?: number;
   mascotSpriteSheet?: string;
+  mascotReactionAtMs?: number;
   welcomeMessage?: string;
   showInputArea?: boolean;
   inputValue?: string;
@@ -53,6 +54,7 @@ export const Terminal: React.FC<Props> = ({
   mascot = false,
   mascotScale = 2.6,
   mascotSpriteSheet = 'sprites/claude-mascot.png',
+  mascotReactionAtMs,
   welcomeMessage,
   showInputArea = false,
   inputValue = '',
@@ -83,7 +85,7 @@ export const Terminal: React.FC<Props> = ({
     return commands.map((cmd) => {
       const startFrame = cumulativeFrame;
       const delayFrames = Math.ceil((cmd.delayMs / 1000) * fps);
-      const typingFrames = cmd.isOutput ? 1 : cmd.text.length * 2;
+      const typingFrames = cmd.isOutput ? 1 : cmd.text.length * 5;
       cumulativeFrame = startFrame + delayFrames + typingFrames;
       return {...cmd, startFrame: startFrame + delayFrames, typingFrames};
     });
@@ -99,11 +101,11 @@ export const Terminal: React.FC<Props> = ({
         : 0;
     if (frame < inputStartFrame) return '';
     const inputLocalFrame = frame - inputStartFrame;
-    const charsToShow = Math.min(inputValue.length, Math.floor(inputLocalFrame / 2));
+    const charsToShow = Math.min(inputValue.length, Math.floor(inputLocalFrame / 5));
 
     // Clear input after typing completes + delay
     if (inputClearAfterMs !== undefined && charsToShow >= inputValue.length) {
-      const typingDoneFrame = inputStartFrame + inputValue.length * 2;
+      const typingDoneFrame = inputStartFrame + inputValue.length * 5;
       const clearFrame = typingDoneFrame + Math.ceil((inputClearAfterMs / 1000) * fps);
       if (frame >= clearFrame) {
         return '';
@@ -162,6 +164,7 @@ export const Terminal: React.FC<Props> = ({
             <PixelMascot
               spriteSheet={mascotSpriteSheet}
               scale={mascotScale}
+              reactionAtMs={mascotReactionAtMs}
             />
           )}
           {welcomeMessage && (

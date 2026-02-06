@@ -20,12 +20,11 @@ __pycache__/
 *.pyc
 
 # Internal planning and notes (do not publish)
-docs/brainstorms/
-docs/plans/
+docs/*
+!docs/reference-video-analysis.md
 plans/
 reviews/
 todos/
-CLAUDE.md
 
 # Generated/cache data
 cache/

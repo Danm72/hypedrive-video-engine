@@ -2,6 +2,10 @@
 
 Manifest-driven video generation with [Remotion](https://www.remotion.dev/), plus a verification toolchain for visual/audio quality checks.
 
+## Reference source
+
+- Tweet being reproduced: [x.com/trq212/status/2019481302404042940](https://x.com/trq212/status/2019481302404042940?s=20)
+
 ## What this repo does
 
 - Renders videos from JSON manifests (`public/manifests/*.json`)
@@ -46,13 +50,13 @@ npm run dev
 Validate manifest:
 
 ```bash
-npm run validate -- public/manifests/demo.json
+npm run validate -- public/manifests/twitter-insights.json
 ```
 
 Render with production defaults:
 
 ```bash
-scripts/render.sh public/manifests/demo.json
+scripts/render.sh public/manifests/twitter-insights.json
 ```
 
 Default output goes to:
@@ -77,7 +81,7 @@ Schema source:
 Generate and cache audio from manifest prompts:
 
 ```bash
-npm run generate-audio -- public/manifests/demo.json
+npm run generate-audio -- public/manifests/twitter-insights.json
 ```
 
 Useful flags:
