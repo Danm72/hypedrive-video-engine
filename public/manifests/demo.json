@@ -68,10 +68,6 @@
       "id": "camera-terminal-zoom",
       "type": "camera-sequence",
       "durationMs": 6000,
-      "transition": {
-        "type": "none",
-        "durationMs": 0
-      },
       "data": {
         "canvasWidth": 1920,
         "canvasHeight": 1080,
@@ -167,10 +163,6 @@
       "id": "scene-types-card",
       "type": "animated-card",
       "durationMs": 4500,
-      "transition": {
-        "type": "none",
-        "durationMs": 0
-      },
       "data": {
         "headline": "6 **Scene Types**",
         "category": "Component Library",
@@ -182,10 +174,6 @@
       "id": "purple-card",
       "type": "animated-card",
       "durationMs": 4500,
-      "transition": {
-        "type": "none",
-        "durationMs": 0
-      },
       "data": {
         "headline": "What\u2019s **Working**",
         "category": "Insights",
@@ -215,10 +203,6 @@
       "id": "blue-card",
       "type": "animated-card",
       "durationMs": 4500,
-      "transition": {
-        "type": "none",
-        "durationMs": 0
-      },
       "data": {
         "headline": "How You **Ship**",
         "category": "Rendering",

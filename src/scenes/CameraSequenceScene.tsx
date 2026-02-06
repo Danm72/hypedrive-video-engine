@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {getCameraTransform, type CameraKeyframe} from '../lib/camera';
+import {SPRING_PRESETS} from '../lib/springs';
 import {SCENE_REGISTRY, type SceneProps} from './index';
 
 type PositionedElement = {
@@ -18,7 +19,7 @@ type PositionedElement = {
   exitAtMs?: number | null;
 };
 
-const ENTRY_SPRING = {damping: 12, stiffness: 150, mass: 0.6};
+const ENTRY_SPRING = SPRING_PRESETS.quickEnter;
 
 const intersects = (
   a: {left: number; top: number; width: number; height: number},
@@ -80,9 +81,14 @@ export const CameraSequenceScene: React.FC<SceneProps> = ({data, theme, duration
             height: Math.min(1, view.height + visibilityPadding * 2),
           };
           const isNearCamera = intersects(position, paddedView);
-          const animateIn = element.animateIn !== false;
 
+          // Early exit: skip spring computation for off-camera elements that haven't entered yet
           const enterAtFrames = Math.round(((element.enterAtMs ?? 0) / 1000) * fps);
+          if (!isNearCamera && frame < enterAtFrames) {
+            return null;
+          }
+
+          const animateIn = element.animateIn !== false;
           const enterProgress = animateIn
             ? spring({
                 frame: frame - enterAtFrames,
@@ -126,7 +132,7 @@ export const CameraSequenceScene: React.FC<SceneProps> = ({data, theme, duration
               }}
             >
               <SceneComponent
-                data={element.data || {}}
+                data={animateIn ? (element.data || {}) : {...(element.data || {}), animateIn: false}}
                 theme={theme}
                 durationMs={durationMs}
               />

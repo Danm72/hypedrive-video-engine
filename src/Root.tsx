@@ -1,17 +1,17 @@
 import {Composition} from 'remotion';
-import {loadFont as loadCormorantGaramond, fontFamily as cormorantGaramondFontFamily} from '@remotion/google-fonts/CormorantGaramond';
-import {loadFont as loadManrope, fontFamily as manropeFontFamily} from '@remotion/google-fonts/Manrope';
+import {loadFont as loadDMSerifDisplay, fontFamily as dmSerifDisplayFontFamily} from '@remotion/google-fonts/DMSerifDisplay';
+import {loadFont as loadSourceSans3, fontFamily as sourceSans3FontFamily} from '@remotion/google-fonts/SourceSans3';
 import {z} from 'zod';
 import {VideoFromManifest} from './compositions/VideoFromManifest';
 import {VideoManifestSchema} from './types/manifest';
 import {calculateMetadata} from './calculateMetadata';
 
-const {fontFamily: loadedSerifFontFamily} = loadCormorantGaramond('normal', {
-  weights: ['600', '700'],
+const {fontFamily: loadedSerifFontFamily} = loadDMSerifDisplay('normal', {
+  weights: ['400'],
   subsets: ['latin'],
 });
-const {fontFamily: loadedSansFontFamily} = loadManrope('normal', {
-  weights: ['500', '600', '700'],
+const {fontFamily: loadedSansFontFamily} = loadSourceSans3('normal', {
+  weights: ['400', '600', '700'],
   subsets: ['latin'],
 });
 
@@ -28,9 +28,10 @@ const defaultManifest = {
     primaryColor: '#D57456',
     accentColor: '#D57456',
     textColor: '#ffffff',
-    fontFamily: loadedSansFontFamily || manropeFontFamily,
-    monoFontFamily: 'Fira Code',
-    serifFontFamily: loadedSerifFontFamily || cormorantGaramondFontFamily,
+    fontFamily: loadedSansFontFamily || sourceSans3FontFamily,
+    monoFontFamily:
+      'Fira Code, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
+    serifFontFamily: loadedSerifFontFamily || dmSerifDisplayFontFamily,
   },
   scenes: [
     {

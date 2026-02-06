@@ -1,5 +1,6 @@
 import React from 'react';
 import {useCurrentFrame, useVideoConfig, spring} from 'remotion';
+import {SPRING_PRESETS} from '../lib/springs';
 
 type Props = {
   code: string;
@@ -20,7 +21,7 @@ export const CodeBlock: React.FC<Props> = ({
   const {fps} = useVideoConfig();
   const lines = code.split('\n');
 
-  const enter = spring({frame, fps, config: {damping: 15, stiffness: 120, mass: 0.8}});
+  const enter = spring({frame, fps, config: SPRING_PRESETS.standardEnter});
 
   let visibleLines: string[];
 

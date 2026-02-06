@@ -1,5 +1,6 @@
 import React from 'react';
 import {useCurrentFrame, useVideoConfig, spring} from 'remotion';
+import {SPRING_PRESETS} from '../lib/springs';
 import {PixelMascot} from './PixelMascot';
 
 type ToolCall = {
@@ -32,7 +33,7 @@ export const VSCodePanel: React.FC<Props> = ({
 }) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const enter = spring({frame, fps, config: {damping: 15, stiffness: 120, mass: 0.8}});
+  const enter = spring({frame, fps, config: SPRING_PRESETS.standardEnter});
 
   return (
     <div

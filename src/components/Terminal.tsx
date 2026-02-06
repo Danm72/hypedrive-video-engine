@@ -1,5 +1,7 @@
 import React from 'react';
 import {useCurrentFrame, useVideoConfig, spring, interpolate} from 'remotion';
+import {SPRING_PRESETS} from '../lib/springs';
+import {useViewportScale} from '../lib/useViewportScale';
 import {PixelMascot} from './PixelMascot';
 
 type Command = {
@@ -45,13 +47,10 @@ export const Terminal: React.FC<Props> = ({
   animateIn = true,
 }) => {
   const frame = useCurrentFrame();
-  const {fps, width, height: viewportHeight} = useVideoConfig();
-  const viewportScale = Math.max(
-    0.8,
-    Math.min(1.35, Math.min(width / 1280, viewportHeight / 720)),
-  );
+  const {fps} = useVideoConfig();
+  const viewportScale = useViewportScale();
   const enter = animateIn
-    ? spring({frame, fps, config: {damping: 15, stiffness: 120, mass: 0.8}})
+    ? spring({frame, fps, config: SPRING_PRESETS.standardEnter})
     : 1;
   const scale = interpolate(enter, [0, 1], [0.95, 1], {
     extrapolateLeft: 'clamp',
@@ -62,15 +61,17 @@ export const Terminal: React.FC<Props> = ({
     extrapolateRight: 'clamp',
   });
 
-  // Pre-compute command frame timings
-  let cumulativeFrame = 0;
-  const commandTimings = commands.map((cmd) => {
-    const startFrame = cumulativeFrame;
-    const delayFrames = Math.ceil((cmd.delayMs / 1000) * fps);
-    const typingFrames = cmd.isOutput ? 1 : cmd.text.length * 2;
-    cumulativeFrame = startFrame + delayFrames + typingFrames;
-    return {...cmd, startFrame: startFrame + delayFrames, typingFrames};
-  });
+  // Pre-compute command frame timings (memoized — commands/fps don't change between frames)
+  const commandTimings = React.useMemo(() => {
+    let cumulativeFrame = 0;
+    return commands.map((cmd) => {
+      const startFrame = cumulativeFrame;
+      const delayFrames = Math.ceil((cmd.delayMs / 1000) * fps);
+      const typingFrames = cmd.isOutput ? 1 : cmd.text.length * 2;
+      cumulativeFrame = startFrame + delayFrames + typingFrames;
+      return {...cmd, startFrame: startFrame + delayFrames, typingFrames};
+    });
+  }, [commands, fps]);
 
   return (
     <div

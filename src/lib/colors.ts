@@ -32,7 +32,7 @@ export const REFERENCE_COLORS = {
   terminalText: '#C5C4C1',
 
   // Card backgrounds
-  cardWarmGray: '#DADBD4',
+  cardWarmCream: '#FEFDF9',
   cardWarmWhite: '#F6F5EF',
   cardPurpleStart: '#4C3E8C',
   cardPurpleEnd: '#493C82',
@@ -55,8 +55,24 @@ export function getThemeDefaults(): Theme {
     primaryColor: '#D57456',
     accentColor: '#D57456',
     textColor: '#ffffff',
-    fontFamily: 'Inter',
-    monoFontFamily: 'Fira Code',
-    serifFontFamily: 'Playfair Display, Georgia, serif',
+    fontFamily:
+      'Source Sans 3, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif',
+    monoFontFamily:
+      'Fira Code, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
+    serifFontFamily: 'DM Serif Display, Georgia, "Times New Roman", serif',
   };
+}
+
+/**
+ * Returns the perceived brightness of a hex color (0-255) using ITU-R BT.601 luminance weights.
+ * Returns null if the input is not a valid 6-digit hex color.
+ */
+export function getColorBrightness(hexColor: string): number | null {
+  if (!hexColor.startsWith('#') || hexColor.length < 7) {
+    return null;
+  }
+  const r = parseInt(hexColor.slice(1, 3), 16);
+  const g = parseInt(hexColor.slice(3, 5), 16);
+  const b = parseInt(hexColor.slice(5, 7), 16);
+  return 0.299 * r + 0.587 * g + 0.114 * b;
 }

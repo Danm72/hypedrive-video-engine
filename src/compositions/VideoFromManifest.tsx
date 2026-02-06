@@ -12,6 +12,7 @@ import {wipe} from '@remotion/transitions/wipe';
 import type {VideoManifest} from '../types/manifest';
 import {SCENE_REGISTRY} from '../scenes';
 import {msToFrames} from '../lib/timing';
+import type {Theme} from '../types/manifest';
 
 type SceneOffset = {startFrame: number; durationInFrames: number};
 
@@ -28,7 +29,7 @@ type ZoomTarget = {
   height: number;
 };
 
-type ScaleRotateProps = {
+type ScaleSlideProps = {
   startScale?: number;
   exitScale?: number;
   enterTranslateY?: number;
@@ -41,8 +42,8 @@ type ZoomProps = {
   target?: ZoomTarget;
 };
 
-const ScaleRotatePresentation: React.FC<
-  TransitionPresentationComponentProps<ScaleRotateProps>
+const ScaleSlidePresentation: React.FC<
+  TransitionPresentationComponentProps<ScaleSlideProps>
 > = ({children, presentationDirection, presentationProgress, passedProps}) => {
   const entering = presentationDirection === 'entering';
   const startScale = passedProps.startScale ?? 0.96;
@@ -115,8 +116,8 @@ const ZoomPresentation: React.FC<
   );
 };
 
-const scaleRotate = (props: ScaleRotateProps = {}): TransitionPresentation<ScaleRotateProps> => ({
-  component: ScaleRotatePresentation,
+const scaleSlide = (props: ScaleSlideProps = {}): TransitionPresentation<ScaleSlideProps> => ({
+  component: ScaleSlidePresentation,
   props,
 });
 
@@ -135,7 +136,8 @@ function getTransitionPresentation(transition: {
     case 'wipe':
       return wipe({direction: 'from-left'});
     case 'scale-rotate':
-      return scaleRotate();
+    case 'scale-slide':
+      return scaleSlide();
     case 'zoom-in':
       return zoom({mode: 'in', amount: 0.2});
     case 'zoom-out':
@@ -155,11 +157,34 @@ function resolveAudioSrc(src: string): string {
   return staticFile(src);
 }
 
+const SANS_FALLBACK =
+  'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif';
+const SERIF_FALLBACK = 'Georgia, "Times New Roman", serif';
+const MONO_FALLBACK =
+  'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace';
+
+function withFallbackStack(fontFamily: string | undefined, fallbackStack: string): string {
+  if (!fontFamily || !fontFamily.trim()) {
+    return fallbackStack;
+  }
+  return fontFamily.includes(',') ? fontFamily : `${fontFamily}, ${fallbackStack}`;
+}
+
+function normalizeTheme(theme: Theme): Theme {
+  return {
+    ...theme,
+    fontFamily: withFallbackStack(theme.fontFamily, SANS_FALLBACK),
+    serifFontFamily: withFallbackStack(theme.serifFontFamily, SERIF_FALLBACK),
+    monoFontFamily: withFallbackStack(theme.monoFontFamily, MONO_FALLBACK),
+  };
+}
+
 export const VideoFromManifest: React.FC<Props> = ({manifest}) => {
   const {fps} = useVideoConfig();
+  const theme = normalizeTheme(manifest.theme);
 
   return (
-    <AbsoluteFill style={{backgroundColor: manifest.theme.bgColor}}>
+    <AbsoluteFill style={{backgroundColor: theme.bgColor}}>
       {/* Global background music */}
       {manifest.music?.cached && (
         <Audio
@@ -183,7 +208,7 @@ export const VideoFromManifest: React.FC<Props> = ({manifest}) => {
           return (
             <React.Fragment key={scene.id}>
               {/* Transition between scenes (not before first scene) */}
-              {i > 0 && transition && transition.type !== 'none' && (
+              {i > 0 && transition && (
                 <TransitionSeries.Transition
                   presentation={getTransitionPresentation(transition)}
                   timing={linearTiming({
@@ -213,7 +238,7 @@ export const VideoFromManifest: React.FC<Props> = ({manifest}) => {
                   {/* Scene visual content */}
                   <SceneComponent
                     data={scene.data}
-                    theme={manifest.theme}
+                    theme={theme}
                     durationMs={scene.durationMs}
                   />
                 </AbsoluteFill>

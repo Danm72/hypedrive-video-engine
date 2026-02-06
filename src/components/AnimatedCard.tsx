@@ -1,9 +1,12 @@
 import React from 'react';
 import {useCurrentFrame, useVideoConfig, spring, interpolate} from 'remotion';
+import {SPRING_PRESETS} from '../lib/springs';
+import {useViewportScale} from '../lib/useViewportScale';
 import {
   parseHighlightedText,
   renderHighlightedText,
 } from '../lib/highlightText';
+import {getColorBrightness} from '../lib/colors';
 
 type Props = {
   headline: string;
@@ -31,22 +34,11 @@ export const AnimatedCard: React.FC<Props> = ({
   delay = 0,
 }) => {
   const frame = useCurrentFrame();
-  const {fps, durationInFrames, width, height} = useVideoConfig();
-  const viewportScale = Math.max(0.75, Math.min(1.35, Math.min(width / 1280, height / 720)));
+  const {fps, durationInFrames} = useVideoConfig();
+  const viewportScale = useViewportScale();
 
-  const headlineSegments = parseHighlightedText(headline);
-  const descriptionSegments = parseHighlightedText(description || '');
-
-  const getColorBrightness = (hexColor: string): number | null => {
-    if (!(hexColor.startsWith('#') && hexColor.length >= 7)) {
-      return null;
-    }
-
-    const r = parseInt(hexColor.slice(1, 3), 16);
-    const g = parseInt(hexColor.slice(3, 5), 16);
-    const b = parseInt(hexColor.slice(5, 7), 16);
-    return (r + g + b) / 3;
-  };
+  const headlineSegments = React.useMemo(() => parseHighlightedText(headline), [headline]);
+  const descriptionSegments = React.useMemo(() => parseHighlightedText(description || ''), [description]);
 
   // Smart text color: detect light backgrounds and use dark text
   const resolvedTextColor = (() => {
@@ -75,12 +67,12 @@ export const AnimatedCard: React.FC<Props> = ({
     frame,
     fps,
     delay,
-    config: {damping: 18, stiffness: 120, mass: 0.9},
+    config: SPRING_PRESETS.cardEnter,
   });
   const exit = spring({
     frame,
     fps,
-    config: {damping: 20, stiffness: 110, mass: 1},
+    config: SPRING_PRESETS.softExit,
     durationInFrames: 16,
     delay: Math.max(0, durationInFrames - 16),
   });
@@ -97,8 +89,6 @@ export const AnimatedCard: React.FC<Props> = ({
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
-  const resolvedAccentColor =
-    resolvedTextColor === '#ffffff' ? '#ffffff' : accentColor;
 
   return (
     <div
@@ -149,7 +139,7 @@ export const AnimatedCard: React.FC<Props> = ({
           maxWidth: '78%',
         }}
       >
-        {renderHighlightedText(headlineSegments, resolvedAccentColor)}
+        {renderHighlightedText(headlineSegments, accentColor)}
       </h2>
       {description && (
         <p
@@ -164,7 +154,7 @@ export const AnimatedCard: React.FC<Props> = ({
             maxWidth: '76%',
           }}
         >
-          {renderHighlightedText(descriptionSegments, resolvedAccentColor)}
+          {renderHighlightedText(descriptionSegments, accentColor)}
         </p>
       )}
     </div>

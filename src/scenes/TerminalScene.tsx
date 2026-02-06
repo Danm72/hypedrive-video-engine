@@ -17,9 +17,9 @@ export const TerminalScene: React.FC<SceneProps> = ({data, theme}) => {
   const windowTitle = (data.windowTitle as string) || 'Terminal';
   const width = (data.width as string | number) || undefined;
   const maxWidth = (data.maxWidth as string | number) || undefined;
-  const height = (data.height as string | number) || '70%';
+  const height = (data.height as string | number) || '82%';
   const mascot = data.mascot === true;
-  const mascotScale = (data.mascotScale as number) || 2;
+  const mascotScale = (data.mascotScale as number) || 2.6;
   const mascotSpriteSheet = (data.mascotSpriteSheet as string) || 'sprites/claude-mascot.png';
   const welcomeMessage = (data.welcomeMessage as string) || undefined;
   const showInputArea = data.showInputArea === true;

@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {renderHighlightedText, parseHighlightedText} from '../lib/highlightText';
+import {SPRING_PRESETS} from '../lib/springs';
 import {SCENE_REGISTRY, type SceneProps} from './index';
 
 type PanelSpec = {
@@ -30,7 +31,7 @@ export const SplitIntroScene: React.FC<SceneProps> = ({data, theme, durationMs})
     ? spring({
         frame,
         fps,
-        config: {damping: 18, stiffness: 100, mass: 1},
+        config: SPRING_PRESETS.gentleEnter,
       })
     : 1;
 

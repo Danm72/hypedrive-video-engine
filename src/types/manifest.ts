@@ -8,6 +8,7 @@ export const TransitionSchema = z.object({
       'wipe',
       'none',
       'scale-rotate',
+      'scale-slide',
       'zoom-in',
       'zoom-out',
       'camera-zoom',
@@ -46,9 +47,19 @@ export const ThemeSchema = z.object({
   primaryColor: z.string(),
   accentColor: z.string(),
   textColor: z.string().default('#ffffff'),
-  fontFamily: z.string().default('Inter'),
-  monoFontFamily: z.string().default('Fira Code'),
-  serifFontFamily: z.string().default('Playfair Display, Georgia, serif'),
+  fontFamily: z
+    .string()
+    .default(
+      'Source Sans 3, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif',
+    ),
+  monoFontFamily: z
+    .string()
+    .default(
+      'Fira Code, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
+    ),
+  serifFontFamily: z
+    .string()
+    .default('DM Serif Display, Georgia, "Times New Roman", serif'),
 });
 
 export const MusicSchema = z.object({
