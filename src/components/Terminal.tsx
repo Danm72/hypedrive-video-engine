@@ -31,6 +31,8 @@ type Props = {
   showInputArea?: boolean;
   inputValue?: string;
   inputPlaceholder?: string;
+  inputTypewriter?: boolean;
+  inputTypewriterDelayMs?: number;
   animateIn?: boolean;
 };
 
@@ -53,6 +55,8 @@ export const Terminal: React.FC<Props> = ({
   showInputArea = false,
   inputValue = '',
   inputPlaceholder = 'Type a command...',
+  inputTypewriter = false,
+  inputTypewriterDelayMs,
   animateIn = true,
 }) => {
   const frame = useCurrentFrame();
@@ -81,6 +85,20 @@ export const Terminal: React.FC<Props> = ({
       return {...cmd, startFrame: startFrame + delayFrames, typingFrames};
     });
   }, [commands, fps]);
+
+  const displayedInputValue = React.useMemo(() => {
+    if (!inputTypewriter || !inputValue) return inputValue;
+    const lastTiming = commandTimings[commandTimings.length - 1];
+    const inputStartFrame = inputTypewriterDelayMs !== undefined
+      ? Math.ceil((inputTypewriterDelayMs / 1000) * fps)
+      : lastTiming
+        ? lastTiming.startFrame + lastTiming.typingFrames
+        : 0;
+    if (frame < inputStartFrame) return '';
+    const inputLocalFrame = frame - inputStartFrame;
+    const charsToShow = Math.min(inputValue.length, Math.floor(inputLocalFrame / 2));
+    return inputValue.slice(0, charsToShow);
+  }, [inputTypewriter, inputValue, inputTypewriterDelayMs, commandTimings, fps, frame]);
 
   return (
     <div
@@ -192,7 +210,14 @@ export const Terminal: React.FC<Props> = ({
             fontSize: 18 * viewportScale,
           }}
         >
-          {inputValue || (
+          {displayedInputValue ? (
+            <>
+              <span>{displayedInputValue}</span>
+              {inputTypewriter && displayedInputValue.length < inputValue.length && (
+                <span style={{opacity: frame % 16 < 8 ? 1 : 0}}>{'\u258C'}</span>
+              )}
+            </>
+          ) : (
             <span style={{color: '#8f8f8c'}}>{inputPlaceholder}</span>
           )}
         </div>

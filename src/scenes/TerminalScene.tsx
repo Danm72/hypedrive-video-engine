@@ -26,6 +26,8 @@ export const TerminalScene: React.FC<SceneProps> = ({data, theme}) => {
   const inputValue = (data.inputValue as string) || '';
   const inputPlaceholder = (data.inputPlaceholder as string) || 'Type a command...';
   const animateIn = data.animateIn !== false;
+  const inputTypewriter = data.inputTypewriter === true;
+  const inputTypewriterDelayMs = typeof data.inputTypewriterDelayMs === 'number' ? data.inputTypewriterDelayMs : undefined;
 
   return (
     <AbsoluteFill
@@ -51,6 +53,8 @@ export const TerminalScene: React.FC<SceneProps> = ({data, theme}) => {
         inputValue={inputValue}
         inputPlaceholder={inputPlaceholder}
         animateIn={animateIn}
+        inputTypewriter={inputTypewriter}
+        inputTypewriterDelayMs={inputTypewriterDelayMs}
       />
     </AbsoluteFill>
   );

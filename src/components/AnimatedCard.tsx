@@ -23,6 +23,7 @@ type Props = {
   serifFontFamily?: string;
   icon?: string;
   delay?: number;
+  stats?: Array<{value: string; label: string}>;
 };
 
 export const AnimatedCard: React.FC<Props> = ({
@@ -36,6 +37,7 @@ export const AnimatedCard: React.FC<Props> = ({
   serifFontFamily = DEFAULT_THEME.serifFontFamily,
   icon,
   delay = 0,
+  stats,
 }) => {
   const frame = useCurrentFrame();
   const {fps, durationInFrames, width: videoWidth} = useVideoConfig();
@@ -151,6 +153,44 @@ export const AnimatedCard: React.FC<Props> = ({
         >
           {renderHighlightedText(descriptionSegments, accentColor)}
         </p>
+      )}
+      {stats && stats.length > 0 && (
+        <div
+          className="flex mt-4"
+          style={{
+            gap: 48 * viewportScale,
+            paddingTop: 16 * viewportScale,
+          }}
+        >
+          {stats.map((stat, i) => (
+            <div key={i} className="flex flex-col">
+              <span
+                style={{
+                  fontFamily: serifFontFamily,
+                  fontSize: 56 * viewportScale,
+                  fontWeight: 600,
+                  color: resolvedTextColor,
+                  lineHeight: 1.1,
+                }}
+              >
+                {stat.value}
+              </span>
+              <span
+                className="font-semibold uppercase"
+                style={{
+                  fontFamily,
+                  fontSize: 16 * viewportScale,
+                  color: resolvedTextColor,
+                  opacity: 0.6,
+                  letterSpacing: 2,
+                  marginTop: 4 * viewportScale,
+                }}
+              >
+                {stat.label}
+              </span>
+            </div>
+          ))}
+        </div>
       )}
     </div>
   );

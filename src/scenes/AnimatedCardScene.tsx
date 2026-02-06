@@ -13,6 +13,7 @@ export const AnimatedCardScene: React.FC<SceneProps> = ({data, theme}) => {
   const fontFamily = (data.fontFamily as string) || theme.fontFamily;
   const serifFontFamily = (data.serifFontFamily as string) || theme.serifFontFamily;
   const icon = data.icon as string | undefined;
+  const stats = (data.stats as Array<{value: string; label: string}>) || undefined;
 
   return (
     <AbsoluteFill
@@ -29,6 +30,7 @@ export const AnimatedCardScene: React.FC<SceneProps> = ({data, theme}) => {
         fontFamily={fontFamily}
         serifFontFamily={serifFontFamily}
         icon={icon}
+        stats={stats}
       />
     </AbsoluteFill>
   );

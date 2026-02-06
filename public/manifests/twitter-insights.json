@@ -1,0 +1,263 @@
+{
+  "meta": {
+    "title": "Claude Code /insights",
+    "fps": 30,
+    "width": 1280,
+    "height": 720,
+    "loop": true
+  },
+  "theme": {
+    "bgColor": "#0a0a0a",
+    "primaryColor": "#D57456",
+    "accentColor": "#D57456",
+    "textColor": "#ffffff",
+    "fontFamily": "Source Sans Three",
+    "monoFontFamily": "Fira Code",
+    "serifFontFamily": "DM Serif Display"
+  },
+  "scenes": [
+    {
+      "id": "intro-split",
+      "type": "split-intro",
+      "durationMs": 4000,
+      "data": {
+        "textSide": "right",
+        "textAlign": "left",
+        "panelWidth": 0.5,
+        "title": "Claude Code",
+        "highlightLine": "/insights",
+        "subtitle": "",
+        "panel": {
+          "type": "terminal",
+          "data": {
+            "windowTitle": "claude",
+            "prompt": "> ",
+            "height": "100%",
+            "mascot": true,
+            "welcomeMessage": "✻ Welcome to Claude Code!",
+            "showInputArea": true,
+            "inputValue": "Try \"help me refactor auth\"",
+            "inputPlaceholder": "Try \"help me refactor auth\"",
+            "commands": [],
+            "width": "100%",
+            "maxWidth": "100%"
+          }
+        },
+        "gap": 22,
+        "panelPadding": 20
+      }
+    },
+    {
+      "id": "camera-insights-zoom",
+      "type": "camera-sequence",
+      "durationMs": 4500,
+      "transition": {
+        "type": "scale-slide",
+        "durationMs": 600
+      },
+      "data": {
+        "canvasWidth": 1280,
+        "canvasHeight": 720,
+        "keyframes": [
+          {
+            "atMs": 0,
+            "view": {
+              "left": 0,
+              "top": 0,
+              "width": 1,
+              "height": 1
+            },
+            "easing": "spring"
+          },
+          {
+            "atMs": 2200,
+            "view": {
+              "left": 0.08,
+              "top": 0.15,
+              "width": 0.58,
+              "height": 0.75
+            },
+            "easing": "spring"
+          }
+        ],
+        "elements": [
+          {
+            "id": "terminal-base",
+            "type": "terminal",
+            "position": {
+              "left": 0.04,
+              "top": 0.06,
+              "width": 0.92,
+              "height": 0.88
+            },
+            "animateIn": false,
+            "enterAtMs": 0,
+            "exitAtMs": null,
+            "data": {
+              "windowTitle": "claude",
+              "prompt": "> ",
+              "height": "100%",
+              "width": "100%",
+              "maxWidth": "100%",
+              "mascot": true,
+              "welcomeMessage": "✻ Welcome to Claude Code!",
+              "showInputArea": true,
+              "inputValue": "/insights",
+              "inputTypewriter": true,
+              "inputTypewriterDelayMs": 800,
+              "inputPlaceholder": "Try \"help me refactor auth\"",
+              "commands": [
+                {
+                  "text": "Found 598 sessions. Generating your insights...",
+                  "delayMs": 2500,
+                  "isOutput": true,
+                  "color": "#C5C4C1"
+                }
+              ],
+              "animateIn": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "card-cream-quick-win",
+      "type": "animated-card",
+      "durationMs": 4000,
+      "transition": {
+        "type": "zoom-in",
+        "durationMs": 600
+      },
+      "data": {
+        "category": "QUICK WIN",
+        "headline": "Try /commit",
+        "description": "With git operations as your top goal, custom slash commands could save significant time.",
+        "bgColor": "#FEFDF9"
+      }
+    },
+    {
+      "id": "card-orange-impact",
+      "type": "animated-card",
+      "durationMs": 6000,
+      "transition": {
+        "type": "scale-slide",
+        "durationMs": 500
+      },
+      "data": {
+        "category": "YOUR IMPACT",
+        "headline": "+131,683 lines",
+        "description": "Written across 1,347 files in just 28 days.",
+        "textColor": "#FFFFFF",
+        "bgColor": ["#D57456", "#C4684D"],
+        "accentColor": "#FFFFFF",
+        "stats": [
+          {"value": "4,112", "label": "BASH CALLS"},
+          {"value": "491", "label": "COMMITS"}
+        ]
+      }
+    },
+    {
+      "id": "card-purple-working",
+      "type": "animated-card",
+      "durationMs": 5000,
+      "transition": {
+        "type": "zoom-out",
+        "durationMs": 600
+      },
+      "data": {
+        "category": "WHAT'S WORKING",
+        "headline": "Plan-then-execute",
+        "description": "Your disciplined workflow with TodoWrite consistently delivers results.",
+        "bgColor": ["#4C3E8C", "#493C82"],
+        "accentColor": "#FFFFFF"
+      }
+    },
+    {
+      "id": "card-blue-work",
+      "type": "animated-card",
+      "durationMs": 5000,
+      "transition": {
+        "type": "fade",
+        "durationMs": 500
+      },
+      "data": {
+        "category": "HOW YOU WORK",
+        "headline": "51% multi-clauding",
+        "description": "Over half your messages sent while running parallel sessions.",
+        "bgColor": ["#2376CA", "#2071C1"],
+        "accentColor": "#FFFFFF"
+      }
+    },
+    {
+      "id": "card-cream-loop",
+      "type": "animated-card",
+      "durationMs": 2500,
+      "transition": {
+        "type": "scale-slide",
+        "durationMs": 600
+      },
+      "data": {
+        "category": "QUICK WIN",
+        "headline": "Try /commit",
+        "description": "With git operations as your top goal, custom slash commands could save significant time.",
+        "bgColor": "#FEFDF9"
+      }
+    },
+    {
+      "id": "terminal-small",
+      "type": "terminal",
+      "durationMs": 2000,
+      "transition": {
+        "type": "zoom-in",
+        "durationMs": 500
+      },
+      "data": {
+        "windowTitle": "claude",
+        "prompt": "> ",
+        "width": "72%",
+        "height": "60%",
+        "mascot": true,
+        "welcomeMessage": "✻ Welcome to Claude Code!",
+        "showInputArea": true,
+        "inputValue": "",
+        "inputPlaceholder": "Try \"help me refactor auth\"",
+        "commands": []
+      }
+    },
+    {
+      "id": "outro-split",
+      "type": "split-intro",
+      "durationMs": 6400,
+      "transition": {
+        "type": "zoom-out",
+        "durationMs": 700
+      },
+      "data": {
+        "textSide": "right",
+        "textAlign": "left",
+        "panelWidth": 0.5,
+        "title": "Claude Code",
+        "highlightLine": "/insights",
+        "subtitle": "",
+        "panel": {
+          "type": "terminal",
+          "data": {
+            "windowTitle": "claude",
+            "prompt": "> ",
+            "height": "100%",
+            "mascot": true,
+            "welcomeMessage": "✻ Welcome to Claude Code!",
+            "showInputArea": true,
+            "inputValue": "",
+            "inputPlaceholder": "Try \"help me refactor auth\"",
+            "commands": [],
+            "width": "100%",
+            "maxWidth": "100%"
+          }
+        },
+        "gap": 22,
+        "panelPadding": 20
+      }
+    }
+  ]
+}
