@@ -15,6 +15,10 @@ type Props = {
   commands: Command[];
   prompt?: string;
   bgColor?: string;
+  fontFamily?: string;
+  monoFontFamily?: string;
+  accentColor?: string;
+  textColor?: string;
   windowTitle?: string;
   width?: string | number;
   maxWidth?: string | number;
@@ -33,6 +37,10 @@ export const Terminal: React.FC<Props> = ({
   commands,
   prompt = '$ ',
   bgColor = '#181716',
+  fontFamily = 'Inter, sans-serif',
+  monoFontFamily = '"Fira Code", monospace',
+  accentColor = '#D57456',
+  textColor = '#C5C4C1',
   windowTitle = 'Terminal',
   width: terminalWidth = '92%',
   maxWidth,
@@ -108,7 +116,7 @@ export const Terminal: React.FC<Props> = ({
             textAlign: 'center',
             fontSize: 14 * viewportScale,
             color: 'rgba(197, 196, 193, 0.5)',
-            fontFamily: 'sans-serif',
+            fontFamily,
           }}
         >
           {windowTitle}
@@ -138,8 +146,8 @@ export const Terminal: React.FC<Props> = ({
           {welcomeMessage && (
             <div
               style={{
-                color: '#C5C4C1',
-                fontFamily: 'Inter, sans-serif',
+                color: textColor,
+                fontFamily,
                 fontSize: 18 * viewportScale,
               }}
             >
@@ -153,7 +161,7 @@ export const Terminal: React.FC<Props> = ({
       <div
         style={{
           padding: 28 * viewportScale,
-          fontFamily: '"Fira Code", monospace',
+          fontFamily: monoFontFamily,
           fontSize: 24 * viewportScale,
           lineHeight: 1.6,
           flex: 1,
@@ -171,9 +179,9 @@ export const Terminal: React.FC<Props> = ({
           const isComplete = charsToShow >= cmd.text.length;
 
           return (
-            <div key={i} style={{marginBottom: 4, color: cmd.color || (cmd.isOutput ? '#28ca41' : '#C5C4C1')}}>
+            <div key={i} style={{marginBottom: 4, color: cmd.color || (cmd.isOutput ? '#28ca41' : textColor)}}>
               {!cmd.isOutput && (
-                <span style={{color: '#D57456'}}>{prompt}</span>
+                <span style={{color: accentColor}}>{prompt}</span>
               )}
               <span>{displayText}</span>
               {!cmd.isOutput && !isComplete && (
@@ -188,14 +196,14 @@ export const Terminal: React.FC<Props> = ({
         <div
           style={{
             margin: '0 16px 16px',
-            border: '1px solid #D57456',
+            border: `1px solid ${accentColor}`,
             backgroundColor: '#222220',
             borderRadius: 10,
             minHeight: 62 * viewportScale,
             display: 'flex',
             alignItems: 'center',
             padding: `0 ${14 * viewportScale}px`,
-            fontFamily: '"Fira Code", monospace',
+            fontFamily: monoFontFamily,
             color: '#DCDCDC',
             fontSize: 18 * viewportScale,
           }}

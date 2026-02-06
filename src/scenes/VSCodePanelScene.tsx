@@ -39,6 +39,10 @@ export const VSCodePanelScene: React.FC<SceneProps> = ({data, theme}) => {
           inputText={inputText}
           showMascot={showMascot}
           title={title}
+          fontFamily={theme.fontFamily}
+          monoFontFamily={theme.monoFontFamily}
+          accentColor={theme.accentColor}
+          textColor={theme.textColor}
         />
       </div>
     </AbsoluteFill>

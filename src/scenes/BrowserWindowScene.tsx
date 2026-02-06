@@ -44,6 +44,10 @@ export const BrowserWindowScene: React.FC<SceneProps> = ({data, theme}) => {
           tabs={tabs}
           formFields={formFields}
           cursorPath={cursorPath}
+          fontFamily={theme.fontFamily}
+          monoFontFamily={theme.monoFontFamily}
+          accentColor={theme.accentColor}
+          textColor={theme.textColor}
         />
       </div>
     </AbsoluteFill>

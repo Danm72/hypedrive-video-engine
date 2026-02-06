@@ -91,7 +91,8 @@ export const SplitIntroScene: React.FC<SceneProps> = ({data, theme, durationMs})
             fontFamily: theme.fontFamily,
             fontWeight: 400,
             fontSize: 40,
-            color: '#d5d5d5',
+            color: theme.textColor,
+            opacity: 0.88,
           }}
         >
           {renderHighlightedText(parseHighlightedText(subtitle), theme.accentColor)}

@@ -1,4 +1,5 @@
 import type {Theme} from '../types/manifest';
+import {getDefaultThemeValues} from '../theme/system';
 
 export function hexToRgba(hex: string, alpha: number = 1): string {
   const r = parseInt(hex.slice(1, 3), 16);
@@ -50,17 +51,7 @@ export const REFERENCE_COLORS = {
 } as const;
 
 export function getThemeDefaults(): Theme {
-  return {
-    bgColor: '#0a0a0a',
-    primaryColor: '#D57456',
-    accentColor: '#D57456',
-    textColor: '#ffffff',
-    fontFamily:
-      'Source Sans 3, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif',
-    monoFontFamily:
-      'Fira Code, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
-    serifFontFamily: 'DM Serif Display, Georgia, "Times New Roman", serif',
-  };
+  return getDefaultThemeValues();
 }
 
 /**

@@ -24,6 +24,10 @@ type Props = {
   tabs?: BrowserTab[];
   formFields?: FormField[];
   cursorPath?: CursorPoint[];
+  fontFamily?: string;
+  monoFontFamily?: string;
+  accentColor?: string;
+  textColor?: string;
 };
 
 const defaultCursorPath: CursorPoint[] = [
@@ -81,6 +85,10 @@ export const BrowserWindow: React.FC<Props> = ({
     {label: 'Password', value: '••••••••••', placeholder: 'Password', type: 'password'},
   ],
   cursorPath = defaultCursorPath,
+  fontFamily = 'Inter, sans-serif',
+  monoFontFamily = '"Fira Code", monospace',
+  accentColor = '#D57456',
+  textColor = '#ececec',
 }) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -133,7 +141,7 @@ export const BrowserWindow: React.FC<Props> = ({
                 borderRadius: 8,
                 padding: '6px 10px',
                 fontSize: 12,
-                fontFamily: 'Inter, sans-serif',
+                fontFamily,
                 whiteSpace: 'nowrap',
               }}
             >
@@ -159,7 +167,7 @@ export const BrowserWindow: React.FC<Props> = ({
             borderRadius: 8,
             backgroundColor: '#2a2a2a',
             color: '#cecece',
-            fontFamily: '"Fira Code", monospace',
+            fontFamily: monoFontFamily,
             fontSize: 12,
             padding: '7px 10px',
           }}
@@ -174,7 +182,7 @@ export const BrowserWindow: React.FC<Props> = ({
           backgroundColor: '#191919',
           position: 'relative',
           padding: 22,
-          fontFamily: 'Inter, sans-serif',
+          fontFamily,
         }}
       >
         <div
@@ -186,7 +194,7 @@ export const BrowserWindow: React.FC<Props> = ({
             border: '1px solid #333',
           }}
         >
-          <h3 style={{margin: 0, color: '#ececec', fontSize: 24}}>Sign In</h3>
+          <h3 style={{margin: 0, color: textColor, fontSize: 24}}>Sign In</h3>
           <div style={{height: 12}} />
           {formFields.map((field, i) => (
             <div key={`${field.label}-${i}`} style={{marginBottom: 12}}>
@@ -199,9 +207,9 @@ export const BrowserWindow: React.FC<Props> = ({
                   minHeight: 40,
                   display: 'flex',
                   alignItems: 'center',
-                  color: '#e1e1e1',
+                  color: textColor,
                   padding: '0 12px',
-                  fontFamily: '"Fira Code", monospace',
+                  fontFamily: monoFontFamily,
                   fontSize: 14,
                 }}
               >
@@ -213,7 +221,7 @@ export const BrowserWindow: React.FC<Props> = ({
           <button
             style={{
               marginTop: 8,
-              backgroundColor: '#D57456',
+              backgroundColor: accentColor,
               color: '#191919',
               border: 'none',
               borderRadius: 9,

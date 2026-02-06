@@ -20,9 +20,11 @@ type Props = {
   inputText?: string;
   showMascot?: boolean;
   title?: string;
+  fontFamily?: string;
+  monoFontFamily?: string;
+  accentColor?: string;
+  textColor?: string;
 };
-
-const TOOL_ACCENT = '#D57456';
 
 export const VSCodePanel: React.FC<Props> = ({
   toolCalls = [],
@@ -30,6 +32,10 @@ export const VSCodePanel: React.FC<Props> = ({
   inputText = '@browser test the login flow',
   showMascot = true,
   title = 'Claude Code',
+  fontFamily = 'Inter, sans-serif',
+  monoFontFamily = '"Fira Code", monospace',
+  accentColor = '#D57456',
+  textColor = '#d7d7d7',
 }) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -58,13 +64,13 @@ export const VSCodePanel: React.FC<Props> = ({
           display: 'flex',
           alignItems: 'center',
           padding: '0 12px',
-          fontFamily: 'Inter, sans-serif',
+          fontFamily,
           fontSize: 13,
           color: '#c9c9c9',
           gap: 8,
         }}
       >
-        <span style={{color: TOOL_ACCENT}}>●</span>
+        <span style={{color: accentColor}}>●</span>
         <strong style={{fontWeight: 600}}>{title}</strong>
       </div>
 
@@ -76,8 +82,8 @@ export const VSCodePanel: React.FC<Props> = ({
           display: 'flex',
           flexDirection: 'column',
           gap: 10,
-          fontFamily: 'Inter, sans-serif',
-          color: '#d7d7d7',
+          fontFamily,
+          color: textColor,
         }}
       >
         {showMascot && (
@@ -104,7 +110,7 @@ export const VSCodePanel: React.FC<Props> = ({
               }}
             >
               <div style={{display: 'flex', alignItems: 'center', gap: 8}}>
-                <span style={{color: TOOL_ACCENT}}>●</span>
+                <span style={{color: accentColor}}>●</span>
                 <strong>{tool.name}</strong>
                 <span style={{color: '#9fa0a1'}}>[{tool.action}]</span>
               </div>
@@ -120,7 +126,7 @@ export const VSCodePanel: React.FC<Props> = ({
             key={`${message.role}-${i}`}
             style={{
               fontSize: 14,
-              color: message.role === 'assistant' ? '#d7d7d7' : '#b9bcc2',
+              color: message.role === 'assistant' ? textColor : '#b9bcc2',
             }}
           >
             {message.text}
@@ -131,13 +137,13 @@ export const VSCodePanel: React.FC<Props> = ({
       <div
         style={{
           margin: 14,
-          border: `1px solid ${TOOL_ACCENT}`,
+          border: `1px solid ${accentColor}`,
           borderRadius: 10,
           minHeight: 48,
           display: 'flex',
           alignItems: 'center',
           padding: '0 14px',
-          fontFamily: '"Fira Code", monospace',
+          fontFamily: monoFontFamily,
           color: '#ddd',
           fontSize: 14,
           backgroundColor: '#202020',

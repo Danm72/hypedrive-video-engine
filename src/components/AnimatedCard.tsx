@@ -7,6 +7,7 @@ import {
   renderHighlightedText,
 } from '../lib/highlightText';
 import {getColorBrightness} from '../lib/colors';
+import {DEFAULT_THEME} from '../theme/system';
 
 type Props = {
   headline: string;
@@ -28,8 +29,8 @@ export const AnimatedCard: React.FC<Props> = ({
   bgColor = '#FEFDF9',
   textColor,
   accentColor = '#D57456',
-  fontFamily = 'Source Sans 3, Inter, sans-serif',
-  serifFontFamily = 'DM Serif Display, serif',
+  fontFamily = DEFAULT_THEME.fontFamily,
+  serifFontFamily = DEFAULT_THEME.serifFontFamily,
   icon,
   delay = 0,
 }) => {

@@ -1,4 +1,5 @@
 import {z} from 'zod';
+import {DEFAULT_THEME} from '../theme/system';
 
 export const TransitionSchema = z.object({
   type: z
@@ -43,23 +44,13 @@ export const SceneSchema = z.object({
 });
 
 export const ThemeSchema = z.object({
-  bgColor: z.string().default('#0a0a0a'),
+  bgColor: z.string().default(DEFAULT_THEME.bgColor),
   primaryColor: z.string(),
   accentColor: z.string(),
-  textColor: z.string().default('#ffffff'),
-  fontFamily: z
-    .string()
-    .default(
-      'Source Sans 3, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif',
-    ),
-  monoFontFamily: z
-    .string()
-    .default(
-      'Fira Code, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
-    ),
-  serifFontFamily: z
-    .string()
-    .default('DM Serif Display, Georgia, "Times New Roman", serif'),
+  textColor: z.string().default(DEFAULT_THEME.textColor),
+  fontFamily: z.string().default(DEFAULT_THEME.fontFamily),
+  monoFontFamily: z.string().default(DEFAULT_THEME.monoFontFamily),
+  serifFontFamily: z.string().default(DEFAULT_THEME.serifFontFamily),
 });
 
 export const MusicSchema = z.object({

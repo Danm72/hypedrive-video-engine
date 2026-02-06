@@ -12,7 +12,7 @@ import {wipe} from '@remotion/transitions/wipe';
 import type {VideoManifest} from '../types/manifest';
 import {SCENE_REGISTRY} from '../scenes';
 import {msToFrames} from '../lib/timing';
-import type {Theme} from '../types/manifest';
+import {normalizeTheme} from '../theme/system';
 
 type SceneOffset = {startFrame: number; durationInFrames: number};
 
@@ -157,28 +157,6 @@ function resolveAudioSrc(src: string): string {
   return staticFile(src);
 }
 
-const SANS_FALLBACK =
-  'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif';
-const SERIF_FALLBACK = 'Georgia, "Times New Roman", serif';
-const MONO_FALLBACK =
-  'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace';
-
-function withFallbackStack(fontFamily: string | undefined, fallbackStack: string): string {
-  if (!fontFamily || !fontFamily.trim()) {
-    return fallbackStack;
-  }
-  return fontFamily.includes(',') ? fontFamily : `${fontFamily}, ${fallbackStack}`;
-}
-
-function normalizeTheme(theme: Theme): Theme {
-  return {
-    ...theme,
-    fontFamily: withFallbackStack(theme.fontFamily, SANS_FALLBACK),
-    serifFontFamily: withFallbackStack(theme.serifFontFamily, SERIF_FALLBACK),
-    monoFontFamily: withFallbackStack(theme.monoFontFamily, MONO_FALLBACK),
-  };
-}
-
 export const VideoFromManifest: React.FC<Props> = ({manifest}) => {
   const {fps} = useVideoConfig();
   const theme = normalizeTheme(manifest.theme);
@@ -204,15 +182,21 @@ export const VideoFromManifest: React.FC<Props> = ({manifest}) => {
 
           const durationInFrames = msToFrames(scene.durationMs, fps);
           const transition = scene.transition;
+          const transitionDurationInFrames = transition
+            ? msToFrames(transition.durationMs, fps)
+            : 0;
 
           return (
             <React.Fragment key={scene.id}>
               {/* Transition between scenes (not before first scene) */}
-              {i > 0 && transition && (
+              {i > 0 &&
+                transition &&
+                transition.type !== 'none' &&
+                transitionDurationInFrames > 0 && (
                 <TransitionSeries.Transition
                   presentation={getTransitionPresentation(transition)}
                   timing={linearTiming({
-                    durationInFrames: msToFrames(transition.durationMs, fps),
+                    durationInFrames: transitionDurationInFrames,
                   })}
                 />
               )}

@@ -38,6 +38,10 @@ export const TerminalScene: React.FC<SceneProps> = ({data, theme}) => {
       <Terminal
         commands={commands}
         prompt={prompt}
+        fontFamily={theme.fontFamily}
+        monoFontFamily={theme.monoFontFamily}
+        accentColor={theme.accentColor}
+        textColor={theme.textColor}
         windowTitle={windowTitle}
         width={width}
         maxWidth={maxWidth}

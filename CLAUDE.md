@@ -29,6 +29,9 @@ Manifest (JSON) → calculateMetadata → VideoFromManifest → Scene Components
 - Use string slicing for typewriter effects — never per-character opacity
 - Always clamp interpolations: `extrapolateLeft: 'clamp', extrapolateRight: 'clamp'`
 - Enter/exit pattern: `const scale = enterSpring - exitSpring`
+- Prefer `makeTransform([scale(x), translateY(y)])` from `@remotion/animation-utils` over manual template strings
+- Use `fitText()` from `@remotion/layout-utils` for dynamic text that may vary in length
+- Spring presets are centralized in `src/lib/springs.ts` — import `SPRING_PRESETS` instead of inline configs
 
 ### Deprecated APIs
 - `getAudioDurationInSeconds()` is **deprecated** — use `parseMedia()` from `@remotion/media-parser`
@@ -36,6 +39,26 @@ Manifest (JSON) → calculateMetadata → VideoFromManifest → Scene Components
 ### Asset Loading
 - Use `staticFile()` for assets in `public/` directory
 - Audio files referenced in manifest via `cached` field (absolute paths or relative to public/)
+
+## Remotion Package Toolkit
+
+Installed packages beyond the core `remotion` + `@remotion/cli`:
+
+| Package | API Surface | Use For |
+|---------|------------|---------|
+| `@remotion/transitions` | `TransitionSeries`, `fade`, `slide`, `wipe` | Scene-to-scene transitions |
+| `@remotion/google-fonts` | `loadFont()`, `fontFamily` exports | Loading Google Fonts. **IMPORTANT**: Font family names may differ from Google's naming — e.g. "Source Sans 3" is registered as `"Source Sans Three"` |
+| `@remotion/media-parser` | `parseMedia()` | Audio/video file metadata (replaces deprecated `getAudioDurationInSeconds`) |
+| `@remotion/animation-utils` | `makeTransform`, `interpolateStyles`, `rotate`, `scale`, `translate` + 20 more transform helpers | Composable CSS transforms — replaces manual template string concatenation |
+| `@remotion/layout-utils` | `measureText`, `fitText`, `fitTextOnNLines`, `fillTextBox` | Dynamic text measurement and fitting — prevents title overflow |
+| `@remotion/noise` | `noise2D`, `noise3D`, `noise4D` | Perlin noise for grain overlays, organic motion. Frame-deterministic with seed |
+| `@remotion/motion-blur` | `<MotionBlur>` wrapper component | Motion blur effect on fast-moving scenes (camera zooms) |
+| `@remotion/preload` | Asset preloading | Prefetch audio/images ahead of timeline |
+| `@remotion/captions` | Caption primitives | Subtitle/caption rendering with timing |
+| `@remotion/lottie` | `<Lottie>` component | Embed Lottie JSON animations (from LottieFiles etc). Use `staticFile()` or fetch URL, pass to `animationData` prop |
+| `@remotion/gif` | `<Gif>` component | Embed animated GIFs synced to timeline. Props: `src`, `fit`, `playbackRate` |
+| `@remotion/tailwind` | Tailwind CSS support | Utility classes for layout/spacing/colors. **Do NOT use `animate-*` or `transition-*` classes** — only `useCurrentFrame()` animations |
+| `@remotion/mcp` | `npx @remotion/mcp` CLI | MCP server that serves Remotion docs to AI editors. Not a runtime dependency |
 
 ## Project Structure
 
@@ -54,16 +77,22 @@ src/
 │   ├── TypewriterScene.tsx
 │   ├── AnimatedCardScene.tsx
 │   ├── CodeBlockScene.tsx
-│   └── SplitLayoutScene.tsx
+│   ├── SplitLayoutScene.tsx
+│   ├── SplitIntroScene.tsx
+│   └── CameraSequenceScene.tsx
 ├── components/                 # Reusable animation primitives
 │   ├── TypewriterText.tsx
 │   ├── AnimatedCard.tsx
 │   ├── Terminal.tsx
 │   ├── CodeBlock.tsx
+│   ├── VSCodePanel.tsx
 │   └── Cursor.tsx
 └── lib/
     ├── timing.ts               # ms↔frames conversion
-    └── colors.ts               # Color utilities + theme defaults
+    ├── colors.ts               # Color utilities + theme defaults
+    ├── springs.ts              # Spring animation presets
+    ├── useViewportScale.ts     # Shared viewport scale hook
+    └── highlightText.ts        # Highlighted text parsing
 ```
 
 ## Scene Type Registry
@@ -76,6 +105,8 @@ src/
 | `animated-card` | AnimatedCard | `headline` |
 | `code-block` | CodeBlock | `code`, `language` |
 | `split-layout` | SplitLayout | `left` (scene), `right` (scene) |
+| `split-intro` | SplitIntro | `title`, `panel` (nested scene) |
+| `camera-sequence` | CameraSequence | `keyframes[]`, `elements[]` |
 
 ## Manifest Schema
 
